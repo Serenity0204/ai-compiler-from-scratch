@@ -28,7 +28,7 @@ DIGITS = "零一二三四五六七八九"
 
 # What is written on the left, what is spoken on the right.
 SPOKEN = [
-    (r"-(\d)", r"负\1"), (r"(\d+)%", r"百分之\1"), (r"int8", "int 八"),
+    (r"-(\d)", r"负\1"), (r"(\d+(?:\.\d+)?)%", r"百分之\1"), (r"int8", "int 八"),
     (r"\b(conv|relu|pool)(\d)\b", lambda m: f"{m.group(1)} {DIGITS[int(m.group(2))]}"),
     (r"第 (\d+) 章", lambda m: "第" + chinese(int(m.group(1))) + "章"),
     (r"fuse_ops", "fuse ops"), (r"clamp_min", "clamp min"), (r"can_follow", "can follow"), (r"has_single_use", "has single use"),
