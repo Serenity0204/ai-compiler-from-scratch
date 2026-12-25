@@ -282,6 +282,103 @@
    }
   ]
  },
+ "ch04": {
+  "duration": 747,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "为什么要改写图？",
+    "start": 12.8
+   },
+   {
+    "title": "什么是 pass？",
+    "start": 48.1
+   },
+   {
+    "title": "① 删掉恒等运算",
+    "start": 71.3
+   },
+   {
+    "title": "② 常量折叠",
+    "start": 100.2
+   },
+   {
+    "title": "③ 公共子表达式",
+    "start": 127.3
+   },
+   {
+    "title": "代码：指纹",
+    "start": 169.8
+   },
+   {
+    "title": "④ 死代码消除",
+    "start": 199.5
+   },
+   {
+    "title": "把 BatchNorm 揉进卷积",
+    "start": 224.8
+   },
+   {
+    "title": "手算一次",
+    "start": 266.5
+   },
+   {
+    "title": "什么时候不能做？",
+    "start": 289.4
+   },
+   {
+    "title": "布局转换：先求正确",
+    "start": 316.0
+   },
+   {
+    "title": "连权重也一起转",
+    "start": 369.1
+   },
+   {
+    "title": "四条清理规则",
+    "start": 397.2
+   },
+   {
+    "title": "手算：合并两个 Transpose",
+    "start": 434.0
+   },
+   {
+    "title": "Pass Manager",
+    "start": 465.7
+   },
+   {
+    "title": "跑起来：一张很笨的图",
+    "start": 500.5
+   },
+   {
+    "title": "跑起来：真正的 CNN",
+    "start": 528.5
+   },
+   {
+    "title": "一个真实的故事",
+    "start": 560.6
+   },
+   {
+    "title": "常见错误",
+    "start": 596.1
+   },
+   {
+    "title": "动动脑",
+    "start": 638.0
+   },
+   {
+    "title": "动动脑",
+    "start": 671.1
+   },
+   {
+    "title": "小结",
+    "start": 712.0
+   }
+  ]
+ },
  "ch07": {
   "duration": 788,
   "sections": [
