@@ -33,6 +33,7 @@ SPOKEN = [
     (r"第 (\d+) 章", lambda m: "第" + chinese(int(m.group(1))) + "章"),
     (r"fuse_ops", "fuse ops"), (r"clamp_min", "clamp min"), (r"can_follow", "can follow"), (r"has_single_use", "has single use"),
     (r"split_group", "split group"), (r"group_inputs", "group inputs"), (r"ch07_fusion", "第七章的 demo"),
+    (r"\bN(CHW|HWC)\b", lambda m: "N " + " ".join(m.group(1))), (r"C\+\+", "C 加加"), (r"PyTorch", "pytorch"),
     (r"「|」", ""),
 ]
 

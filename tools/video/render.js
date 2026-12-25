@@ -3,6 +3,7 @@
 //   node render.js ch07 lines            writes out/ch07/lines.json (what has to be spoken)
 //   python tts.py out/ch07 <models>      speaks it
 //   node render.js ch07 frames 12.5 40   writes single pictures at these seconds
+//   node render.js ch07 check            looks for layout mistakes, writes one picture per sentence
 //   node render.js ch07 video            writes out/ch07/ch07.mp4 and ch07.vtt
 //   node render.js ch07 video 2          the same, but draws only the third quarter again
 //   node render.js ch07 sound            the same, but keeps the pictures of the last run
@@ -30,9 +31,9 @@ function serve() {
 
 // Files named in the chapter script by a comment such as "// uses: steps/a.cpp, ./build/ch07_fusion"
 function inputs() {
-  const list = fs.readFileSync(path.join(__dirname, name + '.js'), 'utf8').match(/^\/\/ uses: (.*)$/m)[1].split(', ');
+  const list = fs.readFileSync(path.join(__dirname, name + '.js'), 'utf8').match(/^\/\/ uses: (.*)$/m);
   const files = {};
-  for (const f of list) files[f] = f.startsWith('./build/') ? execFileSync(path.join(ROOT, f), { cwd: ROOT, encoding: 'utf8' }) : fs.readFileSync(path.join(ROOT, f), 'utf8');
+  for (const f of list ? list[1].split(', ') : []) files[f] = f.startsWith('./build/') ? execFileSync(path.join(ROOT, f), { cwd: ROOT, encoding: 'utf8' }) : fs.readFileSync(path.join(ROOT, f), 'utf8');
   const timing = path.join(OUT, 'timing.json');
   return { files, timing: mode !== 'lines' && fs.existsSync(timing) ? JSON.parse(fs.readFileSync(timing)) : null };
 }
@@ -40,6 +41,7 @@ function inputs() {
 async function open(browser, port) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.on('pageerror', e => { console.error(e.message); process.exit(1); });
+  page.on('console', m => { if (m.type() === 'error') console.log(m.text()); });
   await page.goto(`http://127.0.0.1:${port}/player.html`);
   const info = await page.evaluate(([n, i]) => start(n, i), [name, inputs()]);
   return { page, info };
@@ -68,6 +70,22 @@ async function main() {
       await page.screenshot({ path: path.join(OUT, `frame-${t.toFixed(1).padStart(6, '0')}.png`) });
     }
     console.log(`${info.duration.toFixed(1)} s`, info.scenes.map(s => `${s.start.toFixed(0)} ${s.title}`).join(' | '));
+  } else if (mode === 'check') {
+    // One small picture per sentence, taken when it ends, and a list of layout mistakes.
+    const known = new Set(), shots = [];
+    for (let i = 0; i < info.lines.length; i++) {
+      const next = i + 1 < info.starts.length ? info.starts[i + 1] : info.duration, t = Math.min(next, info.starts[i] + info.ends[i]) - 0.05;
+      for (const m of await page.evaluate(x => audit(x), t)) if (!known.has(m)) { known.add(m); console.log(`${t.toFixed(1)} s, sentence ${i}: ${m}`); }
+      shots.push(await page.screenshot({ type: 'jpeg', quality: 80, scale: 'css' }));
+    }
+    const PER = 20;
+    for (let k = 0; k * PER < shots.length; k++) {
+      const sheet = await first.newPage({ viewport: { width: 1920, height: 5 * 274 } });
+      await sheet.setContent('<body style="margin:0;background:#888">' + shots.slice(k * PER, (k + 1) * PER).map((s, i) => `<div style="float:left;width:480px;height:274px;position:relative"><img width=476 src="data:image/jpeg;base64,${s.toString('base64')}"><b style="position:absolute;left:220px;top:2px;color:#c00;font:14px sans-serif">${k * PER + i}</b></div>`).join(''));
+      await sheet.screenshot({ path: path.join(OUT, `check${k}.png`) });
+      await sheet.close();
+    }
+    console.log(`${name}: ${info.duration.toFixed(1)} s, ${info.lines.length} sentences, ${Math.ceil(shots.length / PER)} sheets`);
   } else {
     const total = Math.ceil(info.duration * FPS);
     let done = 0, drawn = 0;

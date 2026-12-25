@@ -15,3 +15,47 @@ int ˈ ɪ n t
 第一行 ㄉ ㄧ 4 ㄧ 1 ㄏ ㄤ 2
 第三行 ㄉ ㄧ 4 ㄙ ㄢ 1 ㄏ ㄤ 2
 这一行 ㄓ ㄜ 4 ㄧ 4 ㄏ ㄤ 2
+ir ˌ I ˈ ɑ ɹ
+ssa ˌ ɛ s ˌ ɛ s ˈ A
+pytorch p ˈ I t ˌ ɔ ɹ ʧ
+tinynpu t ˈ I n i ˌ ɛ n p ˌ i j ˈ u
+cmake s ˈ i m ˌ A k
+mlir ˌ ɛ m ˌ ɛ l ˌ I ˈ ɑ ɹ
+tpu t ˌ i p ˌ i j ˈ u
+apt ˈ æ p t
+runtime ɹ ˈ ʌ n t ˌ I m
+一行 ㄧ 4 ㄏ ㄤ 2
+两行 ㄌ 阳 3 ㄏ ㄤ 2
+三行 ㄙ ㄢ 1 ㄏ ㄤ 2
+四行 ㄙ ㄭ 4 ㄏ ㄤ 2
+五行 ㄨ 3 ㄏ ㄤ 2
+每行 ㄇ ㄟ 3 ㄏ ㄤ 2
+几行 ㄐ ㄧ 3 ㄏ ㄤ 2
+那行 ㄋ ㄚ 4 ㄏ ㄤ 2
+下行 ㄒ 压 4 ㄏ ㄤ 2
+上行 ㄕ ㄤ 4 ㄏ ㄤ 2
+末行 ㄇ ㄛ 4 ㄏ ㄤ 2
+换行 ㄏ 万 4 ㄏ ㄤ 2
+逐行 ㄓ ㄨ 2 ㄏ ㄤ 2
+整行 ㄓ ㄥ 3 ㄏ ㄤ 2
+多行 ㄉ 我 1 ㄏ ㄤ 2
+同行 ㄊ 中 2 ㄏ ㄤ 2
+每一行 ㄇ ㄟ 3 ㄧ 4 ㄏ ㄤ 2
+那一行 ㄋ ㄚ 4 ㄧ 4 ㄏ ㄤ 2
+第二行 ㄉ ㄧ 4 ㄦ 4 ㄏ ㄤ 2
+最后一行 ㄗ 为 4 ㄏ ㄡ 4 ㄧ 4 ㄏ ㄤ 2
+resnet ɹ ˈ ɛ z n ɛ t
+struct s t ɹ ˈ ʌ k t
+cnn s ˌ i ˌ ɛ n ˈ ɛ n
+mlp ˌ ɛ m ˌ ɛ l p ˈ i
+mnist ˈ ɛ m n ˌ I s t
+onnx ˈ ɑ n ɪ k s
+fx ˌ ɛ f ˈ ɛ k s
+istringstream ˈ I s t ɹ ˌ ɪ ŋ s t ɹ ˌ i m
+softmax s ˈ ɔ f t m ˌ æ k s
+cse s ˌ i ˌ ɛ s ˈ i
+dce d ˌ i s ˌ i ˈ i
+cpu s ˌ i p ˌ i j ˈ u
+isa ˈ I s ə
+malloc m ˈ æ l ɑ k
+gemmini ʤ ˈ ɛ m ɪ n ˌ i

@@ -163,12 +163,20 @@ function codeLine(node, line) {
 }
 
 // Lines `from`..`to` of a file, found by their text. focus(a, b) highlights lines by text.
+// '^text' only matches at the start of a line.
+const hit = (line, s) => s[0] === '^' ? line.startsWith(s.slice(1)) : line.includes(s);
 function code(file, from, to, x, y, { size = 22, width = 1200, title = file, lead = 1.62, plain = false } = {}) {
   const all = files[file].split('\n');
-  const a = all.findIndex(l => l.includes(from));
-  const b = all.findIndex((l, i) => i >= a && l.includes(to));
+  const a = all.findIndex(l => hit(l, from));
+  const b = all.findIndex((l, i) => i >= a && hit(l, to));
   if (a < 0 || b < 0) throw new Error(`${file}: cannot find "${a < 0 ? from : to}"`);
   const rows = all.slice(a, b + 1), indent = Math.min(...rows.filter(l => l.trim()).map(l => l.search(/\S/)));
+  // Make the panel fit between y and the captions, and every line fit into it.
+  const cols = Math.max(...rows.map(l => [...l.slice(indent)].reduce((n, c) => n + (c.charCodeAt(0) < 0x2E80 ? 0.6 : 1), 0)));
+  size = Math.min(size, (width - 52) / cols);
+  lead = Math.max(1.32, Math.min(lead, (965 - y - 80) / rows.length / size));
+  size = Math.min(size, (965 - y - 80) / rows.length / lead);
+  if (size < 17) console.error(`small text (${size.toFixed(1)}): ${file} "${from}"`);
   const step = size * lead, top = 62, height = top + rows.length * step + 18;
   const lineEls = [];
   let band;
@@ -184,7 +192,7 @@ function code(file, from, to, x, y, { size = 22, width = 1200, title = file, lea
     });
   }, { x, y });
   const find = (s, start = 0) => {
-    const i = rows.findIndex((l, k) => k >= start && l.includes(s));
+    const i = rows.findIndex((l, k) => k >= start && hit(l, s));
     if (i < 0) throw new Error(`cannot find "${s}" in the shown part of ${file}`);
     return i;
   };
@@ -295,6 +303,29 @@ function seek(t) {
   return changed;
 }
 
+// Finds layout mistakes at time t: text outside the stage, on top of other text, or wider than its box.
+function audit(t) {
+  seek(t);
+  const out = [], seen = [];
+  const strength = n => { let o = 1; for (; n && n !== stage; n = n.parentNode) { if (n.style && (n.style.display === 'none' || n.style.visibility === 'hidden')) return 0; o *= Number(n.getAttribute('opacity') || 1); } return o; };
+  for (const n of stage.querySelectorAll('text')) {
+    if (!n.textContent.trim() || strength(n) < 0.35 || n === barNode) continue;
+    const r = n.getBoundingClientRect(), name = n.textContent.trim().slice(0, 40);
+    const own = n.closest('svg') !== stage;  // inside one of the tutorial's figures
+    if (r.left < 20 || r.right > 1900 || r.top < 8 || (n !== captionNode && r.bottom > 985)) out.push(`outside: ${name}`);
+    const box = !own && n.previousElementSibling && n.parentNode.firstChild.tagName === 'rect' && n.parentNode.childNodes.length === 3 ? n.parentNode.firstChild.getBoundingClientRect() : null;
+    if (box && r.width > box.width - 6) out.push(`wider than its box: ${name}`);
+    if (own) continue;
+    for (const [q, other] of seen) {
+      const w = Math.min(q.right, r.right) - Math.max(q.left, r.left), h = Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top);
+      if (w > 4 && h > 0.3 * Math.min(q.height, r.height)) out.push(`overlap: ${other} / ${name}`);
+    }
+    seen.push([r, name]);
+  }
+  if (seen.length <= 3 && !stage.querySelector('svg')) out.push(`empty picture: ${captionNode.textContent}`);
+  return out;
+}
+
 // Called by render.js.
 async function start(name, input) {
   Object.assign(files, input.files);
@@ -310,5 +341,5 @@ async function start(name, input) {
   await Promise.all(['400', '500', '600', '700'].map(w => document.fonts.load(`${w} 30px "Noto Sans SC Variable"`, all)));
   await document.fonts.load('400 30px "JetBrains Mono Variable"', all);
   await document.fonts.load('600 30px "JetBrains Mono Variable"', all);
-  return { lines, captions, duration: now, starts: lines.map((_, i) => timing[i].start), scenes: scenes.map(s => ({ title: s.title, start: s.start })) };
+  return { lines, captions, duration: now, starts: lines.map((_, i) => timing[i].start), ends: lines.map((_, i) => timing[i].duration), scenes: scenes.map(s => ({ title: s.title, start: s.start })) };
 }
