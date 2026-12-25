@@ -234,51 +234,51 @@
    },
    {
     "title": "计算量有多大？",
-    "start": 305.4
+    "start": 305.5
    },
    {
     "title": "一份代码，两种布局",
-    "start": 343.5
+    "start": 343.7
    },
    {
     "title": "其他的运算",
-    "start": 373.7
+    "start": 373.8
    },
    {
     "title": "Softmax 的小陷阱",
-    "start": 408.2
+    "start": 408.3
    },
    {
     "title": "BatchNorm 只是一条直线",
-    "start": 439.8
+    "start": 439.9
    },
    {
     "title": "跑起来",
-    "start": 467.6
+    "start": 467.7
    },
    {
     "title": "为什么差距不是 0？",
-    "start": 493.1
+    "start": 493.2
    },
    {
     "title": "常见错误",
-    "start": 528.1
+    "start": 528.2
    },
    {
     "title": "故意改错一行",
-    "start": 572.6
+    "start": 572.7
    },
    {
     "title": "动动脑",
-    "start": 599.3
+    "start": 599.4
    },
    {
     "title": "再来一题",
-    "start": 637.3
+    "start": 637.4
    },
    {
     "title": "小结",
-    "start": 666.8
+    "start": 666.9
    }
   ]
  },
