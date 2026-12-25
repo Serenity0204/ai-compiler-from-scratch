@@ -64,6 +64,11 @@ async function main() {
   const launch = () => chromium.launch();
   const first = await launch(), { page, info } = await open(first, port);
 
+  if (mode !== 'lines') {
+    fs.writeFileSync(path.join(OUT, name + '.vtt'), 'WEBVTT\n\n' + info.captions.map(c => `${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}\n`).join('\n'));
+    fs.writeFileSync(path.join(OUT, 'sections.json'), JSON.stringify(info.scenes, null, 1));
+    for (const c of info.captions) if (c.end - c.start < c.text.length / 13 || c.end - c.start < 0.9) console.log(`caption outside the readable range: ${stamp(c.start)} ${c.text}`);
+  }
   if (mode === 'lines') {
     fs.writeFileSync(path.join(OUT, 'lines.json'), JSON.stringify(info, null, 1));
     console.log(`${info.lines.length} sentences`);
@@ -121,8 +126,6 @@ async function main() {
     const mux = await run(['-f', 'concat', '-i', path.join(OUT, 'parts.txt'), '-f', 'f32le', '-ar', rate, '-ac', '1', '-i', path.join(OUT, 'sound.f32'),
       '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', path.join(OUT, name + '.mp4')]);
     await mux.done;
-    fs.writeFileSync(path.join(OUT, name + '.vtt'), 'WEBVTT\n\n' + info.captions.map(c => `${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}\n`).join('\n'));
-    fs.writeFileSync(path.join(OUT, 'sections.json'), JSON.stringify(info.scenes, null, 1));
     fs.rmSync(path.join(OUT, 'sound.f32')); fs.rmSync(path.join(OUT, 'parts.txt'));
     console.log(`${name}.mp4: ${info.duration.toFixed(1)} s, ${drawn} new pictures`);
   }

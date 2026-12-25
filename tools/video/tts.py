@@ -106,8 +106,12 @@ def listen(numbered):
         duration = len(x) / rate
         # Characters that were recognized get their time, the others lie evenly in between.
         points = [(0, 0.0)]
-        for a, b, n in difflib.SequenceMatcher(None, line.lower(), heard, autojunk=False).get_matching_blocks():
-            points += [(a + k, times[b + k]) for k in range(n) if times[b + k] > points[-1][1]]
+        # Punctuation is left out: it differs and would split the long matches that keep repeated words apart.
+        w = [i for i, c in enumerate(line) if c.isalnum()]
+        h = [i for i, c in enumerate(heard) if c.isalnum()]
+        blocks = difflib.SequenceMatcher(None, [line[i].lower() for i in w], [heard[i] for i in h], autojunk=False).get_matching_blocks()
+        for a, b, n in blocks:
+            points += [(w[a + k], times[h[b + k]]) for k in range(n) if times[h[b + k]] > points[-1][1]]
         points.append((len(line), duration))
         chars = np.interp(range(len(line) + 1), [p[0] for p in points], [p[1] for p in points])
         result.append((i, {"duration": round(duration, 3), "chars": [round(float(c), 3) for c in chars]}, heard.strip()))
