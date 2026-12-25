@@ -1,0 +1,9 @@
+{
+  "name": "tinynpu-videos",
+  "private": true,
+  "description": "Fonts used by the video renderer. Both are under the SIL Open Font License.",
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.0.0",
+    "@fontsource-variable/noto-sans-sc": "^5.0.0"
+  }
+}

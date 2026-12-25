@@ -1,0 +1,17 @@
+dram d ˈ i ɹ ˌ æ m
+spm ˌ ɛ s p ˌ i ˈ ɛ m
+dma d ˌ i ˌ ɛ m ˈ A
+mxu ˌ ɛ m ˌ ɛ k s j ˈ u
+vpu v ˌ i p ˌ i j ˈ u
+npu ˌ ɛ n p ˌ i j ˈ u
+kb k ˌ A b ˈ i
+relu ɹ ˈ A l u
+conv k ˈ ɑ n v
+gemm ʤ ˈ ɛ m
+batchnorm b ˈ æ ʧ n ˌ ɔ ɹ m
+maxpool m ˈ æ k s p ˌ u l
+fc ˌ ɛ f s ˈ i
+int ˈ ɪ n t
+第一行 ㄉ ㄧ 4 ㄧ 1 ㄏ ㄤ 2
+第三行 ㄉ ㄧ 4 ㄙ ㄢ 1 ㄏ ㄤ 2
+这一行 ㄓ ㄜ 4 ㄧ 4 ㄏ ㄤ 2
