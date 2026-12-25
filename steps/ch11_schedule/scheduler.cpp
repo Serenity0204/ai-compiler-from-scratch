@@ -1,0 +1,255 @@
+#include "ch11_schedule/scheduler.h"
+
+#include <algorithm>
+#include <limits>
+
+#include "ch01_graph/tensor.h"  // check()
+#include "ch06_simulator/simulator.h"
+#include "ch10_codegen/dependencies.h"
+
+namespace tnpu {
+
+// ================================================================ graph level
+
+// A set of finished tasks is stored as one bit per task, or as vector<bool> for any size.
+using TaskSet = std::vector<bool>;
+
+static bool contains(const std::vector<int>& v, int x) {
+  return std::find(v.begin(), v.end(), x) != v.end();
+}
+
+// A task is ready when all tasks that produce its inputs are finished.
+static bool is_ready(const std::vector<OrderTask>& tasks, const TaskSet& done, int t) {
+  for (size_t p = 0; p < tasks.size(); p++) {
+    if (!done[p] && contains(tasks[t].inputs, tasks[p].output)) return false;
+  }
+  return true;
+}
+
+// Bytes alive once the tasks in `done` have finished. A value is alive if it exists and
+// some unfinished task still reads it.
+static int64_t alive_after(const std::vector<OrderTask>& tasks, const std::map<int, int64_t>& size,
+                           const std::vector<int>& keep, const TaskSet& done) {
+  int64_t total = 0;
+  for (const auto& entry : size) {
+    int value = entry.first;
+    bool exists = true;   // graph inputs exist from the start
+    bool needed = contains(keep, value);
+    for (size_t t = 0; t < tasks.size(); t++) {
+      if (tasks[t].output == value && !done[t]) exists = false;
+      if (contains(tasks[t].inputs, value) && !done[t]) needed = true;
+    }
+    if (exists && needed) total += entry.second;
+  }
+  return total;
+}
+
+int64_t peak_memory(const std::vector<OrderTask>& tasks, const std::map<int, int64_t>& size,
+                    const std::vector<int>& keep, const std::vector<int>& order) {
+  TaskSet done(tasks.size(), false);
+  int64_t peak = 0;
+  for (int t : order) {
+    check(is_ready(tasks, done, t), "peak_memory: order violates a dependency");
+    // While t runs, everything alive before it and its output exist at the same time.
+    peak = std::max(peak, alive_after(tasks, size, keep, done) + size.at(tasks[t].output));
+    done[t] = true;
+  }
+  return peak;
+}
+
+static std::vector<int> greedy_order(const std::vector<OrderTask>& tasks,
+                                     const std::map<int, int64_t>& size,
+                                     const std::vector<int>& keep) {
+  std::vector<int> order;
+  TaskSet done(tasks.size(), false);
+  while (order.size() < tasks.size()) {
+    int best = -1;
+    int64_t best_alive = 0;
+    for (size_t t = 0; t < tasks.size(); t++) {
+      if (done[t] || !is_ready(tasks, done, static_cast<int>(t))) continue;
+      done[t] = true;  // pretend
+      int64_t alive = alive_after(tasks, size, keep, done);
+      done[t] = false;
+      if (best < 0 || alive < best_alive) {
+        best = static_cast<int>(t);
+        best_alive = alive;
+      }
+    }
+    check(best >= 0, "order_for_memory: cyclic dependency");
+    done[best] = true;
+    order.push_back(best);
+  }
+  return order;
+}
+
+static std::vector<int> optimal_order(const std::vector<OrderTask>& tasks,
+                                      const std::map<int, int64_t>& size,
+                                      const std::vector<int>& keep) {
+  // best[S] = lowest possible peak when exactly the tasks in bit set S have run.
+  // How we got to S does not matter for what comes next, only S itself does: that is
+  // why dynamic programming works here.
+  int n = static_cast<int>(tasks.size());
+  const int64_t kInf = std::numeric_limits<int64_t>::max();
+  std::vector<int64_t> best(size_t{1} << n, kInf);
+  std::vector<int> last(size_t{1} << n, -1);  // the task that ran last on the best path
+  best[0] = 0;
+
+  for (size_t s = 0; s < best.size(); s++) {
+    if (best[s] == kInf) continue;  // not reachable
+    TaskSet done(n, false);
+    for (int t = 0; t < n; t++) done[t] = (s >> t) & 1;
+    int64_t alive = alive_after(tasks, size, keep, done);
+    for (int t = 0; t < n; t++) {
+      if (done[t] || !is_ready(tasks, done, t)) continue;
+      int64_t peak = std::max(best[s], alive + size.at(tasks[t].output));
+      size_t next = s | (size_t{1} << t);
+      if (peak < best[next]) {
+        best[next] = peak;
+        last[next] = t;
+      }
+    }
+  }
+  std::vector<int> order;
+  for (size_t s = best.size() - 1; s != 0; s ^= size_t{1} << last[s]) {
+    check(last[s] >= 0, "order_for_memory: cyclic dependency");
+    order.push_back(last[s]);
+  }
+  std::reverse(order.begin(), order.end());
+  return order;
+}
+
+std::vector<int> order_for_memory(const std::vector<OrderTask>& tasks,
+                                  const std::map<int, int64_t>& size,
+                                  const std::vector<int>& keep) {
+  if (tasks.size() <= 16) return optimal_order(tasks, size, keep);
+  return greedy_order(tasks, size, keep);
+}
+
+// ================================================================ instruction level
+
+const char* sched_mode_name(SchedMode m) {
+  switch (m) {
+    case SchedMode::Serial: return "serial";
+    case SchedMode::InOrder: return "in-order";
+    case SchedMode::List: return "list";
+  }
+  return "?";
+}
+
+std::pair<int, int> insert_waits(std::vector<Instr>& program) {
+  std::vector<std::vector<int>> deps = build_dependencies(program);
+  std::vector<int> position(program.size());  // rank of an instruction within its engine
+  std::vector<VectorClock> clocks(program.size());
+  std::vector<int> per_engine[kNumEngines];
+  int naive = 0, emitted = 0;
+
+  for (size_t j = 0; j < program.size(); j++) {
+    int e = engine_of(program[j].op);
+    position[j] = static_cast<int>(per_engine[e].size());
+
+    // need[k]: how many instructions of engine k must be finished before j starts.
+    int need[kNumEngines] = {0, 0, 0};
+    for (int i : deps[j]) {
+      int k = engine_of(program[i].op);
+      if (k == e) continue;  // same engine: order is automatic
+      need[k] = std::max(need[k], position[i] + 1);
+      naive++;
+    }
+
+    VectorClock& clock = clocks[j];
+    auto merge = [&](int engine, int count) {
+      const VectorClock& other = clocks[per_engine[engine][count - 1]];
+      for (int k = 0; k < kNumEngines; k++) clock.done[k] = std::max(clock.done[k], other.done[k]);
+      clock.done[engine] = std::max(clock.done[engine], count);
+    };
+    // The previous instruction on this engine already guarantees a lot for free.
+    if (position[j] > 0) merge(e, position[j]);
+
+    // Take the most recent requirement first: it is the most likely to imply the others.
+    while (true) {
+      int pick = -1;
+      for (int k = 0; k < kNumEngines; k++) {
+        if (need[k] <= clock.done[k]) continue;  // already guaranteed
+        if (pick < 0 || per_engine[k][need[k] - 1] > per_engine[pick][need[pick] - 1]) pick = k;
+      }
+      if (pick < 0) break;
+      program[j].wait[pick] = need[pick];
+      merge(pick, need[pick]);
+      emitted++;
+    }
+    per_engine[e].push_back(static_cast<int>(j));
+  }
+  return {naive, emitted};
+}
+
+static std::vector<Instr> list_schedule(const HwConfig& hw, const std::vector<Instr>& program) {
+  int n = static_cast<int>(program.size());
+  std::vector<std::vector<int>> deps = build_dependencies(program);
+  std::vector<std::vector<int>> users(n);
+  std::vector<int> missing(n);  // dependencies that have not been scheduled yet
+  for (int j = 0; j < n; j++) {
+    missing[j] = static_cast<int>(deps[j].size());
+    for (int i : deps[j]) users[i].push_back(j);
+  }
+
+  // priority[i] = length of the longest dependency path from i to the end of the program.
+  // Instructions on the critical path get the highest priority.
+  std::vector<int64_t> priority(n, 0);
+  for (int i = n - 1; i >= 0; i--) {
+    for (int u : users[i]) priority[i] = std::max(priority[i], priority[u]);
+    priority[i] += instr_cycles(hw, program[i]);
+  }
+
+  std::vector<bool> scheduled(n, false);
+  std::vector<int64_t> ready_at(n, 0);  // when all inputs of i are available
+  int64_t engine_free[kNumEngines] = {0, 0, 0};
+  std::vector<Instr> result;
+
+  while (static_cast<int>(result.size()) < n) {
+    // Among all ready instructions, issue the one that can start earliest.
+    // Ties are broken by priority.
+    int best = -1;
+    int64_t best_start = 0;
+    for (int i = 0; i < n; i++) {
+      if (scheduled[i] || missing[i] > 0) continue;
+      int64_t start = std::max(ready_at[i], engine_free[engine_of(program[i].op)]);
+      if (best < 0 || start < best_start || (start == best_start && priority[i] > priority[best])) {
+        best = i;
+        best_start = start;
+      }
+    }
+    int64_t end = best_start + instr_cycles(hw, program[best]);
+    engine_free[engine_of(program[best].op)] = end;
+    scheduled[best] = true;
+    result.push_back(program[best]);
+    for (int u : users[best]) {
+      missing[u]--;
+      ready_at[u] = std::max(ready_at[u], end);
+    }
+  }
+  return result;
+}
+
+std::vector<Instr> schedule_instructions(const HwConfig& hw, const std::vector<Instr>& program,
+                                         SchedMode mode) {
+  std::vector<Instr> in_order = program;
+  if (mode == SchedMode::Serial) {
+    // Every instruction waits for everything issued before it.
+    int count[kNumEngines] = {0, 0, 0};
+    for (Instr& in : in_order) {
+      for (int e = 0; e < kNumEngines; e++) in.wait[e] = count[e];
+      count[engine_of(in.op)]++;
+    }
+    return in_order;
+  }
+  insert_waits(in_order);
+  if (mode == SchedMode::InOrder) return in_order;
+
+  std::vector<Instr> reordered = list_schedule(hw, program);
+  insert_waits(reordered);
+  // List scheduling is a heuristic. Never accept a result worse than the original order.
+  bool better = simulate_timing(hw, reordered).total_cycles <= simulate_timing(hw, in_order).total_cycles;
+  return better ? reordered : in_order;
+}
+
+}  // namespace tnpu

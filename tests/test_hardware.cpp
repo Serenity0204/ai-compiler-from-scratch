@@ -1,6 +1,6 @@
 // Instruction set, cycle model, race detector (chapter 6).
 #include "mini_test.h"
-#include "tnpu/simulator.h"
+#include "ch06_simulator/simulator.h"
 
 using namespace tnpu;
 

@@ -4,11 +4,11 @@
 #include <random>
 
 #include "mini_test.h"
-#include "tnpu/fusion.h"
-#include "tnpu/memory_planner.h"
-#include "tnpu/scheduler.h"
-#include "tnpu/simulator.h"
-#include "tnpu/tiling.h"
+#include "ch07_fusion/fusion.h"
+#include "ch08_memory/memory_planner.h"
+#include "ch11_schedule/scheduler.h"
+#include "ch06_simulator/simulator.h"
+#include "ch09_tiling/tiling.h"
 
 using namespace tnpu;
 

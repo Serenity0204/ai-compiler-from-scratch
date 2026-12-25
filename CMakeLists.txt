@@ -15,48 +15,53 @@ if(TNPU_SANITIZE)
   add_link_options(-fsanitize=address,undefined)
 endif()
 
+# Every chapter of the tutorial has its own folder in steps/. The library code of a step uses
+# only earlier steps (tools/check_steps.py verifies this).
+
 # Everything needed to RUN a compiled program. Knows nothing about graphs or passes.
 add_library(tnpu_runtime
-  src/tensor.cpp            # ch01
-  src/dataset.cpp           # ch02
-  src/host_kernels.cpp      # ch05
-  src/isa.cpp               # ch06
-  src/simulator.cpp         # ch06
-  src/program.cpp           # ch10
-  src/runtime.cpp           # ch12
+  steps/ch01_graph/tensor.cpp
+  steps/ch02_import/dataset.cpp
+  steps/ch03_interpreter/host_kernels.cpp
+  steps/ch06_simulator/isa.cpp
+  steps/ch06_simulator/simulator.cpp
+  steps/ch12_runtime/program.cpp
+  steps/ch12_runtime/runtime.cpp
 )
-target_include_directories(tnpu_runtime PUBLIC include)
+target_include_directories(tnpu_runtime PUBLIC steps)
 
 # Everything needed to COMPILE a model.
 add_library(tnpu_compiler
-  src/graph.cpp             # ch01
-  src/importer.cpp          # ch02
-  src/interpreter.cpp       # ch03
-  src/passes.cpp            # ch04
-  src/quantize.cpp          # ch05
-  src/interpreter_int8.cpp  # ch05
-  src/fusion.cpp            # ch07
-  src/memory_planner.cpp    # ch08
-  src/tiling.cpp            # ch09
-  src/codegen.cpp           # ch10
-  src/scheduler.cpp         # ch11
-  src/compiler.cpp          # ch12
-  src/mlir_export.cpp       # ch13
-  src/svg.cpp               # pictures
+  steps/ch01_graph/graph.cpp
+  steps/ch02_import/importer.cpp
+  steps/ch03_interpreter/interpreter.cpp
+  steps/ch04_passes/passes.cpp
+  steps/ch05_quantize/quantize.cpp
+  steps/ch05_quantize/interpreter_int8.cpp
+  steps/ch07_fusion/fusion.cpp
+  steps/ch08_memory/memory_planner.cpp
+  steps/ch09_tiling/tiling.cpp
+  steps/ch10_codegen/codegen.cpp
+  steps/ch10_codegen/dependencies.cpp
+  steps/ch11_schedule/scheduler.cpp
+  steps/ch13_mlir/mlir_export.cpp
+  steps/ch14_compiler/compiler.cpp
+  steps/common/svg.cpp
 )
 target_link_libraries(tnpu_compiler PUBLIC tnpu_runtime)
 
-add_executable(tnc apps/tnc.cpp)
+add_executable(tnc steps/ch14_compiler/tnc.cpp)
 target_link_libraries(tnc tnpu_compiler)
-add_executable(tnrun apps/tnrun.cpp)
+add_executable(tnrun steps/ch12_runtime/tnrun.cpp)
 target_link_libraries(tnrun tnpu_runtime)
 
 enable_testing()
 
-# One runnable demo per chapter (examples/chNN_*.cpp). Each one doubles as a smoke test.
-file(GLOB demos CONFIGURE_DEPENDS examples/*.cpp)
+# One runnable demo per step, named after its folder. Each one doubles as a smoke test.
+file(GLOB demos CONFIGURE_DEPENDS steps/*/demo.cpp)
 foreach(path ${demos})
-  get_filename_component(demo ${path} NAME_WE)
+  get_filename_component(folder ${path} DIRECTORY)
+  get_filename_component(demo ${folder} NAME)
   add_executable(${demo} ${path})
   target_link_libraries(${demo} tnpu_compiler)
   add_test(NAME ${demo} COMMAND ${demo} WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})

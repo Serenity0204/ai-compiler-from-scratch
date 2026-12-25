@@ -5,13 +5,13 @@
 
 #include "mini_test.h"
 #include "random_graph.h"
-#include "tnpu/compiler.h"
-#include "tnpu/importer.h"
-#include "tnpu/interpreter.h"
-#include "tnpu/mlir_export.h"
-#include "tnpu/passes.h"
-#include "tnpu/quantize.h"
-#include "tnpu/runtime.h"
+#include "ch14_compiler/compiler.h"
+#include "ch02_import/importer.h"
+#include "ch03_interpreter/interpreter.h"
+#include "ch13_mlir/mlir_export.h"
+#include "ch04_passes/passes.h"
+#include "ch05_quantize/quantize.h"
+#include "ch12_runtime/runtime.h"
 
 using namespace tnpu;
 

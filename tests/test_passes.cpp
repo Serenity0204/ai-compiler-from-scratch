@@ -3,11 +3,11 @@
 
 #include "mini_test.h"
 #include "random_graph.h"
-#include "tnpu/importer.h"
-#include "tnpu/interpreter.h"
-#include "tnpu/passes.h"
-#include "tnpu/quant_math.h"
-#include "tnpu/quantize.h"
+#include "ch02_import/importer.h"
+#include "ch03_interpreter/interpreter.h"
+#include "ch04_passes/passes.h"
+#include "ch05_quantize/quant_math.h"
+#include "ch05_quantize/quantize.h"
 
 using namespace tnpu;
 

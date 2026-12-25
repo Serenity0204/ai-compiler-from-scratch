@@ -1,6 +1,6 @@
 # TinyNPU
 
-[中文教程从这里开始](docs/ch00_overview.md)
+**[在网站上阅读中文教程](https://serenity0204.github.io/ai-compiler-from-scratch/)** (or [read it in this repository](steps/ch00_overview/README.md))
 
 An AI compiler and runtime written from scratch in C++17, together with the accelerator it targets.
 It takes a PyTorch model, optimizes and quantizes it, compiles it to instructions for a small
@@ -9,7 +9,7 @@ simulated NPU, and runs it. The C++ code has no third-party dependencies.
 The project doubles as a 15-chapter beginner tutorial (in Simplified Chinese) with illustrations,
 hand-worked examples, a runnable demo per chapter, and exercises with answers.
 
-![Compilation pipeline](docs/images/ch00_journey.svg)
+![Compilation pipeline](steps/ch00_overview/images/ch00_journey.svg)
 
 ## Quick start
 
@@ -29,31 +29,31 @@ ctest --test-dir build -j4
 
 | Stage | Techniques | Code | Chapter |
 |---|---|---|---|
-| Front end | `torch.fx` export, importer, SSA graph IR, shape inference, verifier | `graph`, `importer` | [01](docs/ch01_tensor_and_graph.md), [02](docs/ch02_import.md) |
-| Reference | float and int8 interpreters used as test oracles | `interpreter` | [03](docs/ch03_interpreter.md) |
-| Graph optimization | constant folding, CSE, DCE, Conv-BatchNorm folding, NCHW to NHWC conversion | `passes` | [04](docs/ch04_graph_optimization.md) |
-| Quantization | symmetric int8 post-training quantization, per-channel weights, fixed-point requantization | `quantize` | [05](docs/ch05_quantization.md) |
-| Fusion | chains of Conv / Gemm + Relu / Add / Pool, activation folded into the output clamp | `fusion` | [07](docs/ch07_fusion.md) |
-| Memory planning | liveness analysis; naive, first-fit and greedy-by-size placement; lower bound | `memory_planner` | [08](docs/ch08_memory_planning.md) |
-| Tiling | back-propagated regions with halos, cost-model search, double buffering | `tiling` | [09](docs/ch09_tiling.md) |
-| Code generation | instruction selection, RAW / WAR / WAW dependency analysis | `codegen` | [10](docs/ch10_codegen.md) |
-| Scheduling | graph order for low peak memory (DP), critical-path list scheduling, minimal waits | `scheduler` | [11](docs/ch11_scheduling.md) |
-| Runtime | `.tnpu` program format, session API, profiler; independent of the compiler | `program`, `runtime` | [12](docs/ch12_runtime.md) |
-| MLIR bridge | export to `linalg` on tensors, lowered to native code with `mlir-opt` (optional) | `mlir_export` | [13](docs/ch13_mlir.md) |
+| Front end | `torch.fx` export, importer, SSA graph IR, shape inference, verifier | `graph`, `importer` | [01](steps/ch01_graph/README.md), [02](steps/ch02_import/README.md) |
+| Reference | float and int8 interpreters used as test oracles | `interpreter` | [03](steps/ch03_interpreter/README.md) |
+| Graph optimization | constant folding, CSE, DCE, Conv-BatchNorm folding, NCHW to NHWC conversion | `passes` | [04](steps/ch04_passes/README.md) |
+| Quantization | symmetric int8 post-training quantization, per-channel weights, fixed-point requantization | `quantize` | [05](steps/ch05_quantize/README.md) |
+| Fusion | chains of Conv / Gemm + Relu / Add / Pool, activation folded into the output clamp | `fusion` | [07](steps/ch07_fusion/README.md) |
+| Memory planning | liveness analysis; naive, first-fit and greedy-by-size placement; lower bound | `memory_planner` | [08](steps/ch08_memory/README.md) |
+| Tiling | back-propagated regions with halos, cost-model search, double buffering | `tiling` | [09](steps/ch09_tiling/README.md) |
+| Code generation | instruction selection, RAW / WAR / WAW dependency analysis | `codegen`, `dependencies` | [10](steps/ch10_codegen/README.md) |
+| Scheduling | graph order for low peak memory (DP), critical-path list scheduling, minimal waits | `scheduler` | [11](steps/ch11_schedule/README.md) |
+| Runtime | `.tnpu` program format, session API, profiler; independent of the compiler | `program`, `runtime` | [12](steps/ch12_runtime/README.md) |
+| MLIR bridge | export to `linalg` on tensors, lowered to native code with `mlir-opt` (optional) | `mlir_export` | [13](steps/ch13_mlir/README.md) |
 
 ## The target
 
-![TinyNPU](docs/images/ch06_chip.svg)
+![TinyNPU](steps/ch06_simulator/images/ch06_chip.svg)
 
 A 16x16 int8 systolic array (MXU), a 16-lane vector unit (VPU) and a DMA engine share 32 KB of
 software-managed scratchpad memory. The engines run in parallel and synchronize only through
 completion counters, so the compiler is responsible for correct synchronization. The simulator
 models function and timing, and a vector-clock race detector checks every compiled program.
-See [chapter 06](docs/ch06_accelerator.md).
+See [chapter 06](steps/ch06_simulator/README.md).
 
 ## Results
 
-Each row adds one optimization. One 28x28 image, default hardware; reproduce with `./build/ch14_benchmark`.
+Each row adds one optimization. One 28x28 image, default hardware; reproduce with `./build/ch14_compiler`.
 
 | CNN (5 conv layers with a residual connection) | Cycles | Speedup | DRAM traffic | Activation memory | MXU busy |
 |---|---:|---:|---:|---:|---:|
@@ -90,14 +90,17 @@ weights that are used once each, which none of these optimizations can avoid.
 ## Repository layout
 
 ```
-include/tnpu/  src/   the compiler, the runtime and the simulator
-apps/                 tnc (compiler) and tnrun (runtime) command line tools
-examples/             one demo per chapter
-tests/                unit tests, option matrix, random models
-tools/                PyTorch training and export, MLIR lowering script
-models/               trained models and sample MNIST images
-docs/                 the tutorial; docs/figures contains the scripts that draw the illustrations
+steps/chNN_*/   one folder per tutorial step: its text (README.md), its modules, a demo and figures
+steps/common/   helpers shared by several demos, SVG output
+tests/          unit tests, option matrix, random models
+models/         trained models and sample MNIST images
+tools/          scripts that draw the figures, check the steps and build the website
 ```
 
-PyTorch is needed only to train or export models (`tools/train.py`, `tools/export.py`), and
-LLVM/MLIR 18 only for `tools/mlir/run.sh`.
+There is only one copy of the code. A step includes earlier steps (`#include "ch01_graph/graph.h"`),
+never later ones, so the folders can be read in order. The complete compiler is assembled in
+`steps/ch14_compiler`, which also contains the command line tool `tnc`; `tnrun` is in
+`steps/ch12_runtime`.
+
+PyTorch is needed only to train or export models (`train.py` and `export.py` in `steps/ch02_import`), and
+LLVM/MLIR 18 only for `steps/ch13_mlir/run.sh`.

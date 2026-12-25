@@ -5,8 +5,8 @@
 
 #include "mini_test.h"
 #include "random_graph.h"
-#include "tnpu/importer.h"
-#include "tnpu/interpreter.h"
+#include "ch02_import/importer.h"
+#include "ch03_interpreter/interpreter.h"
 
 using namespace tnpu;
 

@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-#include "tnpu/graph.h"
+#include "ch01_graph/graph.h"
 
 namespace tnpu {
 

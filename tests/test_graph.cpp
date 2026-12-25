@@ -1,5 +1,5 @@
 #include "mini_test.h"
-#include "tnpu/graph.h"
+#include "ch01_graph/graph.h"
 
 using namespace tnpu;
 
