@@ -7,7 +7,8 @@ It takes a PyTorch model, optimizes and quantizes it, compiles it to instruction
 simulated NPU, and runs it. The C++ code has no third-party dependencies.
 
 The project doubles as a 15-chapter beginner tutorial (in Simplified Chinese) with illustrations,
-hand-worked examples, a runnable demo per chapter, and exercises with answers.
+hand-worked examples, a runnable demo per chapter, and exercises with answers. Every chapter also has
+a narrated video of 10 to 15 minutes on the website (Chinese; the voice is computer-generated).
 
 ![Compilation pipeline](steps/ch00_overview/images/ch00_journey.svg)
 
@@ -94,7 +95,7 @@ steps/chNN_*/   one folder per tutorial step: its text (README.md), its modules,
 steps/common/   helpers shared by several demos, SVG output
 tests/          unit tests, option matrix, random models
 models/         trained models and sample MNIST images
-tools/          scripts that draw the figures, check the steps and build the website
+tools/          scripts that draw the figures, make the videos, check the steps and build the website
 ```
 
 There is only one copy of the code. A step includes earlier steps (`#include "ch01_graph/graph.h"`),
