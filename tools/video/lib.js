@@ -88,10 +88,10 @@ function figure(file, { x = 960, y = 505, w = 1500, maxH = 790 } = {}) {
     outline = new El(svg('rect', { fill: 'none', stroke: DMA[0], 'stroke-width': 4, rx: 10 }), { rx: 0, ry: 0, rw: W, rh: H, o: 0 }, (n, v) => { n.setAttribute('x', v.rx); n.setAttribute('y', v.ry); n.setAttribute('width', v.rw); n.setAttribute('height', v.rh); });
     layer = saved;
   });
-  const place = ([a, b, c, d]) => {
+  const place = ([a, b, c, d], dim = 0.72) => {
     const e = 5; a -= e; b -= e; c += e; d += e;
     const rects = [[0, 0, W, b], [0, d, W, H - d], [0, b, a, d - b], [c, b, W - c, d - b]];
-    shades.forEach((s, i) => s.to({ rx: rects[i][0], ry: rects[i][1], rw: rects[i][2], rh: rects[i][3], o: 0.72 }, 0.45));
+    shades.forEach((s, i) => s.to({ rx: rects[i][0], ry: rects[i][1], rw: rects[i][2], rh: rects[i][3], o: dim }, 0.45));
     outline.to({ rx: a, ry: b, rw: c - a, rh: d - b, o: 1 }, 0.45);
     return g;
   };
@@ -105,7 +105,9 @@ function figure(file, { x = 960, y = 505, w = 1500, maxH = 790 } = {}) {
     const r = around[up] || b;
     return r.width * r.height > W * H * 0.9 ? b : r;
   };
-  g.spot = (...keys) => { const r = keys.map(area); return place([Math.min(...r.map(q => q.x)), Math.min(...r.map(q => q.y)), Math.max(...r.map(q => q.x + q.width)), Math.max(...r.map(q => q.y + q.height))]); };
+  const around = keys => { const r = keys.map(area); return [Math.min(...r.map(q => q.x)), Math.min(...r.map(q => q.y)), Math.max(...r.map(q => q.x + q.width)), Math.max(...r.map(q => q.y + q.height))]; };
+  g.spot = (...keys) => place(around(keys));
+  g.outline = (...keys) => place(around(keys), 0);  // the rest stays visible
   g.region = (a, b, c, d) => place([a, b, c, d]);  // in the figure's own coordinates
   g.clear = () => { shades.forEach(s => s.hide()); outline.hide(); return g; };
   return g;

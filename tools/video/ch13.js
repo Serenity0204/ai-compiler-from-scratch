@@ -11,7 +11,7 @@ scene('MLIR 是什么？', () => {
   const b = ['自己的 IR', '自己的 pass manager', '自己的 verifier'].map((s, i) => box(400 + i * 560, 290, 500, 120, s, [MXU, SPM, DMA][i], { size: 42 }));
   say('在这个项目里，我们写了自己的 IR，自己的 pass manager，还有自己的检查函数。', { 'IR': () => b[0].show(), 'pass': () => b[1].show(), '检查': () => b[2].show() });
   say('其实，每一个编译器团队，都在重复做这些事情。');
-  const m = box(960, 500, 1620, 140, 'MLIR', GOLD, { size: 60, solid: true, sub: 'Multi-Level Intermediate Representation' });
+  const m = box(960, 490, 1620, 176, 'MLIR', GOLD, { size: 60, solid: true, sub: 'Multi-Level Intermediate Representation' });
   say('MLIR，把这些共用的基础建设，做成了一套框架。它是 LLVM 项目的一部分。', { 'MLIR': () => m.show() });
   const u = ['IREE', 'Torch-MLIR', '……'].map((s, i) => box(400 + i * 560, 680, 500, 100, s, GRAY, { size: 42 }));
   say('许多 AI 编译器，都建立在它上面，例如 IREE，还有 Torch MLIR。很多 AI 编译器的工作，也会提到它。', { '许多': () => showAll(u, 0.2) });
@@ -68,11 +68,11 @@ scene('读懂一行 MLIR', () => {
   const f = figure(DIR + 'images/ch13_anatomy.svg', { w: 1740 });
   f.show();
   say('第一次看 MLIR 的文字，很容易被吓到。我们来拆开看看。这一段，就是我们的编译器，输出的 ReLU。');
-  say('最前面的百分之 7，是一个值，只会定义一次。', { '百分之': () => f.spot('值（SSA）', '跟第 01 章一样') });
-  say('接着是运算的名字。linalg 方言里面的 generic。', { 'linalg': () => f.spot('操作 = 方言.名字', 'generic 操作') });
-  say('再来，说明怎么走循环。每一个循环，都可以并行。', { '怎么走': () => f.spot('怎么走循环', '每个循环都可并行') });
-  say('这里是类型，清楚地写出形状和数据类型。', { '类型': () => f.spot('类型', '与 dtype') });
-  say('最后，大括号里面，装着一小段代码，描述每一个元素要怎么算。', { '大括号': () => f.spot('region（区域）', '每个元素怎么算') });
+  say('最前面的百分之 7，是一个值，只会定义一次。', { '百分之': () => f.outline('值（SSA）', '跟第 01 章一样') });
+  say('接着是运算的名字。linalg 方言里面的 generic。', { 'linalg': () => f.outline('操作 = 方言.名字', 'generic 操作') });
+  say('再来，说明怎么走循环。每一个循环，都可以并行。', { '怎么走': () => f.outline('怎么走循环', '每个循环都可并行') });
+  say('这里是类型，清楚地写出形状和数据类型。', { '类型': () => f.outline('类型', '与 dtype') });
+  say('最后，大括号里面，装着一小段代码，描述每一个元素要怎么算。', { '大括号': () => f.outline('region（区域）', '每个元素怎么算') });
 });
 
 scene('linalg.generic：只说三件事', () => {
@@ -114,8 +114,8 @@ scene('outs 是什么？', () => {
 });
 
 scene('我们怎么产生它？', () => {
-  const c = code(SRC, 'std::string def(const std::string& text) {', '^  }', 60, 120, { size: 28, width: 1800 });
-  heading('直接印出文字，不需要连接 MLIR 的库', { on: true, y: 90, size: 42 });
+  const c = code(SRC, 'std::string def(const std::string& text) {', '^  }', 60, 160, { size: 28, width: 1800 });
+  heading('直接印出文字，不需要连接 MLIR 的库', { on: true, y: 105, size: 46 });
   c.show();
   say('那我们要怎么产生 MLIR 呢？它的文字格式是公开的，所以直接印出文字就好，完全不需要连接它的库。');
   say('核心就是这个小函数。先取一个新的名字，百分之 0，百分之 1，这样一直往下。', { '新的名字': () => c.focus('fresh()') });
@@ -153,8 +153,8 @@ scene('跑起来', () => {
 });
 
 scene('真的编译成机器码', () => {
-  heading('四个关键的 pass', { on: true });
-  const T = table(130, 170, [680, 980], [['参数', '做什么'], ['--one-shot-bufferize', 'tensor → memref：决定放在哪块内存'], ['--convert-linalg-to-loops', '矩阵乘法 → 三层循环'], ['--convert-scf-to-cf', '循环 → 跳转'], ['--convert-*-to-llvm', '全部变成 llvm 方言']], { size: 36, h: 96, mono: [0] });
+  heading('四个关键的 pass', { on: true, y: 105 });
+  const T = table(130, 165, [680, 980], [['参数', '做什么'], ['--one-shot-bufferize', 'tensor → memref：决定放在哪块内存'], ['--convert-linalg-to-loops', '矩阵乘法 → 三层循环'], ['--convert-scf-to-cf', '循环 → 跳转'], ['--convert-*-to-llvm', '全部变成 llvm 方言']], { size: 36, h: 96, mono: [0] });
   say('如果你想，还可以真的把它，编译成机器码。MLIR 自带一个工具，可以一个接一个地，套用 pass。', { '工具': T.on(0) });
   say('先决定，每一个值放在哪一块内存。这就相当于，我们的第 08 章。', { '先决定': T.on(1) });
   say('再把矩阵乘法，变成三层循环。循环，变成跳转。最后，全部变成 LLVM 的方言。', { '三层': T.on(2), '跳转': T.on(3), '最后': T.on(4) });

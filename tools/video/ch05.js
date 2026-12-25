@@ -16,8 +16,9 @@ scene('为什么要量化？', () => {
 });
 
 scene('精度的代价', () => {
+  const cost = heading('代价：精度');
   const a = text(960, 330, '173.482 公分', { size: 90, weight: 700, mono: true }), b = text(960, 520, '173 公分', { size: 90, weight: 700, mono: true, color: SPM[0] }), l = arrow([[960, 390], [960, 460]]);
-  say('代价是什么呢？是精度。但是神经网络很耐操。数字稍微歪一点，答案通常不会变。');
+  say('代价是什么呢？是精度。但是神经网络很耐操。数字稍微歪一点，答案通常不会变。', { '是精度': () => cost.show() });
   say('就好像，身高 173.482 公分，说成 173 公分，完全不影响你判断，他比 160 公分的人高。', { '身高': () => a.show(), '说成': () => { l.to({ p: 1 }); b.show(); } });
   const t = text(960, 720, '训练时本来就充满噪声，模型早就习惯了', { size: 42, color: SOFT });
   say('训练的时候，本来就充满了噪声，模型早就习惯了。', { '噪声': () => t.show() });
@@ -99,7 +100,7 @@ scene('乘小数，但是不用小数', () => {
   say('而除以 2 的次方，在二进制里面，就只是往右移。对硬件来说，几乎是免费的。', { '往右移': () => b.show() });
   const c = code(DIR + 'quant_math.h', 'inline int64_t rounding_shift', '^}', 210, 460, { size: 32, width: 1500 });
   say('代码只有一行。先乘上去，然后右移。', { '代码': () => c.show(), '右移': () => c.focus('return') });
-  const d = text(960, 720, '72.6 舍去 → 72　　　72.6 + 0.5 舍去 → 73', { size: 46, mono: true });
+  const d = text(960, 745, '72.6 舍去 → 72　　　72.6 + 0.5 舍去 → 73', { size: 46, mono: true });
   say('为什么要先加上一个东西呢？因为右移会直接舍去小数。先加半格，再舍去，就变成四舍五入了。', { '先加上': () => c.focus('return'), '半格': () => d.show() });
   const e = text(960, 850, 'requantize(10000) = 72　　　10000 × 0.0072 = 72', { size: 44, mono: true, weight: 700, color: MXU[0] });
   say('试试看，10000 乘 0.0072，答案是 72，完全正确。', { '10000#1': () => e.show() });
@@ -166,7 +167,8 @@ scene('手算一次加法', () => {
 });
 
 scene('图被分成三段', () => {
-  const S = [['f32', '在 CPU 上算', DMA, 300, 260], ['Quantize', '', GRAY, 570, 210], ['int8', '交给加速器', MXU, 960, 480], ['Dequantize', '', GRAY, 1350, 210], ['f32', 'Softmax 在 CPU 上', DMA, 1620, 260]].map(([n, s, p, x, w]) => box(x, 340, w, 170, n, p, { size: n.length > 6 ? 32 : 50, mono: true, sub: s, solid: p === MXU }));
+  heading('Softmax 留在 CPU 上，用浮点数算', { on: true });
+  const S = [['f32', '在 CPU 上算', DMA, 300, 260], ['Quantize', '', GRAY, 570, 210], ['int8', '交给加速器', MXU, 960, 480], ['Dequantize', '', GRAY, 1350, 210], ['f32', 'Softmax', DMA, 1620, 260]].map(([n, s, p, x, w]) => box(x, 400, w, 170, n, p, { size: n.length > 6 ? 32 : 50, subsize: 32, mono: true, sub: s, solid: p === MXU }));
   say('Softmax 需要指数，用整数来算很麻烦，而且它只在最后出现一次。所以，我们让它留在 CPU 上，用浮点数来算。');
   say('于是整张图，被分成三段。前后是浮点数，中间是 int8，交给加速器。边界上，会自动插入转换的运算。', { '前后': () => { S[0].show(); S[4].show(); }, '中间': () => S[2].show(), '边界': () => { S[1].show(); S[3].show(); } });
   const t = text(960, 600, '中间这一大段，就是后面几章要编译的部分', { size: 44, weight: 600, color: MXU[0] });
