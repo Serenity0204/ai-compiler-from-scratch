@@ -35,6 +35,8 @@ SPOKEN = [
     (r"split_group", "split group"), (r"group_inputs", "group inputs"), (r"ch07_fusion", "第七章的 demo"),
     (r"\bN(CHW|HWC)\b", lambda m: "N " + " ".join(m.group(1))), (r"C\+\+", "C 加加"), (r"PyTorch", "pytorch"),
     (r"「|」", ""),
+    # 行 meaning "row" is háng, but on its own the model reads xíng; 航 has the right sound. Words such as 一行 are in lexicon.txt.
+    (r"(?<=\d)( ?)行", r"\1航"), (r"(?<=的)行(?=[，。])|行(?=数|优先)", "航"),
 ]
 
 
