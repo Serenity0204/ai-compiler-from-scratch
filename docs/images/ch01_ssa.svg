@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1098" height="398" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">为什么每个值只能定义一次（SSA）</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">Static Single Assignment，静态单赋值：几乎所有现代编译器的共同约定</text>
+<rect x="32" y="96" width="500" height="276" rx="14" fill="white" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="282" y="128" font-size="17" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">变量可以重复赋值</text>
+<rect x="66" y="150" width="210" height="36" rx="6" fill="#FFE0E3"/>
+<text x="82" y="174" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x = Conv(x)</text>
+<rect x="66" y="198" width="210" height="36" rx="6" fill="#FFE0E3"/>
+<text x="82" y="222" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x = Relu(x)</text>
+<rect x="66" y="246" width="210" height="36" rx="6" fill="#FFE0E3"/>
+<text x="82" y="270" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">z = Add(x, x)</text>
+<text x="300" y="172" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">这里的 x 是哪一个 x？</text>
+<text x="300" y="198" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve"></text>
+<text x="300" y="224" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">要从头追踪每次赋值才知道。</text>
+<text x="300" y="250" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">想移动或删除一行？</text>
+<text x="300" y="276" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">得先证明中间没人改过 x。</text>
+<text x="282" y="348" font-size="15" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">每个优化都要先当侦探</text>
+<rect x="568" y="96" width="500" height="276" rx="14" fill="white" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="818" y="128" font-size="17" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">每个值只定义一次</text>
+<rect x="602" y="150" width="210" height="36" rx="6" fill="#CFF3E3"/>
+<text x="618" y="174" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">%1 = Conv(%0)</text>
+<rect x="602" y="198" width="210" height="36" rx="6" fill="#CFF3E3"/>
+<text x="618" y="222" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">%2 = Relu(%1)</text>
+<rect x="602" y="246" width="210" height="36" rx="6" fill="#CFF3E3"/>
+<text x="618" y="270" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">%3 = Add(%2, %2)</text>
+<text x="836" y="172" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">名字就是身份，永不改变。</text>
+<text x="836" y="198" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve"></text>
+<text x="836" y="224" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">「%2 是谁算的？」查一次就好。</text>
+<text x="836" y="250" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">「%1 还有人用吗？」数一数。</text>
+<text x="836" y="276" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">没人用，就能放心删掉。</text>
+<text x="818" y="348" font-size="15" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">第 04 章的优化都会变得很短</text>
+</svg>

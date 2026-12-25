@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1098" height="438" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">二维的表格，一维的内存</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">stride = 某个下标加 1 时，要在内存里跳过几格</text>
+<text x="66" y="194" font-size="14" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">i=0</text>
+<rect x="90" y="150" width="68" height="68" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="124" y="193" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">0</text>
+<text x="124" y="136" font-size="14" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">j=0</text>
+<rect x="164" y="150" width="68" height="68" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="198" y="193" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<text x="198" y="136" font-size="14" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">j=1</text>
+<rect x="238" y="150" width="68" height="68" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="272" y="193" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<text x="272" y="136" font-size="14" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">j=2</text>
+<text x="66" y="268" font-size="14" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">i=1</text>
+<rect x="90" y="224" width="68" height="68" rx="6" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="124" y="267" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">3</text>
+<rect x="164" y="224" width="68" height="68" rx="6" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="198" y="267" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">4</text>
+<rect x="238" y="224" width="68" height="68" rx="6" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="3"/>
+<text x="272" y="267" font-size="24" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">5</text>
+<text x="198" y="330" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">我们脑中的样子：shape = [2, 3]</text>
+<path d="M336 222 L404 222" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="440" y="180" width="94" height="78" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="487" y="228" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">0</text>
+<text x="487" y="278" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[0]</text>
+<rect x="540" y="180" width="94" height="78" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="587" y="228" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<text x="587" y="278" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[1]</text>
+<rect x="640" y="180" width="94" height="78" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="687" y="228" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<text x="687" y="278" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[2]</text>
+<rect x="740" y="180" width="94" height="78" rx="6" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="787" y="228" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">3</text>
+<text x="787" y="278" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[3]</text>
+<rect x="840" y="180" width="94" height="78" rx="6" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="887" y="228" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">4</text>
+<text x="887" y="278" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[4]</text>
+<rect x="940" y="180" width="94" height="78" rx="6" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="3"/>
+<text x="987" y="228" font-size="24" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">5</text>
+<text x="987" y="278" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[5]</text>
+<path d="M487 176 L487 138 L787 138 L787 175" fill="none" stroke="#EA8A0B" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#mEA8A0B)"/>
+<text x="637.0" y="128" font-size="15" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">i 加 1：跳 3 格（stride[0] = 3）</text>
+<path d="M800 176 L800 158 L887 158 L887 175" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0284C7)"/>
+<text x="906" y="164" font-size="14" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">j 加 1：跳 1 格</text>
+<text x="737" y="330" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">内存真正的样子：一条长长的格子</text>
+<rect x="90" y="362" width="950" height="50" rx="10" fill="#F1F5F9"/>
+<text x="565" y="393" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">m[1][2]  →  1 × stride[0] + 2 × stride[1]  =  1×3 + 2×1  =  5</text>
+</svg>
