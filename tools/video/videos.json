@@ -16,7 +16,7 @@
    },
    {
     "title": "一个公式找到位置",
-    "start": 111.2
+    "start": 111.3
    },
    {
     "title": "手算一次 stride",
@@ -28,7 +28,7 @@
    },
    {
     "title": "代码：Tensor",
-    "start": 195.6
+    "start": 195.7
    },
    {
     "title": "布局：NCHW 与 NHWC",
@@ -36,19 +36,19 @@
    },
    {
     "title": "为什么布局很重要",
-    "start": 266.3
+    "start": 266.4
    },
    {
     "title": "transpose：把维度重新排列",
-    "start": 296.4
+    "start": 296.5
    },
    {
     "title": "像里程表一样计数",
-    "start": 329.0
+    "start": 329.1
    },
    {
     "title": "计算图：Node 与 Value",
-    "start": 359.4
+    "start": 359.5
    },
    {
     "title": "代码：Value、Node、Graph",
@@ -56,7 +56,7 @@
    },
    {
     "title": "为什么用编号，不用指针？",
-    "start": 432.2
+    "start": 432.3
    },
    {
     "title": "用起来像这样",
@@ -64,23 +64,23 @@
    },
    {
     "title": "拓扑顺序",
-    "start": 489.3
+    "start": 489.4
    },
    {
     "title": "形状推导",
-    "start": 515.2
+    "start": 515.3
    },
    {
     "title": "SSA：每个值只定义一次",
-    "start": 566.3
+    "start": 566.4
    },
    {
     "title": "Verifier：编译器的安全带",
-    "start": 610.0
+    "start": 610.1
    },
    {
     "title": "跑起来",
-    "start": 647.5
+    "start": 647.6
    },
    {
     "title": "常见错误",
@@ -96,7 +96,7 @@
    },
    {
     "title": "小结",
-    "start": 793.6
+    "start": 793.7
    }
   ]
  },
