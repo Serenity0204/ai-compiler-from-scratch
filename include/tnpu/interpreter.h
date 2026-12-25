@@ -1,0 +1,35 @@
+// interpreter.h - Executes a Graph directly, one node at a time, on the host CPU.
+//
+// It is slow and simple on purpose: it is the "answer key" that every optimized
+// version of the program is compared against.
+#pragma once
+
+#include <map>
+#include <vector>
+
+#include "tnpu/graph.h"
+
+namespace tnpu {
+
+// A 4-D activation viewed as height x width x channels, for either layout.
+// Element (h, w, c) lives at index h*stride_h + w*stride_w + c*stride_c.
+struct ActivationView {
+  int height, width, channels;
+  int64_t stride_h, stride_w, stride_c;
+};
+ActivationView view_activation(const Shape& shape, Layout layout);
+
+// Evaluates one node. inputs[i] is the tensor for node.inputs[i].
+Tensor eval_node(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
+
+// Runs the whole graph. Returns the tensor of every value computed on the way,
+// keyed by value id (quantization uses the intermediate ones).
+std::map<int, Tensor> run_graph_all(const Graph& g, const std::vector<Tensor>& inputs);
+
+// Runs the whole graph and returns only its first output.
+Tensor run_graph(const Graph& g, const std::vector<Tensor>& inputs);
+
+// int8 kernels, implemented in interpreter_int8.cpp (chapter 5).
+Tensor eval_node_int8(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
+
+}  // namespace tnpu

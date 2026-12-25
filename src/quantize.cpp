@@ -1,0 +1,184 @@
+#include "tnpu/quantize.h"
+
+#include <algorithm>
+#include <cmath>
+
+#include "tnpu/interpreter.h"
+#include "tnpu/quant_math.h"
+
+namespace tnpu {
+
+// ---------------------------------------------------------------- fixed point
+
+void to_fixed_point(double real, int32_t& mult, int32_t& shift) {
+  check(real > 0 && std::isfinite(real), "to_fixed_point: multiplier must be positive and finite");
+  int exponent = 0;
+  double fraction = std::frexp(real, &exponent);  // real = fraction * 2^exponent, 0.5 <= fraction < 1
+  int64_t m = std::llround(fraction * (int64_t{1} << 31));
+  if (m == (int64_t{1} << 31)) {  // rounding pushed the fraction up to 1.0
+    m /= 2;
+    exponent++;
+  }
+  int64_t s = 31 - exponent;
+  while (s > 62) {  // extremely small multiplier: give up precision, not correctness
+    m = (m + 1) / 2;
+    s--;
+  }
+  check(s >= 1, "to_fixed_point: multiplier is too large");
+  mult = static_cast<int32_t>(m);
+  shift = static_cast<int32_t>(s);
+}
+
+void to_fixed_point_pair(double a, double b, int32_t& mult_a, int32_t& mult_b, int32_t& shift) {
+  int32_t unused = 0;
+  to_fixed_point(std::max(a, b), unused, shift);  // the larger one decides the shift
+  double factor = std::ldexp(1.0, shift);
+  mult_a = static_cast<int32_t>(std::min<int64_t>(std::llround(a * factor), INT32_MAX));
+  mult_b = static_cast<int32_t>(std::min<int64_t>(std::llround(b * factor), INT32_MAX));
+}
+
+// ---------------------------------------------------------------- calibration
+
+std::map<int, float> calibrate(const Graph& g, const std::vector<Tensor>& samples) {
+  check(!samples.empty(), "calibrate: need at least one sample");
+  std::map<int, float> max_abs;
+  for (const Tensor& sample : samples) {
+    std::map<int, Tensor> all = run_graph_all(g, {sample});
+    for (const auto& entry : all) {
+      float& m = max_abs[entry.first];  // starts at 0
+      for (float v : entry.second.f32) m = std::max(m, std::fabs(v));
+    }
+  }
+  return max_abs;
+}
+
+// ---------------------------------------------------------------- quantization
+
+bool npu_supports(OpKind op) {
+  return op == OpKind::Conv2D || op == OpKind::Gemm || op == OpKind::Relu ||
+         op == OpKind::MaxPool || op == OpKind::AvgPool || op == OpKind::Add;
+}
+
+static float scale_for(float max_abs) {
+  return max_abs > 0 ? max_abs / 127.0f : 1.0f / 127.0f;  // all-zero tensor: any scale works
+}
+
+// Ops whose int8 kernel does not rescale: the output must use the input's scale.
+static bool keeps_scale(OpKind op) { return op == OpKind::Relu || op == OpKind::MaxPool; }
+
+static std::map<int, float> choose_scales(const Graph& g, const std::map<int, float>& max_abs) {
+  std::map<int, float> scale;
+  for (const auto& entry : max_abs) scale[entry.first] = scale_for(entry.second);
+
+  for (const Node& n : g.nodes) {
+    // If the only user is a Relu, negative values will be thrown away. Do not spend
+    // int8 range on them: adopt the range measured *after* the Relu.
+    std::vector<int> users = g.users_of(n.output);
+    bool into_relu = g.has_single_use(n.output) && g.nodes[users[0]].op == OpKind::Relu;
+    if (into_relu && !keeps_scale(n.op)) scale[n.output] = scale[g.nodes[users[0]].output];
+    if (keeps_scale(n.op)) scale[n.output] = scale[n.inputs[0]];
+  }
+  return scale;
+}
+
+// Quantizes weight and bias of a Conv2D / Gemm, one scale per output channel.
+static void quantize_weights(Graph& q, Node& n, const Tensor& w, const Tensor& b, float s_in,
+                             float s_out) {
+  int channels = w.shape[0];
+  int64_t per_channel = w.size() / channels;
+  Tensor qw = make_tensor(DType::I8, w.shape);
+  Tensor qb = make_tensor(DType::I32, b.shape);
+  n.attrs.mult.resize(channels);
+  n.attrs.shift.resize(channels);
+
+  for (int c = 0; c < channels; c++) {
+    const float* src = w.f32.data() + c * per_channel;
+    float biggest = 0.0f;
+    for (int64_t i = 0; i < per_channel; i++) biggest = std::max(biggest, std::fabs(src[i]));
+    double s_w = scale_for(biggest);
+    double s_bias = static_cast<double>(s_in) * s_w;  // scale of the int32 accumulator
+
+    for (int64_t i = 0; i < per_channel; i++) {
+      int64_t v = std::llround(src[i] / s_w);
+      qw.i8[c * per_channel + i] = clamp_i8(v, -127, 127);
+    }
+    double bias = std::round(b.f32[c] / s_bias);
+    qb.i32[c] = static_cast<int32_t>(std::min(1e9, std::max(-1e9, bias)));
+    to_fixed_point(s_bias / s_out, n.attrs.mult[c], n.attrs.shift[c]);
+  }
+  n.inputs[1] = q.add_constant(n.name + ".qweight", qw);
+  n.inputs[2] = q.add_constant(n.name + ".qbias", qb);
+}
+
+Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
+  std::map<int, float> scale = choose_scales(g, max_abs);
+
+  Graph q;
+  q.name = g.name + "_int8";
+  std::map<int, int> as_f32;  // old value id -> id of its f32 version in q
+  std::map<int, int> as_i8;   // old value id -> id of its int8 version in q
+
+  for (int id : g.inputs) as_f32[id] = q.add_input(g.values[id].name, g.values[id].shape);
+
+  // Fetch a value in the wanted type, inserting a conversion the first time it is needed.
+  auto get_f32 = [&](int id) {
+    if (as_f32.count(id) == 0) {
+      as_f32[id] = g.values[id].is_const
+                       ? q.add_constant(g.values[id].name, g.values[id].data)
+                       : q.add_node(OpKind::Dequantize, g.values[id].name + ".f32", {as_i8.at(id)});
+    }
+    return as_f32[id];
+  };
+  auto get_i8 = [&](int id) {
+    if (as_i8.count(id) == 0) {
+      check(!g.values[id].is_const, "quantize: constant activations are not supported");
+      as_i8[id] = q.add_node(OpKind::Quantize, g.values[id].name + ".i8", {as_f32.at(id)});
+      q.values[as_i8[id]].scale = scale.at(id);
+    }
+    return as_i8[id];
+  };
+
+  for (const Node& n : g.nodes) {
+    if (!npu_supports(n.op)) {
+      std::vector<int> inputs;
+      for (int in : n.inputs) inputs.push_back(get_f32(in));
+      as_f32[n.output] = q.add_node(n.op, n.name, inputs, n.attrs);
+      continue;
+    }
+
+    Node qn = n;
+    float s_out = scale.at(n.output);
+    float s_in = scale.at(n.inputs[0]);
+    qn.inputs[0] = get_i8(n.inputs[0]);
+
+    if (n.op == OpKind::Conv2D || n.op == OpKind::Gemm) {
+      const Value& w = g.values[n.inputs[1]];
+      const Value& b = g.values[n.inputs[2]];
+      check(w.is_const && b.is_const, n.name + ": weight and bias must be constants");
+      quantize_weights(q, qn, w.data, b.data, s_in, s_out);
+    }
+    if (n.op == OpKind::Add) {
+      qn.inputs[1] = get_i8(n.inputs[1]);
+      double ratio_a = static_cast<double>(s_in) / s_out;
+      double ratio_b = static_cast<double>(scale.at(n.inputs[1])) / s_out;
+      qn.attrs.mult.resize(2);
+      qn.attrs.shift.resize(1);
+      to_fixed_point_pair(ratio_a, ratio_b, qn.attrs.mult[0], qn.attrs.mult[1], qn.attrs.shift[0]);
+    }
+    if (n.op == OpKind::AvgPool) {
+      double window = static_cast<double>(n.attrs.kernel) * n.attrs.kernel;
+      qn.attrs.mult.resize(1);
+      qn.attrs.shift.resize(1);
+      to_fixed_point(s_in / (window * s_out), qn.attrs.mult[0], qn.attrs.shift[0]);
+    }
+
+    as_i8[n.output] = q.add_node(qn.op, qn.name, qn.inputs, qn.attrs);
+    q.values[as_i8[n.output]].scale = s_out;
+  }
+
+  for (int id : g.outputs) q.outputs.push_back(get_f32(id));
+  verify(q);
+  return q;
+}
+
+}  // namespace tnpu
