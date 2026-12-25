@@ -80,18 +80,18 @@ static void test_program_file() {
   Graph g = load_tgraph("models/cnn.tgraph");
   std::vector<Tensor> images = load_idx_images("models/data/test-images.idx", 1);
   CompileResult r = compile_model(g, images, CompileOptions());
-  save_program(r.program, "build/test_program.tnpu");
-  Program p = load_program("build/test_program.tnpu");
+  save_program(r.program, temp_path("test_program.tnpu"));
+  Program p = load_program(temp_path("test_program.tnpu"));
   expect(to_string(p) == to_string(r.program), "same program after a round trip");
   Session a(r.program), b(p);
   expect(max_abs_diff(a.run(images[0]), b.run(images[0])) == 0, "same result after a round trip");
 
   // A damaged file must give an error, never a crash.
-  std::vector<uint8_t> bytes = read_binary_file("build/test_program.tnpu");
+  std::vector<uint8_t> bytes = read_binary_file(temp_path("test_program.tnpu"));
   for (size_t size : {size_t{0}, size_t{3}, size_t{40}, bytes.size() / 2, bytes.size() - 1}) {
-    std::ofstream("build/test_truncated.tnpu", std::ios::binary)
+    std::ofstream(temp_path("test_truncated.tnpu"), std::ios::binary)
         .write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(size));
-    expect_error([] { load_program("build/test_truncated.tnpu"); }, "test_truncated.tnpu");
+    expect_error([] { load_program(temp_path("test_truncated.tnpu")); }, "test_truncated.tnpu");
   }
 }
 

@@ -48,19 +48,19 @@ static void test_matches_pytorch(const std::string& name) {
 static void test_save_and_load() {
   RandomGraph r(7);
   Graph g = r.make();
-  save_tgraph(g, "build/test_roundtrip.tgraph");
-  Graph h = load_tgraph("build/test_roundtrip.tgraph");
+  save_tgraph(g, temp_path("test_roundtrip.tgraph"));
+  Graph h = load_tgraph(temp_path("test_roundtrip.tgraph"));
   Tensor x = r.random_tensor(g.values[g.inputs[0]].shape, 1.0f);
   expect(max_abs_diff(run_graph(g, {x}), run_graph(h, {x})) == 0, "same result after a round trip");
 }
 
 static void test_import_errors() {
-  std::ofstream("build/test_bad.bin");
-  std::ofstream("build/test_bad.tgraph") << "tgraph 1\nname bad\ninput x 1,4\nnode Frobnicate y x\noutput y\n";
-  expect_error([] { load_tgraph("build/test_bad.tgraph"); }, "test_bad.tgraph:4: unknown op Frobnicate");
-  std::ofstream("build/test_bad.tgraph") << "tgraph 1\nname bad\nconst w 100 0\n";
-  expect_error([] { load_tgraph("build/test_bad.tgraph"); }, "too small");
-  expect_error([] { load_tgraph("build/does_not_exist.tgraph"); }, "cannot open");
+  std::ofstream(temp_path("test_bad.bin"));
+  std::ofstream(temp_path("test_bad.tgraph")) << "tgraph 1\nname bad\ninput x 1,4\nnode Frobnicate y x\noutput y\n";
+  expect_error([] { load_tgraph(temp_path("test_bad.tgraph")); }, "test_bad.tgraph:4: unknown op Frobnicate");
+  std::ofstream(temp_path("test_bad.tgraph")) << "tgraph 1\nname bad\nconst w 100 0\n";
+  expect_error([] { load_tgraph(temp_path("test_bad.tgraph")); }, "too small");
+  expect_error([] { load_tgraph(temp_path("does_not_exist.tgraph")); }, "cannot open");
 }
 
 int main() {

@@ -3,6 +3,7 @@
 
 #include <cstdio>
 #include <exception>
+#include <filesystem>
 #include <functional>
 #include <stdexcept>
 #include <string>
@@ -12,6 +13,11 @@ struct TestCase {
   std::string name;
   std::function<void()> body;
 };
+
+// A path in the system's temporary directory.
+inline std::string temp_path(const std::string& file) {
+  return (std::filesystem::temp_directory_path() / file).string();
+}
 
 inline void expect(bool ok, const std::string& what) {
   if (!ok) throw std::runtime_error("expectation failed: " + what);
