@@ -154,8 +154,8 @@ scene('需要先会什么？', () => {
 
 scene('准备环境', () => {
   const c = terminal('终端', '# Ubuntu', '100% tests', { x: 260, width: 1400, size: 32, title: '终端' });
-  say('现在来准备环境。你只需要两样东西，一个 C++ 编译器，还有 CMake。', { '两样东西': () => c.show() });
-  say('在 Ubuntu 上，用 apt 安装。如果是 Mac，就用下面这一行。', { 'Ubuntu': () => { c.reveal('# Ubuntu', 'sudo apt'); }, '下面': () => c.reveal('# macOS', 'xcode') });
+  say('现在来准备环境。你只需要两样东西，一个 C++ 编译器，还有 CMake。', { '两样东西': () => { c.show(); c.reveal('# Ubuntu', 'sudo apt'); } });
+  say('在 Ubuntu 上，用 apt 安装。如果是 Mac，就用下面这一行。', { 'Ubuntu': () => c.focus('# Ubuntu', 'sudo apt'), '下面': () => c.reveal('# macOS', 'xcode').focus('# macOS', 'xcode') });
   say('装好以后，在项目的文件夹里，输入三个命令。第一个产生构建文件，第二个编译，第三个跑所有的测试。', { '第一个': () => c.reveal('cmake -S').focus('cmake -S'), '第二个': () => c.reveal('cmake --build').focus('cmake --build'), '第三个': () => c.reveal('ctest').focus('ctest') });
   say('看到百分之百通过，就代表环境没有问题。', { '百分之百': () => c.reveal('100% tests').focus('100% tests') });
   say('C++ 的部分，没有用到任何第三方的库。PyTorch 只用来训练模型，而训练好的模型已经附在项目里，所以现在都不用装。');

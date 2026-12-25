@@ -3,6 +3,7 @@
 Usage: pip install markdown pygments && python tools/site/build.py [output folder]
 """
 import html
+import json
 import os
 import re
 import shutil
@@ -20,6 +21,10 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site")
 REPO = "https://github.com/Serenity0204/ai-compiler-from-scratch"
 BLOB = REPO + "/blob/master/"
 CODE = (".h", ".cpp", ".py", ".sh")
+
+# Length and sections of each video, written by tools/video/publish.py. The videos themselves
+# are on the branch "videos"; pages.yml copies them into the site.
+VIDEOS = json.load(open(os.path.join(ROOT, "tools", "video", "videos.json"), encoding="utf-8"))
 
 PARTS = [("开始", ["ch00", "ch01", "ch02", "ch03"]), ("让模型变小", ["ch04", "ch05"]),
          ("认识硬件", ["ch06"]), ("为硬件编译", ["ch07", "ch08", "ch09", "ch10", "ch11"]),
@@ -90,6 +95,23 @@ def render_code(step):
             f'{"".join(panels)}</section>')
 
 
+def clock(seconds):
+    return f"{int(seconds) // 60}:{int(seconds) % 60:02d}"
+
+
+def render_video(step, title):
+    video = VIDEOS.get(step[:4])
+    if not video:
+        return ""
+    src = f"../videos/{step[:4]}"
+    sections = "".join(f'<li><a href="{src}.mp4#t={int(s["start"])}" data-time="{s["start"]}"><b>{clock(s["start"])}</b>{html.escape(s["title"])}</a></li>'
+                       for s in video["sections"])
+    return (f'<section class="video" aria-label="讲解影片"><video controls playsinline preload="none" width="1920" height="1080" '
+            f'poster="{src}.jpg" src="{src}.mp4" aria-label="{html.escape(title)}：讲解影片"></video>'
+            f'<details><summary>影片段落（{clock(video["duration"])}）</summary><ol>{sections}</ol></details>'
+            f'<p>影片和下面的文字内容相同，可以先看影片，再读代码。配音由电脑合成。</p></section>')
+
+
 def sidebar(steps, current, prefix):
     out = [f'<a class="brand" href="{prefix}">TinyNPU</a><p class="tagline">从零用 C++ 写一个 AI 编译器</p>']
     for part, keys in PARTS:
@@ -140,6 +162,7 @@ def main():
         text = render_text(step)
         # The last paragraph holds the previous / next links for GitHub. The site has its own.
         text = re.sub(r"(<hr ?/?>\s*)?<p>(上一章|下一章)：(?:(?!</p>).)*</p>\s*$", "", text, flags=re.S)
+        text = text.replace("</h1>", "</h1>" + render_video(step, title), 1)
         links = []
         for j, label in ((i - 1, "上一章"), (i + 1, "下一章")):
             if 0 <= j < len(steps):
@@ -160,10 +183,12 @@ def main():
                 number, title = title_of(step)
                 got = re.search(r"\*\*这一章你会得到\*\*：(.*)", read(STEPS, step, "README.md")).group(1).strip()
                 got = re.sub(r"[*`]", "", got)
-                rows += f'<li><a href="{step}/"><b>{number}</b><span><strong>{html.escape(title)}</strong>{html.escape(got)}</span></a></li>'
+                video = VIDEOS.get(step[:4])
+                length = f'<small>影片 {clock(video["duration"])}</small>' if video else ""
+                rows += f'<li><a href="{step}/"><b>{number}</b><span><strong>{html.escape(title)}{length}</strong>{html.escape(got)}</span></a></li>'
         cards.append(f'<section><h2>{part}</h2><ol class="chapters">{rows}</ol></section>')
     home = f"""<div class="home"><h1>从零用 C++ 写一个 AI 编译器</h1>
-<p class="lead">把 PyTorch 模型一步步变成加速器指令，再真正跑起来。只用基础 C++ 语法与 STL，每一步都有插图、手算例子和可以执行的代码。</p>
+<p class="lead">把 PyTorch 模型一步步变成加速器指令，再真正跑起来。只用基础 C++ 语法与 STL，每一步都有讲解影片、插图、手算例子和可以执行的代码。</p>
 <p class="actions"><a class="button" href="ch00_overview/">从第 00 章开始</a><a href="{REPO}">GitHub 上的源代码</a></p>
 <a class="figure" href="ch00_overview/images/ch00_journey.svg"><img alt="一个模型从 PyTorch 到芯片的旅程" src="ch00_overview/images/ch00_journey.svg"></a>
 {"".join(cards)}</div>"""

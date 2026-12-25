@@ -1,3 +1,25 @@
+// The list of sections below the video: click to jump, the current one is marked.
+(function () {
+  var video = document.querySelector('.video video');
+  if (!video) return;
+  var links = Array.prototype.slice.call(document.querySelectorAll('.video li a'));
+  links.forEach(function (a) {
+    a.addEventListener('click', function (event) {
+      event.preventDefault();
+      video.currentTime = Number(a.dataset.time);
+      video.play();
+      video.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  video.addEventListener('timeupdate', function () {
+    var now = links.filter(function (a) { return Number(a.dataset.time) <= video.currentTime + 0.05; }).pop();
+    links.forEach(function (a) {
+      if (a === now) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  });
+})();
+
 // Shows one source file at a time. Without JavaScript all files are simply listed.
 (function () {
   var tabs = document.querySelectorAll('.tabs a');
