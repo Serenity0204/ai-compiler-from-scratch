@@ -1030,5 +1030,86 @@
     "start": 618.9
    }
   ]
+ },
+ "ch13": {
+  "duration": 648,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "MLIR 是什么？",
+    "start": 13.4
+   },
+   {
+    "title": "新名字对照表",
+    "start": 61.7
+   },
+   {
+    "title": "方言：dialect",
+    "start": 95.9
+   },
+   {
+    "title": "我们会用到的方言",
+    "start": 130.7
+   },
+   {
+    "title": "一层一层往下降",
+    "start": 163.3
+   },
+   {
+    "title": "读懂一行 MLIR",
+    "start": 200.2
+   },
+   {
+    "title": "linalg.generic：只说三件事",
+    "start": 237.6
+   },
+   {
+    "title": "加 bias，也是同一个 op",
+    "start": 276.7
+   },
+   {
+    "title": "outs 是什么？",
+    "start": 306.5
+   },
+   {
+    "title": "我们怎么产生它？",
+    "start": 337.4
+   },
+   {
+    "title": "要小心的细节",
+    "start": 377.8
+   },
+   {
+    "title": "跑起来",
+    "start": 413.1
+   },
+   {
+    "title": "真的编译成机器码",
+    "start": 437.9
+   },
+   {
+    "title": "tensor 和 memref",
+    "start": 478.1
+   },
+   {
+    "title": "常见错误",
+    "start": 505.4
+   },
+   {
+    "title": "动动脑",
+    "start": 538.8
+   },
+   {
+    "title": "动动脑",
+    "start": 576.1
+   },
+   {
+    "title": "小结",
+    "start": 612.6
+   }
+  ]
  }
 }
