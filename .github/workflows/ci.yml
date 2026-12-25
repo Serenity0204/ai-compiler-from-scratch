@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include:
+          - {name: gcc, cxx: g++, flags: ""}
+          - {name: clang, cxx: clang++, flags: ""}
+          - {name: sanitizers, cxx: g++, flags: "-DTNPU_SANITIZE=ON"}
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_CXX_FLAGS=-Werror ${{ matrix.flags }}
+      - run: cmake --build build -j4
+      - run: ctest --test-dir build --output-on-failure -j4
