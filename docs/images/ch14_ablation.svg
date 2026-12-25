@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="478" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一个一个打开优化，CNN 变快多少？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">两张图用同一组设定。数字来自 ch14 demo，横轴都从 0 开始</text>
+<text x="200" y="110" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">每张图片的 cycles</text>
+<text x="186" y="150" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">什么都不做</text>
+<path d="M200 130 H527.6 q4 0 4 4 V154 q0 4 -4 4 H200 Z" fill="#7C3AED"/>
+<text x="542" y="150" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">68,265  （1.00×）</text>
+<text x="186" y="202" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">+ 算子融合</text>
+<path d="M200 182 H412.5 q4 0 4 4 V206 q0 4 -4 4 H200 Z" fill="#7C3AED"/>
+<text x="427" y="202" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">44,581  （1.53×）</text>
+<text x="186" y="254" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">+ 内存规划</text>
+<path d="M200 234 H412.5 q4 0 4 4 V258 q0 4 -4 4 H200 Z" fill="#7C3AED"/>
+<text x="427" y="254" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">44,581  （1.53×）</text>
+<text x="186" y="306" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">+ 引擎并行</text>
+<path d="M200 286 H404.6 q4 0 4 4 V310 q0 4 -4 4 H200 Z" fill="#7C3AED"/>
+<text x="419" y="306" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">42,949  （1.59×）</text>
+<text x="186" y="358" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">+ 双缓冲与列表调度</text>
+<path d="M200 338 H350.9 q4 0 4 4 V362 q0 4 -4 4 H200 Z" fill="#7C3AED"/>
+<text x="365" y="358" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">31,891  （2.14×）</text>
+<line x1="200" y1="122" x2="200" y2="386" stroke="#94A3B8" stroke-width="1.6"/>
+<text x="760" y="110" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">DRAM 流量（bytes）</text>
+<path d="M760 130 H1050.9 q4 0 4 4 V154 q0 4 -4 4 H760 Z" fill="#EA8A0B"/>
+<text x="1065" y="150" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">266,402</text>
+<path d="M760 182 H871.4 q4 0 4 4 V206 q0 4 -4 4 H760 Z" fill="#EA8A0B"/>
+<text x="885" y="202" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">104,226</text>
+<path d="M760 234 H871.4 q4 0 4 4 V258 q0 4 -4 4 H760 Z" fill="#EA8A0B"/>
+<text x="885" y="254" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">104,226</text>
+<path d="M760 286 H871.4 q4 0 4 4 V310 q0 4 -4 4 H760 Z" fill="#EA8A0B"/>
+<text x="885" y="306" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">104,226</text>
+<path d="M760 338 H906.4 q4 0 4 4 V362 q0 4 -4 4 H760 Z" fill="#EA8A0B"/>
+<text x="920" y="358" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">135,866</text>
+<line x1="760" y1="122" x2="760" y2="386" stroke="#94A3B8" stroke-width="1.6"/>
+<rect x="32" y="404" width="1136" height="50" rx="10" fill="#F1F5F9"/>
+<text x="600.0" y="434.0" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">最后一步多搬了 30% 的数据（切得更碎，halo 变多），却快了 26%：因为搬运和计算同时进行。流量少不等于一定快</text>
+</svg>

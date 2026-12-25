@@ -1,7 +1,7 @@
 # 第 01 章　Tensor 与计算图
 
-> **这一章你会得到**：编译器的地基，也就是一套能描述神经网络的数据结构（IR）。
-> **对应代码**：`include/tnpu/tensor.h`、`src/tensor.cpp`、`include/tnpu/graph.h`、`src/graph.cpp`
+> **这一章你会得到**：编译器的地基，也就是一套能描述神经网络的数据结构（IR）。  
+> **对应代码**：`include/tnpu/tensor.h`、`src/tensor.cpp`、`include/tnpu/graph.h`、`src/graph.cpp`  
 > **Demo**：`./build/ch01_graph`
 
 ---
@@ -399,4 +399,4 @@ wrong shapes   -> Add with input [1, 8, 16, 16]: expects two equal shapes
 
 > **面试时可以这样说**：「我的 IR 是一个 SSA 形式的计算图，用整数 id 表示 value，节点保持拓扑顺序。每个 pass 之后都会跑 verifier，检查 use-before-def、重复定义和形状一致性。」
 
-上一章：[第 00 章](ch00_overview.md)　｜　下一章：第 02 章　导入 PyTorch 模型（制作中）
+上一章：[第 00 章](ch00_overview.md)　｜　下一章：[第 02 章　导入 PyTorch 模型](ch02_import.md)

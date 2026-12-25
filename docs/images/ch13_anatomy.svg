@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="418" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">读懂一行 MLIR</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">这是我们的编译器输出的 Relu，外加逐段注解</text>
+<rect x="32" y="92" width="1136" height="176" rx="12" fill="#0F172A"/>
+<text x="50" y="120" font-size="13.5" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"><tspan fill="#FCD34D">%7</tspan><tspan fill="#E2E8F0"> = </tspan><tspan fill="#C4B5FD">linalg.generic</tspan><tspan fill="#94A3B8"> {indexing_maps = [</tspan><tspan fill="#6EE7B7">(d0,d1)-&gt;(d0,d1), (d0,d1)-&gt;(d0,d1)</tspan><tspan fill="#94A3B8">], iterator_types = [</tspan><tspan fill="#6EE7B7">"parallel", "parallel"</tspan><tspan fill="#94A3B8">]}</tspan></text>
+<text x="50" y="146" font-size="13.5" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"><tspan fill="#94A3B8">    ins(</tspan><tspan fill="#FCD34D">%5</tspan><tspan fill="#7DD3FC"> : tensor&lt;1x2xf32&gt;</tspan><tspan fill="#94A3B8">) outs(</tspan><tspan fill="#FCD34D">%6</tspan><tspan fill="#7DD3FC"> : tensor&lt;1x2xf32&gt;</tspan><tspan fill="#94A3B8">) {</tspan></text>
+<text x="50" y="172" font-size="13.5" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"><tspan fill="#FDBA74">  ^bb0(%in: f32, %out: f32):</tspan></text>
+<text x="50" y="198" font-size="13.5" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"><tspan fill="#FDBA74">    %m = arith.maximumf %in, %zero : f32</tspan></text>
+<text x="50" y="224" font-size="13.5" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"><tspan fill="#FDBA74">    linalg.yield %m : f32</tspan></text>
+<text x="50" y="250" font-size="13.5" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"><tspan fill="#94A3B8">  } -&gt; </tspan><tspan fill="#7DD3FC">tensor&lt;1x2xf32&gt;</tspan></text>
+<rect x="32" y="286" width="220" height="108" rx="10" fill="white" stroke="#B7860B" stroke-width="1.6"/>
+<rect x="32" y="286" width="8" height="108" rx="3" fill="#B7860B"/>
+<text x="54" y="316" font-size="15" fill="#B7860B" text-anchor="start" font-weight="700" xml:space="preserve">值（SSA）</text>
+<text x="54" y="344" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">%7 只定义一次，</text>
+<text x="54" y="366" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">跟第 01 章一样</text>
+<rect x="261" y="286" width="220" height="108" rx="10" fill="white" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="261" y="286" width="8" height="108" rx="3" fill="#7C3AED"/>
+<text x="283" y="316" font-size="15" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">操作 = 方言.名字</text>
+<text x="283" y="344" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">linalg 方言里的</text>
+<text x="283" y="366" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">generic 操作</text>
+<rect x="490" y="286" width="220" height="108" rx="10" fill="white" stroke="#0E9F6E" stroke-width="1.6"/>
+<rect x="490" y="286" width="8" height="108" rx="3" fill="#0E9F6E"/>
+<text x="512" y="316" font-size="15" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">怎么走循环</text>
+<text x="512" y="344" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">元素对元素，</text>
+<text x="512" y="366" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">每个循环都可并行</text>
+<rect x="719" y="286" width="220" height="108" rx="10" fill="white" stroke="#0284C7" stroke-width="1.6"/>
+<rect x="719" y="286" width="8" height="108" rx="3" fill="#0284C7"/>
+<text x="741" y="316" font-size="15" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">类型</text>
+<text x="741" y="344" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">写清楚形状</text>
+<text x="741" y="366" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">与 dtype</text>
+<rect x="948" y="286" width="220" height="108" rx="10" fill="white" stroke="#EA8A0B" stroke-width="1.6"/>
+<rect x="948" y="286" width="8" height="108" rx="3" fill="#EA8A0B"/>
+<text x="970" y="316" font-size="15" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">region（区域）</text>
+<text x="970" y="344" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">操作里面装的代码：</text>
+<text x="970" y="366" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">每个元素怎么算</text>
+</svg>

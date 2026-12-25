@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="498" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">从 PyTorch 到 C++：两个文件</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">一个文本文件写「怎么算」，一个二进制文件放「权重数字」</text>
+<rect x="32" y="100" width="300" height="300" rx="14" fill="white" stroke="#DC2F45" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="182" y="130" font-size="17" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">PyTorch 模型</text>
+<rect x="48" y="146" width="268" height="116" rx="8" fill="#0F172A"/>
+<text x="62" y="172" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">def forward(self, x):</text>
+<text x="62" y="196" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">  h = self.fc1(x)</text>
+<text x="62" y="220" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">  h = self.relu1(h)</text>
+<text x="62" y="244" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">  return self.fc2(h)</text>
+<text x="182" y="292" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">torch.fx 用一个「假的」x 跑一次</text>
+<text x="182" y="313" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">forward，边跑边记录每个运算</text>
+<rect x="62" y="338" width="66" height="32" rx="14" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="95.0" y="358.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">fc1</text>
+<rect x="144" y="338" width="66" height="32" rx="14" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="177.0" y="358.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">relu1</text>
+<path d="M129 354 L142 354" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="226" y="338" width="66" height="32" rx="14" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="259.0" y="358.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">fc2</text>
+<path d="M211 354 L224 354" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M336 190 L384 190" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<path d="M336 340 L384 340" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="390" y="100" width="444" height="180" rx="14" fill="white" stroke="#0284C7" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="410" y="128" font-size="15" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">mlp.tgraph（文字，节选）</text>
+<text x="410" y="158" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">input x 1,1,28,28</text>
+<text x="410" y="182" font-size="14" fill="#B7860B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">const fc1.weight 128,784 0</text>
+<text x="410" y="206" font-size="14" fill="#7C3AED" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">const fc1.bias 128 401408</text>
+<text x="410" y="230" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">node Gemm fc1 x,fc1.weight,fc1.bias</text>
+<text x="410" y="254" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">node Relu relu1 fc1</text>
+<rect x="390" y="304" width="444" height="96" rx="14" fill="white" stroke="#B7860B" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="410" y="330" font-size="15" fill="#B7860B" text-anchor="start" font-weight="700" xml:space="preserve">mlp.bin（纯数字）</text>
+<rect x="410" y="344" width="300" height="32" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="560" y="365" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fc1.weight</text>
+<rect x="710" y="344" width="40" height="32" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="750" y="344" width="66" height="32" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="783" y="365" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">...</text>
+<text x="412" y="392" font-size="12" fill="#B7860B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="710" y="392" font-size="12" fill="#7C3AED" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">401408</text>
+<path d="M838 190 L886 190" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<path d="M838 340 L886 340" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="892" y="100" width="276" height="300" rx="14" fill="white" stroke="#0E9F6E" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="1030" y="130" font-size="17" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">C++ importer</text>
+<circle cx="922" cy="170" r="13" fill="#0E9F6E"/>
+<text x="922" y="175" font-size="14" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<text x="944" y="175" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">读一行，按空格切开</text>
+<circle cx="922" cy="214" r="13" fill="#0E9F6E"/>
+<text x="922" y="219" font-size="14" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<text x="944" y="219" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">名字 → 编号（std::map）</text>
+<circle cx="922" cy="258" r="13" fill="#0E9F6E"/>
+<text x="922" y="263" font-size="14" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">3</text>
+<text x="944" y="263" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">从 .bin 复制权重</text>
+<circle cx="922" cy="302" r="13" fill="#0E9F6E"/>
+<text x="922" y="307" font-size="14" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">4</text>
+<text x="944" y="307" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">add_node 推导形状</text>
+<circle cx="922" cy="346" r="13" fill="#0E9F6E"/>
+<text x="922" y="351" font-size="14" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">5</text>
+<text x="944" y="351" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">verify 检查整张图</text>
+<rect x="32" y="428" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600.0" y="456.0" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">const 后面的数字是「在 .bin 里从第几个字节开始」：128 × 784 × 4 字节 = 401408，正好是 bias 的起点</text>
+</svg>

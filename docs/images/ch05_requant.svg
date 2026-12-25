@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="428" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一个 int8 输出是怎么算出来的</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">全程只有整数。最后的 requantize 把 32 位的大数字缩回 8 位</text>
+<rect x="32" y="110" width="120" height="128" rx="12" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="92.0" y="142" font-size="17" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">int8 输入</text>
+<text x="92.0" y="178" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x</text>
+<text x="92.0" y="212" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">-50, 25, ...</text>
+<path d="M155 174 L185 174" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="188" y="110" width="160" height="128" rx="12" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="268.0" y="142" font-size="17" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">乘加</text>
+<text x="268.0" y="178" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">acc += x · w</text>
+<text x="268.0" y="212" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">int32，装得下</text>
+<path d="M351 174 L381 174" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="384" y="110" width="140" height="128" rx="12" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="454.0" y="142" font-size="17" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">加 bias</text>
+<text x="454.0" y="178" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">acc += b</text>
+<text x="454.0" y="212" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">bias 也是 int32</text>
+<path d="M527 174 L557 174" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="560" y="110" width="150" height="128" rx="12" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="635.0" y="142" font-size="17" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">乘 mult</text>
+<text x="635.0" y="178" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">acc × mult</text>
+<text x="635.0" y="212" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">int64</text>
+<path d="M713 174 L743 174" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="746" y="110" width="190" height="128" rx="12" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="841.0" y="142" font-size="17" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">右移</text>
+<text x="841.0" y="178" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">(… + 半格) &gt;&gt; shift</text>
+<text x="841.0" y="212" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">等于除以 2^shift</text>
+<path d="M939 174 L969 174" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="972" y="110" width="160" height="128" rx="12" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="1052.0" y="142" font-size="17" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">夹住</text>
+<text x="1052.0" y="178" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[-128, 127]</text>
+<text x="1052.0" y="212" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">ReLU 时是 [0, 127]</text>
+<rect x="560" y="252" width="376" height="4" rx="2" fill="#EA8A0B"/>
+<text x="748" y="280" font-size="15" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">requantize：乘以一个小数，但不用小数</text>
+<rect x="32" y="300" width="1136" height="100" rx="10" fill="#F1F5F9"/>
+<text x="600" y="334" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">例：要乘以 0.0072，就先找到   0.0072 ≈ 1979120930 / 2^38</text>
+<text x="600" y="370" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">于是 10000 × 0.0072  =  (10000 × 1979120930) &gt;&gt; 38  =  72</text>
+</svg>

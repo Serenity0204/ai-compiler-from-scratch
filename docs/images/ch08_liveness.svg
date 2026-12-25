@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1098" height="438" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">生命周期：从被算出来，到最后一次被使用</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">时间不重叠的数据，可以住同一个地址</text>
+<text x="325.0" y="108" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">时刻 0</text>
+<text x="325.0" y="128" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">conv1</text>
+<line x1="250" y1="140" x2="250" y2="350" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="475.0" y="108" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">时刻 1</text>
+<text x="475.0" y="128" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">relu1</text>
+<line x1="400" y1="140" x2="400" y2="350" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="625.0" y="108" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">时刻 2</text>
+<text x="625.0" y="128" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">conv2</text>
+<line x1="550" y1="140" x2="550" y2="350" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="775.0" y="108" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">时刻 3</text>
+<text x="775.0" y="128" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">add</text>
+<line x1="700" y1="140" x2="700" y2="350" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="925.0" y="108" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">时刻 4</text>
+<text x="925.0" y="128" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">交给 host</text>
+<line x1="850" y1="140" x2="850" y2="350" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="1000" y1="140" x2="1000" y2="350" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="234" y="171" font-size="15" fill="#1E293B" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x</text>
+<rect x="255" y="150" width="140" height="30" rx="6" fill="#64748B"/>
+<text x="234" y="211" font-size="15" fill="#1E293B" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a = conv1(x)</text>
+<rect x="255" y="190" width="290" height="30" rx="6" fill="#7C3AED"/>
+<text x="234" y="251" font-size="15" fill="#1E293B" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">b = relu1(a)</text>
+<rect x="405" y="230" width="440" height="30" rx="6" fill="#0284C7"/>
+<text x="234" y="291" font-size="15" fill="#1E293B" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">c = conv2(b)</text>
+<rect x="555" y="270" width="290" height="30" rx="6" fill="#0E9F6E"/>
+<text x="234" y="331" font-size="15" fill="#1E293B" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">d = add(b, c)</text>
+<rect x="705" y="310" width="290" height="30" rx="6" fill="#EA8A0B"/>
+<text x="625.0" y="211" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve"></text>
+<text x="625.0" y="251" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve"></text>
+<text x="625.0" y="250" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve"></text>
+<rect x="32" y="370" width="1036" height="46" rx="10" fill="#F1F5F9"/>
+<text x="550.0" y="398.0" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">a 在时刻 1 之后就没人用了，c 在时刻 2 才出生，所以 c 可以直接住进 a 的地址。b 因为残差连接，要活到时刻 3</text>
+</svg>

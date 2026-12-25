@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1098" height="398" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">每个通道用自己的刻度（per-channel）</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">同一层里，有的通道权重很大，有的很小。共用一个 scale，小的那个会被压扁（示意图）</text>
+<rect x="32" y="92" width="506" height="226" rx="14" fill="white" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="285" y="122" font-size="17" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">整层共用一个 scale</text>
+<text x="56" y="156" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">通道 A：最大 2.0</text>
+<rect x="56" y="168" width="458" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<circle cx="168.9" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="110.5" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="239.3" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="133.3" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="94.4" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="241.7" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="468.8" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="417.1" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="401.6" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="162.7" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="301.1" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="186.8" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="141.1" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="111.8" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="159.4" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="473.0" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="429.6" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="419.8" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="417.1" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="150.2" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="201.4" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="340.8" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="387.0" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="440.9" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="452.1" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="103.3" cy="181" r="4" fill="#7C3AED"/>
+<text x="56" y="232" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">通道 B：最大 0.05</text>
+<rect x="56" y="244" width="458" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<circle cx="286.2" cy="257" r="4" fill="#0284C7"/>
+<circle cx="287.0" cy="257" r="4" fill="#0284C7"/>
+<circle cx="285.1" cy="257" r="4" fill="#0284C7"/>
+<circle cx="281.3" cy="257" r="4" fill="#0284C7"/>
+<circle cx="284.7" cy="257" r="4" fill="#0284C7"/>
+<circle cx="280.3" cy="257" r="4" fill="#0284C7"/>
+<circle cx="290.0" cy="257" r="4" fill="#0284C7"/>
+<circle cx="289.2" cy="257" r="4" fill="#0284C7"/>
+<circle cx="285.5" cy="257" r="4" fill="#0284C7"/>
+<circle cx="282.7" cy="257" r="4" fill="#0284C7"/>
+<circle cx="289.7" cy="257" r="4" fill="#0284C7"/>
+<circle cx="285.8" cy="257" r="4" fill="#0284C7"/>
+<circle cx="289.4" cy="257" r="4" fill="#0284C7"/>
+<circle cx="289.0" cy="257" r="4" fill="#0284C7"/>
+<circle cx="285.1" cy="257" r="4" fill="#0284C7"/>
+<circle cx="284.0" cy="257" r="4" fill="#0284C7"/>
+<circle cx="286.1" cy="257" r="4" fill="#0284C7"/>
+<circle cx="284.2" cy="257" r="4" fill="#0284C7"/>
+<circle cx="281.1" cy="257" r="4" fill="#0284C7"/>
+<circle cx="282.8" cy="257" r="4" fill="#0284C7"/>
+<circle cx="288.6" cy="257" r="4" fill="#0284C7"/>
+<circle cx="279.7" cy="257" r="4" fill="#0284C7"/>
+<circle cx="279.8" cy="257" r="4" fill="#0284C7"/>
+<circle cx="286.5" cy="257" r="4" fill="#0284C7"/>
+<circle cx="282.5" cy="257" r="4" fill="#0284C7"/>
+<circle cx="285.4" cy="257" r="4" fill="#0284C7"/>
+<text x="56" y="294" font-size="14" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">只用到 −3 到 3，几乎全部变成 0</text>
+<rect x="562" y="92" width="506" height="226" rx="14" fill="white" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="815" y="122" font-size="17" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">每个通道自己的 scale</text>
+<text x="586" y="156" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">通道 A：最大 2.0</text>
+<rect x="586" y="168" width="458" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<circle cx="802.4" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="745.9" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="1033.6" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="681.1" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="776.7" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="684.3" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="873.3" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="716.6" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="751.6" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="923.6" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="736.2" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="840.7" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="992.8" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="639.6" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="622.2" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="695.8" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="931.6" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="865.8" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="699.5" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="740.7" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="673.2" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="797.0" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="614.0" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="901.7" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="989.1" cy="181" r="4" fill="#7C3AED"/>
+<circle cx="1014.9" cy="181" r="4" fill="#7C3AED"/>
+<text x="586" y="232" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">通道 B：最大 0.05</text>
+<rect x="586" y="244" width="458" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<circle cx="918.3" cy="257" r="4" fill="#0284C7"/>
+<circle cx="1017.2" cy="257" r="4" fill="#0284C7"/>
+<circle cx="603.2" cy="257" r="4" fill="#0284C7"/>
+<circle cx="722.2" cy="257" r="4" fill="#0284C7"/>
+<circle cx="1019.9" cy="257" r="4" fill="#0284C7"/>
+<circle cx="936.0" cy="257" r="4" fill="#0284C7"/>
+<circle cx="775.6" cy="257" r="4" fill="#0284C7"/>
+<circle cx="1009.9" cy="257" r="4" fill="#0284C7"/>
+<circle cx="868.0" cy="257" r="4" fill="#0284C7"/>
+<circle cx="954.8" cy="257" r="4" fill="#0284C7"/>
+<circle cx="724.2" cy="257" r="4" fill="#0284C7"/>
+<circle cx="679.3" cy="257" r="4" fill="#0284C7"/>
+<circle cx="790.4" cy="257" r="4" fill="#0284C7"/>
+<circle cx="655.1" cy="257" r="4" fill="#0284C7"/>
+<circle cx="763.0" cy="257" r="4" fill="#0284C7"/>
+<circle cx="1018.1" cy="257" r="4" fill="#0284C7"/>
+<circle cx="740.8" cy="257" r="4" fill="#0284C7"/>
+<circle cx="599.3" cy="257" r="4" fill="#0284C7"/>
+<circle cx="614.9" cy="257" r="4" fill="#0284C7"/>
+<circle cx="669.7" cy="257" r="4" fill="#0284C7"/>
+<circle cx="939.8" cy="257" r="4" fill="#0284C7"/>
+<circle cx="754.6" cy="257" r="4" fill="#0284C7"/>
+<circle cx="722.8" cy="257" r="4" fill="#0284C7"/>
+<circle cx="637.9" cy="257" r="4" fill="#0284C7"/>
+<circle cx="1026.8" cy="257" r="4" fill="#0284C7"/>
+<circle cx="781.6" cy="257" r="4" fill="#0284C7"/>
+<text x="586" y="294" font-size="14" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">用满 −127 到 127</text>
+<rect x="32" y="336" width="1036" height="46" rx="10" fill="#F1F5F9"/>
+<text x="550.0" y="364.0" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">代价几乎为零：requantize 本来就是每个输出通道做一次，只要让每个通道带自己的 mult 和 shift 就好</text>
+</svg>

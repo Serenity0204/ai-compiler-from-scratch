@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1098" height="418" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">卷积：拿一个小窗口，在图片上滑动</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">窗口盖住的数字与权重相乘再全部相加，最后加上 bias</text>
+<rect x="60" y="120" width="58" height="58" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="3"/>
+<text x="89" y="157" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<rect x="122" y="120" width="58" height="58" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="3"/>
+<text x="151" y="157" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<rect x="184" y="120" width="58" height="58" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="213" y="157" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">3</text>
+<rect x="60" y="182" width="58" height="58" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="3"/>
+<text x="89" y="219" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">4</text>
+<rect x="122" y="182" width="58" height="58" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="3"/>
+<text x="151" y="219" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">5</text>
+<rect x="184" y="182" width="58" height="58" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="213" y="219" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">6</text>
+<rect x="60" y="244" width="58" height="58" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="89" y="281" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">7</text>
+<rect x="122" y="244" width="58" height="58" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="151" y="281" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">8</text>
+<rect x="184" y="244" width="58" height="58" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="213" y="281" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">9</text>
+<text x="151" y="334" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">输入 3×3</text>
+<text x="290" y="220" font-size="30" fill="#5B6B82" text-anchor="middle" xml:space="preserve">×</text>
+<rect x="330" y="150" width="58" height="58" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="359" y="187" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<rect x="392" y="150" width="58" height="58" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="421" y="187" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">0</text>
+<rect x="330" y="212" width="58" height="58" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="359" y="249" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">0</text>
+<rect x="392" y="212" width="58" height="58" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="421" y="249" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<text x="390" y="334" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">权重 2×2，bias = 10</text>
+<path d="M470 212 L530 212" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="544" y="130" width="276" height="164" rx="10" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="562" y="162" font-size="18" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1×1 + 2×0</text>
+<text x="562" y="196" font-size="18" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+ 4×0 + 5×1</text>
+<text x="562" y="230" font-size="18" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+ 10（bias）</text>
+<text x="562" y="264" font-size="18" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">= 16</text>
+<path d="M832 212 L880 212" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" marker-end="url(#m1E293B)"/>
+<rect x="900" y="142" width="66" height="66" rx="6" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="933" y="183" font-size="22" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">16</text>
+<rect x="972" y="142" width="66" height="66" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="1005" y="183" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">18</text>
+<rect x="900" y="214" width="66" height="66" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="933" y="255" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">22</text>
+<rect x="972" y="214" width="66" height="66" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="1005" y="255" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">24</text>
+<text x="969" y="334" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">输出 2×2</text>
+<rect x="32" y="356" width="1036" height="46" rx="10" fill="#F1F5F9"/>
+<text x="550.0" y="384.0" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">窗口能停在 2×2 个位置，所以输出是 2×2。这个例子在第 03 章的 demo 里会真的跑一次，第 06 章再用手写指令跑一次</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1098" height="418" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">解释器是「标准答案」</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">编译器每改写一次程序，都拿同一张图片去对答案</text>
+<rect x="40" y="176" width="120" height="70" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="100.0" y="216.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">同一张图片</text>
+<path d="M163 211 L200 211 L200 122 L236 122" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="240" y="100" width="270" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="375.0" y="127.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">PyTorch</text>
+<path d="M514 122 L566 122" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="570" y="100" width="96" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="618.0" y="127.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">答案</text>
+<text x="690" y="128" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">允许 1e-5 以内的误差</text>
+<path d="M163 211 L200 211 L200 182 L236 182" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="240" y="160" width="270" height="44" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="375.0" y="187.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">解释器（本章）</text>
+<path d="M514 182 L566 182" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="570" y="160" width="96" height="44" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="618.0" y="187.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">答案</text>
+<text x="690" y="188" font-size="14" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">标准答案</text>
+<path d="M163 211 L200 211 L200 242 L236 242" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="240" y="220" width="270" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="375.0" y="247.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">优化后的图（第 04 章）</text>
+<path d="M514 242 L566 242" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="570" y="220" width="96" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="618.0" y="247.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">答案</text>
+<text x="690" y="248" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">允许极小的浮点误差</text>
+<path d="M163 211 L200 211 L200 302 L236 302" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="240" y="280" width="270" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="375.0" y="307.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">芯片模拟器（第 06 章起）</text>
+<path d="M514 302 L566 302" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="570" y="280" width="96" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="618.0" y="307.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">答案</text>
+<text x="690" y="308" font-size="14" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">与 int8 解释器：一个 bit 都不能差</text>
+<rect x="32" y="356" width="1036" height="46" rx="10" fill="#F1F5F9"/>
+<text x="550.0" y="384.0" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">只要有一个够简单、够可信的版本，后面再复杂的优化都不怕：不一样就是有 bug，而且马上知道是哪一步造成的</text>
+</svg>
