@@ -33,7 +33,10 @@ function serve() {
 function inputs() {
   const list = fs.readFileSync(path.join(__dirname, name + '.js'), 'utf8').match(/^\/\/ uses: (.*)$/m);
   const files = {};
-  for (const f of list ? list[1].split(', ') : []) files[f] = f.startsWith('./build/') ? execFileSync(path.join(ROOT, f), { cwd: ROOT, encoding: 'utf8' }) : fs.readFileSync(path.join(ROOT, f), 'utf8');
+  for (const f of list ? list[1].split(', ') : []) {
+    const [cmd, ...args] = f.split(' ');
+    files[f] = f.startsWith('./build/') ? execFileSync(path.join(ROOT, cmd), args, { cwd: ROOT, encoding: 'utf8' }) : fs.readFileSync(path.join(ROOT, f), 'utf8');
+  }
   const timing = path.join(OUT, 'timing.json');
   return { files, timing: mode !== 'lines' && fs.existsSync(timing) ? JSON.parse(fs.readFileSync(timing)) : null };
 }

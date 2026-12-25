@@ -59,3 +59,24 @@ cpu s ˌ i p ˌ i j ˈ u
 isa ˈ I s ə
 malloc m ˈ æ l ɑ k
 gemmini ʤ ˈ ɛ m ɪ n ˌ i
+asm ˌ A ˌ ɛ s ˈ ɛ m
+codegen k ˈ O d ʤ ˌ ɛ n
+tensorrt t ˈ ɛ n s ə ɹ ˌ A ɹ t ˈ i
+iree ˈ ɪ ɹ i
+torch t ˈ ɔ ɹ ʧ
+linalg l ˈ ɪ n ˌ æ l ʤ
+arith ə ɹ ˈ ɪ θ
+memref m ˈ ɛ m ɹ ˌ ɛ f
+func f ˈ ʌ ŋ k
+dialect d ˈ I ə l ˌ ɛ k t
+lowering l ˈ O ə ɹ ɪ ŋ
+matmul m ˈ æ t m ˌ ʌ l
+bufferization b ˌ ʌ f ə ɹ ə z ˈ A ʃ ə n
+outs ˈ W t s
+clang k l ˈ æ ŋ
+llvm ˌ ɛ l ˌ ɛ l v ˌ i ˈ ɛ m
+grep ɡ ɹ ˈ ɛ p
+attention ə t ˈ ɛ n ʃ ə n
+transformer t ɹ æ n s f ˈ ɔ ɹ m ə ɹ
+cache k ˈ æ ʃ
+python p ˈ I θ ɑ n

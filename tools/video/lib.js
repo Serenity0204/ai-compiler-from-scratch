@@ -169,3 +169,12 @@ function memoryChart(x, y, w, h, steps, bytes, blocks, { size = 30, title = '' }
     line: used => { top.to({ y: y + h - used * k }, 0.01).show(0.4); },
   };
 }
+
+// Work of the three engines over time. add('DMA', start, length, 'L0') returns a hidden bar.
+function timeline(x, y, w, total, { rows = ['DMA', 'MXU'], h = 84, gap = 24, size = 30, tick = 10 } = {}) {
+  const PAL = { DMA, MXU, VPU }, Y = r => y + rows.indexOf(r) * (h + gap) + h / 2, k = w / total;
+  const frame = rows.map(r => [text(x - 24, Y(r), r, { size: 38, weight: 700, color: PAL[r][0], anchor: 'end', on: true }), svg('line', { x1: x, x2: x + w, y1: Y(r) + h / 2 + 6, y2: Y(r) + h / 2 + 6, stroke: LINE, 'stroke-width': 3 })]);
+  const bottom = y + rows.length * (h + gap) + 14;
+  if (tick) for (let t = 0; t <= total; t += tick) text(x + t * k, bottom, t, { size: 24, color: SOFT, on: true });
+  return { frame, bottom, X: t => x + t * k, add: (r, start, len, label, pal = PAL[r]) => box(x + (start + len / 2) * k, Y(r), len * k - 6, h, label, pal, { size, solid: true, r: 8 }) };
+}
