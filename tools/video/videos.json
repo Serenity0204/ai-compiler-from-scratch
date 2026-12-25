@@ -1,4 +1,287 @@
 {
+ "ch01": {
+  "duration": 832,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "为什么需要 IR？",
+    "start": 11.8
+   },
+   {
+    "title": "Tensor 与 stride",
+    "start": 62.1
+   },
+   {
+    "title": "一个公式找到位置",
+    "start": 111.2
+   },
+   {
+    "title": "手算一次 stride",
+    "start": 129.2
+   },
+   {
+    "title": "代码：row_major_strides",
+    "start": 158.3
+   },
+   {
+    "title": "代码：Tensor",
+    "start": 195.6
+   },
+   {
+    "title": "布局：NCHW 与 NHWC",
+    "start": 225.2
+   },
+   {
+    "title": "为什么布局很重要",
+    "start": 266.3
+   },
+   {
+    "title": "transpose：把维度重新排列",
+    "start": 296.4
+   },
+   {
+    "title": "像里程表一样计数",
+    "start": 329.0
+   },
+   {
+    "title": "计算图：Node 与 Value",
+    "start": 359.4
+   },
+   {
+    "title": "代码：Value、Node、Graph",
+    "start": 404.6
+   },
+   {
+    "title": "为什么用编号，不用指针？",
+    "start": 432.2
+   },
+   {
+    "title": "用起来像这样",
+    "start": 456.7
+   },
+   {
+    "title": "拓扑顺序",
+    "start": 489.3
+   },
+   {
+    "title": "形状推导",
+    "start": 515.2
+   },
+   {
+    "title": "SSA：每个值只定义一次",
+    "start": 566.3
+   },
+   {
+    "title": "Verifier：编译器的安全带",
+    "start": 610.0
+   },
+   {
+    "title": "跑起来",
+    "start": 647.5
+   },
+   {
+    "title": "常见错误",
+    "start": 685.9
+   },
+   {
+    "title": "动动脑",
+    "start": 724.9
+   },
+   {
+    "title": "动动脑",
+    "start": 755.6
+   },
+   {
+    "title": "小结",
+    "start": 793.6
+   }
+  ]
+ },
+ "ch02": {
+  "duration": 733,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "训练和编译之间",
+    "start": 10.3
+   },
+   {
+    "title": "两个文件",
+    "start": 57.3
+   },
+   {
+    "title": "读懂 .tgraph",
+    "start": 88.5
+   },
+   {
+    "title": "字节偏移",
+    "start": 131.0
+   },
+   {
+    "title": "torch.fx：把模型录下来",
+    "start": 177.1
+   },
+   {
+    "title": "代码：export.py",
+    "start": 211.9
+   },
+   {
+    "title": "存权重：add_const",
+    "start": 246.8
+   },
+   {
+    "title": "想自己训练的话",
+    "start": 265.4
+   },
+   {
+    "title": "两个示范模型",
+    "start": 301.7
+   },
+   {
+    "title": "C++ 端：读取文件",
+    "start": 343.8
+   },
+   {
+    "title": "importer 的五个步骤",
+    "start": 367.4
+   },
+   {
+    "title": "符号表：名字变编号",
+    "start": 398.3
+   },
+   {
+    "title": "读权重，读运算",
+    "start": 425.5
+   },
+   {
+    "title": "好的错误信息",
+    "start": 466.8
+   },
+   {
+    "title": "字节顺序",
+    "start": 489.5
+   },
+   {
+    "title": "跑起来：两个模型",
+    "start": 524.0
+   },
+   {
+    "title": "跑起来：一张图片",
+    "start": 555.1
+   },
+   {
+    "title": "常见错误",
+    "start": 569.6
+   },
+   {
+    "title": "动动脑",
+    "start": 611.6
+   },
+   {
+    "title": "动动脑",
+    "start": 645.7
+   },
+   {
+    "title": "小结",
+    "start": 695.5
+   }
+  ]
+ },
+ "ch03": {
+  "duration": 703,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "为什么需要标准答案？",
+    "start": 10.2
+   },
+   {
+    "title": "解释器就是标准答案",
+    "start": 30.6
+   },
+   {
+    "title": "执行一张图",
+    "start": 77.3
+   },
+   {
+    "title": "eval_node：一个 switch",
+    "start": 113.9
+   },
+   {
+    "title": "卷积：滑动的窗口",
+    "start": 145.0
+   },
+   {
+    "title": "多了一维：通道",
+    "start": 190.7
+   },
+   {
+    "title": "六层循环",
+    "start": 222.8
+   },
+   {
+    "title": "最重要的公式",
+    "start": 259.0
+   },
+   {
+    "title": "计算量有多大？",
+    "start": 305.4
+   },
+   {
+    "title": "一份代码，两种布局",
+    "start": 343.5
+   },
+   {
+    "title": "其他的运算",
+    "start": 373.7
+   },
+   {
+    "title": "Softmax 的小陷阱",
+    "start": 408.2
+   },
+   {
+    "title": "BatchNorm 只是一条直线",
+    "start": 439.8
+   },
+   {
+    "title": "跑起来",
+    "start": 467.6
+   },
+   {
+    "title": "为什么差距不是 0？",
+    "start": 493.1
+   },
+   {
+    "title": "常见错误",
+    "start": 528.1
+   },
+   {
+    "title": "故意改错一行",
+    "start": 572.6
+   },
+   {
+    "title": "动动脑",
+    "start": 599.3
+   },
+   {
+    "title": "再来一题",
+    "start": 637.3
+   },
+   {
+    "title": "小结",
+    "start": 666.8
+   }
+  ]
+ },
  "ch07": {
   "duration": 788,
   "sections": [
