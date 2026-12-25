@@ -128,6 +128,13 @@ sudo apt install g++ cmake
 xcode-select --install && brew install cmake
 ```
 
+下载项目。`--single-branch` 只下载代码，不下载放在另一个分支的讲解影片（几百 MB）：
+
+```bash
+git clone --single-branch https://github.com/Serenity0204/ai-compiler-from-scratch.git
+cd ai-compiler-from-scratch
+```
+
 在项目根目录编译并测试：
 
 ```bash

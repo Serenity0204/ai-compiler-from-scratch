@@ -23,7 +23,7 @@ jobs:
       - run: pip install markdown==3.7 pygments==2.18.0
       - run: python tools/check_steps.py
       - run: python tools/site/build.py _site
-      # The lesson videos live on their own branch, so that a normal clone stays small.
+      # The lesson videos live on their own branch, so that a clone with --single-branch stays small.
       - uses: actions/checkout@v4
         with:
           ref: videos

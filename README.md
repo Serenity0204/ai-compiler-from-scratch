@@ -15,9 +15,13 @@ a narrated video of 10 to 15 minutes on the website (Chinese; the voice is compu
 ## Quick start
 
 Requires a C++17 compiler and CMake 3.16+. Trained models and sample images are included.
-Run the commands from the repository root.
+Run the commands from the repository root. `--single-branch` skips the tutorial videos
+(several hundred MB), which live on their own branch.
 
 ```bash
+git clone --single-branch https://github.com/Serenity0204/ai-compiler-from-scratch.git
+cd ai-compiler-from-scratch
+
 cmake -S . -B build
 cmake --build build -j
 ctest --test-dir build -j4
