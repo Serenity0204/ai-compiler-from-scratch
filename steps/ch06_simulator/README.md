@@ -66,7 +66,7 @@ AI 的计算模式在编译期就完全知道，不需要猜。所以 AI 芯片�
 
 ## 4. 指令集（ISA）
 
-**ISA（Instruction Set Architecture）** 是软件与硬件之间的合约。我们只有七条指令：
+**ISA（Instruction Set Architecture）** 是软件与硬件之间的合约。我们只有七条指令（进阶篇的第 15 章会加上第八条）：
 
 | 引擎 | 指令 | 做什么 |
 |---|---|---|

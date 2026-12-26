@@ -7,8 +7,9 @@ It takes a PyTorch model, optimizes and quantizes it, compiles it to instruction
 simulated NPU, and runs it. The C++ code has no third-party dependencies.
 
 The project doubles as a 15-chapter beginner tutorial (in Simplified Chinese) with illustrations,
-hand-worked examples, a runnable demo per chapter, and exercises with answers. Every chapter also has
+hand-worked examples, a runnable demo per chapter, and exercises with answers. Each of them also has
 a narrated video of 10 to 15 minutes on the website (Chinese; the voice is computer-generated).
+An advanced part, from chapter 15 on, teaches the same compiler to compile Transformers.
 
 ![Compilation pipeline](steps/ch00_overview/images/ch00_journey.svg)
 
@@ -45,6 +46,7 @@ ctest --test-dir build -j4
 | Scheduling | graph order for low peak memory (DP), critical-path list scheduling, minimal waits | `scheduler` | [11](steps/ch11_schedule/README.md) |
 | Runtime | `.tnpu` program format, session API, profiler; independent of the compiler | `program`, `runtime` | [12](steps/ch12_runtime/README.md) |
 | MLIR bridge | export to `linalg` on tensors, lowered to native code with `mlir-opt` (optional) | `mlir_export` | [13](steps/ch13_mlir/README.md) |
+| Attention | `scaled_dot_product_attention` decomposed into matrix products (run as 1x1 convolutions) and an integer causal softmax; transposes removed by swapping operands | `attention_kernels`, `softmax_i8` | [15](steps/ch15_attention/README.md) |
 
 ## The target
 
@@ -81,6 +83,9 @@ weights that are used once each, which none of these optimizations can avoid.
 - The float interpreter matches PyTorch to about 1e-7 on both models.
 - Compiled programs must match the int8 interpreter **bit for bit**: both models with all 36
   combinations of compiler options, and 200 random models with 4 configurations each.
+- 100 random multi-head attention models with 4 configurations each are bit-exact as well, and a trained
+  attention layer answers all 4,935 questions of its demo correctly after quantization.
+- The cycle counts published above are pinned by a test.
 - Every pass is followed by the IR verifier, and every program is checked for data races.
 - `cmake -DTNPU_SANITIZE=ON` builds with AddressSanitizer and UndefinedBehaviorSanitizer.
 
@@ -88,7 +93,7 @@ weights that are used once each, which none of these optimizations can avoid.
 
 - Cycle counts come from this project's own simplified model. It is not calibrated against real
   silicon, so the numbers are only meaningful relative to each other.
-- 11 operators, static shapes, batch size 1, one input and one output.
+- 13 operators, static shapes, batch size 1, one input and one output.
 - The input features of a fully connected layer are not tiled. A layer that is too large for the
   scratchpad is rejected with an error.
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="498" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">不搬数据的转置</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">取出内容时需要 Vᵀ。V 本身是 x · Wᵀ，所以把两个输入对调，直接就算出 Vᵀ</text>
+<rect x="32" y="92" width="556" height="326" rx="14" fill="white" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="310" y="124" font-size="17" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">照字面做：先算 V，再转置</text>
+<rect x="62" y="176" width="130" height="56" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="127.0" y="209.04" font-size="14" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">MatMul(x, W)</text>
+<path d="M192 204 L232 204" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="240" y="176" width="90" height="56" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="285.0" y="200.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">V</text>
+<text x="285.0" y="220.76" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">一行一个 token</text>
+<path d="M330 204 L370 204" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="378" y="176" width="92" height="56" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="424.0" y="209.04" font-size="14" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">Transpose</text>
+<path d="M470 204 L506 204" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="512" y="176" width="56" height="56" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="540.0" y="209.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">Vᵀ</text>
+<text x="310" y="284" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">一次只能搬 1 个字节，共 32 × 32 = 1,024 次</text>
+<text x="310" y="322" font-size="26" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">1,056 个周期</text>
+<text x="310" y="356" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">而且整个程序目前只要 4,865 个周期</text>
+<rect x="612" y="92" width="556" height="326" rx="14" fill="white" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="890" y="124" font-size="17" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">编译时改写：把输入对调</text>
+<rect x="692" y="176" width="150" height="56" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="767.0" y="209.04" font-size="14" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">MatMul(W, x)</text>
+<path d="M842 204 L962 204" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="970" y="176" width="100" height="56" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="1020.0" y="200.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">Vᵀ</text>
+<text x="1020.0" y="220.76" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">一行一个特征</text>
+<text x="890" y="284" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">(a · bᵀ)ᵀ = b · aᵀ</text>
+<text x="890" y="322" font-size="26" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">0 个额外的周期</text>
+<text x="890" y="356" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">同样多的乘法，只是输出的方向不同</text>
+<rect x="32" y="434" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600.0" y="462.0" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">这是第 04 章「消除 Transpose」的延伸：最好的搬运，是不用搬</text>
+</svg>
