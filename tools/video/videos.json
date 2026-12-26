@@ -2147,7 +2147,7 @@
   ]
  },
  "ch23": {
-  "duration": 886,
+  "duration": 905,
   "sections": [
    {
     "title": "开场",
@@ -2227,23 +2227,23 @@
    },
    {
     "title": "全书回顾：一路走来",
-    "start": 716.0
+    "start": 727.0
    },
    {
     "title": "新问题，旧想法",
-    "start": 742.6
+    "start": 753.7
    },
    {
     "title": "常见错误",
-    "start": 769.0
+    "start": 780.1
    },
    {
     "title": "动动脑",
-    "start": 804.8
+    "start": 815.9
    },
    {
     "title": "小结",
-    "start": 836.7
+    "start": 847.8
    }
   ]
  }
