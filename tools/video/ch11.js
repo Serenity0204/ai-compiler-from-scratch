@@ -1,6 +1,5 @@
 // Chapter 11: scheduling.
 // uses: steps/ch11_schedule/scheduler.cpp, steps/ch11_schedule/images/ch11_cnn_timelines.svg, ./build/ch11_schedule
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 11 章 调度';
 const DIR = 'steps/ch11_schedule/', SRC = DIR + 'scheduler.cpp', OUT = './build/ch11_schedule';
@@ -54,6 +53,7 @@ scene('代码：动态规划', () => {
   c.show();
   say('代码的核心，只有几行。假设现在的状态是 s，接着要做任务 t。');
   say('新的峰值，是以前的峰值，和现在活着的数据，加上 t 的输出，两个里面比较大的那一个。', { '新的峰值': () => c.focus('int64_t peak') });
+  say('new bytes 这个小函数，就是在算 t 的输出，要多占多少内存。通常，就是输出的大小。只有一种例外，如果那块内存早就有了，就是 0。进阶篇的 GPT，会用到这种例外。', { '': () => c.focus('int64_t peak') });
   say('把 t 加进集合，得到下一个状态。', { '加进': () => c.focus('size_t next') });
   say('如果比较好，就更新，并且记住，是从哪一步走过来的。最后倒着走回去，就得到整个顺序。', { '更新': () => c.focus('best[next] = peak'), '记住': () => c.focus('last[next]') });
   c.unfocus();
@@ -140,14 +140,15 @@ scene('手算一次列表调度', () => {
 });
 
 scene('代码：优先级与选择', () => {
-  const c = code(SRC, 'for (int i = n - 1; i >= 0; i--) {', '^  }', 60, 100, { size: 27, width: 1800 });
+  const c = code(SRC, 'for (int i = n - 1; i >= 0; i--) {', '^  }', 60, 90, { size: 26, width: 1800 });
   c.show();
   say('计算优先级，要从后面往前面走一遍。', { '从后面': () => c.focus('for (int i = n - 1') });
   say('我的长度，就是用到我的人里面，最长的那一个，再加上我自己的时间。', { '最长': () => c.focus('std::max(priority[i]'), '我自己': () => c.focus('instr_cycles') });
-  const d = code(SRC, 'int64_t start = std::max(ready_at[i], engine_free', 'best_start = start;', 60, 480, { size: 27, width: 1800 });
+  const d = code(SRC, 'int64_t start = std::max(ready_at[i], engine_free', 'best_start = start;', 60, 430, { size: 26, width: 1800 });
   d.show();
   say('选择的时候，先算出最早什么时候能开始。数据要准备好，引擎也要有空。', { '最早': () => d.focus('int64_t start') });
-  say('比较早的优先。一样早，就比优先级。', { '比较早': () => d.focus('start < best_start') });
+  say('比较早的优先。一样早，就比优先级。如果连优先级都一样，就照原本的顺序。', { '比较早': () => d.focus('start < best_start'), '连优先级': () => d.focus('i < best)') });
+  say('只要比目前最好的更好，就换成它。第一个来的，前面没有人可以比，所以直接选它。', { '更好': () => d.focus('if (r == 0', 'best_start = start;') });
   const t = text(960, 870, '列表调度不保证最佳 → 最后再比一次，取较快的', { size: 42, weight: 700, color: DMA[0] });
   say('要注意的是，这个方法，不保证是最佳的，偶尔反而会变差。所以我们最后，会和原本的顺序比一次，取比较快的那一个。', { '不保证': () => t.show() });
 });

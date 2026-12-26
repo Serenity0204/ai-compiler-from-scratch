@@ -1,6 +1,5 @@
 // Chapter 02: from PyTorch to the IR.
 // uses: steps/ch02_import/images/ch02_export.svg, steps/ch02_import/export.py, steps/ch02_import/importer.cpp, steps/ch02_import/dataset.cpp, models/mlp.tgraph, ./build/ch02_import
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 02 章 导入 PyTorch 模型';
 const DIR = 'steps/ch02_import/';
@@ -71,13 +70,14 @@ scene('torch.fx：把模型录下来', () => {
 });
 
 scene('代码：export.py', () => {
-  const c = code(DIR + 'export.py', 'elif isinstance(m, nn.Linear)', 'raise NotImplementedError(f"module', 60, 100, { size: 22.5, width: 1800, lead: 1.55 });
+  const c = code(DIR + 'export.py', 'elif isinstance(m, nn.Linear)', 'raise NotImplementedError(f"module', 60, 100, { size: 21, width: 1800, lead: 1.45 });
   c.show();
   say('Python 这边的代码，就是看着清单，一个一个写出来。这里是其中一段。');
-  say('如果是全连接层，就先把权重和 bias 存起来，再写一个 Gemm。', { '全连接层': () => c.focus('nn.Linear'), '存起来': () => c.focus('w = add_const', 'b = add_const'), 'Gemm': () => c.focus('add_node("Gemm"') });
+  say('如果是全连接层，就先把权重存起来。有 bias 的话，也一起存起来，再写一个 Gemm。', { '全连接层': () => c.focus('nn.Linear'), '权重存': () => c.focus('params = [add_const'), 'bias': () => c.focus('if m.bias is not None', 'params.append'), 'Gemm': () => c.focus('"Gemm"') });
+  say('这里还有一个 MatMul。如果输入是一整句话，就改写成它。下面的 GELU 和 LayerNorm 也一样，都是给进阶篇的 GPT 用的，现在可以先跳过。', { 'MatMul': () => c.focus('# A sequence', '"Gemm"'), 'GELU': () => c.focus('nn.GELU', 'add_node("LayerNorm"') });
   say('遇到 Dropout 呢？它只有训练的时候才有用，推理的时候什么都不做，所以写成 Identity，意思是原封不动。', { 'Dropout': () => c.focus('nn.Dropout', 'add_node("Identity"') });
   say('如果是不认识的层，就直接报错。', { '直接报错': () => c.focus('raise NotImplementedError') });
-  const t = text(960, 840, '宁可拒绝，也不要悄悄漏掉一层', { size: 50, weight: 700, color: RED[0] });
+  const t = text(1420, 800, '宁可拒绝，也不要悄悄漏掉一层', { size: 48, weight: 700, color: RED[0] });
   say('这是一个很重要的态度。宁可拒绝，也不要悄悄漏掉一层。', { '宁可': () => t.show() });
 });
 
@@ -108,7 +108,7 @@ scene('两个示范模型', () => {
   a.show(); b.show();
   const L = (x, y, s, o) => text(x, y, s, Object.assign({ size: 36 }, o));
   const a1 = L(500, 330, '3 个全连接层 + ReLU + Dropout'), b1 = L(1420, 330, '5 个卷积 + BatchNorm + 残差 + 池化');
-  say('整套教程，会使用两个示范的模型，都是用来辨认手写数字的。');
+  say('基础篇，会使用两个示范的模型，都是用来辨认手写数字的。进阶篇，才会换成 GPT。');
   say('第一个是 MLP，只有三个全连接层，最简单。', { 'MLP': () => { a.pop(); a1.show(); } });
   say('第二个是小型的 CNN，有五个卷积，还有残差连接，就像迷你版的 ResNet。', { 'CNN': () => { b.pop(); b1.show(); } });
   const P1 = bar(160, 500, 700, 109386, 109386, DMA, { unit: ' 个权重', h: 70, size: 32 }), P2 = bar(1080, 500, 700, 29162, 109386, MXU, { unit: ' 个权重', h: 70, size: 32 });

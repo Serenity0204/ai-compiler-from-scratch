@@ -1,6 +1,5 @@
 // Chapter 06: the accelerator and its simulator.
 // uses: steps/ch06_simulator/images/ch06_chip.svg, steps/ch06_simulator/isa.h, steps/ch06_simulator/simulator.cpp, steps/ch06_simulator/demo.cpp, ./build/ch06_simulator
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 06 章 TinyNPU 与模拟器';
 const DIR = 'steps/ch06_simulator/', OUT = './build/ch06_simulator', CHIP = DIR + 'images/ch06_chip.svg';
@@ -79,9 +78,14 @@ scene('七条指令', () => {
 });
 
 scene('一条指令长什么样？', () => {
-  const c = code(DIR + 'isa.h', 'struct Instr {', '^};', 60, 90, { size: 20, width: 1800, lead: 1.5 });
-  c.show();
+  const a = code(DIR + 'isa.h', 'struct Instr {', 'int32_t dram_span', 60, 90, { size: 21, width: 1800, lead: 1.45 }), c = code(DIR + 'isa.h', '// Compute: tile shapes', '^};', 60, 90, { size: 24, width: 1800, lead: 1.5 });
+  a.show();
   say('在 C++ 里面，所有的指令，共用同一个 struct。用不到的字段，就放 0。');
+  say('前半段，先写清楚要等谁，再写数据放在哪些地址。搬运工，还要知道搬几段，每段多长。', { '等谁': () => a.focus('int32_t wait['), '哪些地址': () => a.focus('int32_t dram = 0', 'int32_t dst = 0'), '搬几段': () => a.focus('int32_t rows = 0', 'int32_t dram_stride = 0') });
+  say('标着第 18、20、22 章的字段，是进阶篇跑 GPT 才需要的，现在都用不到。', { '20': () => a.focus('// Chapter 20', 'dram_span = 0') });
+  a.hide();
+  c.show(0.4, 0.3);
+  say('后半段，是计算的部分。输入和输出有多大，窗口有多大，步长是多少，还有补边。', { '输入和输出': () => c.focus('int32_t in_h', 'int32_t out_h'), '窗口': () => c.focus('int32_t kernel'), '补边': () => c.focus('int32_t pad_top') });
   say('这里有一个特别的字段，叫 clamp min。每一个输出，反正都要夹在负 128 到 127 之间。', { 'clamp': () => c.focus('clamp_min') });
   say('如果把下限改成 0，负数就全部变成 0。等于免费得到一个 ReLU！', { '改成 0': () => c.focus('clamp_min') });
   say('请记住这一招，下一章的融合，就会用到它。');

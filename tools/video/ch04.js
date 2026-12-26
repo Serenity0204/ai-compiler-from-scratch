@@ -1,6 +1,5 @@
 // Chapter 04: graph optimizations.
 // uses: steps/ch04_passes/images/ch04_layout.svg, steps/ch04_passes/passes.cpp, ./build/ch04_passes
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 04 章 图优化';
 const DIR = 'steps/ch04_passes/', SRC = DIR + 'passes.cpp';
@@ -68,12 +67,13 @@ scene('③ 公共子表达式', () => {
 });
 
 scene('代码：指纹', () => {
-  const c = code(SRC, 'static std::string cse_key', '^}', 60, 90, { size: 24, width: 1800, lead: 1.5 });
+  const c = code(SRC, 'static std::string cse_key', '^}', 60, 80, { size: 24, width: 1800, lead: 1.42 });
   c.show();
   say('来看代码。指纹，就是把所有的东西，接成一个字符串。');
   say('先放运算的种类，再放每个输入的编号。', { '种类': () => c.focus('op_name'), '编号': () => c.focus('n.inputs') });
   say('然后是所有的设定。窗口大小，步长，补边，还有布局。', { '所有的设定': () => c.focus('n.attrs.kernel', 'n.attrs.eps') });
-  const d = code(SRC, 'if (it == seen.end()) {', 'erase_node(g', 60, 490, { size: 24, width: 1800, lead: 1.5 });
+  say('像 alpha 和 axis，是进阶篇的运算才有的设定。每增加一种设定，就一定要加进指纹里，不然两个不同的运算，会被当成同一个。', { 'alpha': () => c.focus('n.attrs.alpha'), 'axis': () => c.focus('n.attrs.axis'), '不然': () => c.unfocus() });
+  const d = code(SRC, 'if (it == seen.end()) {', 'erase_node(g', 60, 540, { size: 24, width: 1800, lead: 1.5 });
   d.show();
   say('接着用一本字典，记住看过的指纹。第一次看到，就记下来。', { '记下来': () => d.focus('seen[key]') });
   say('第二次看到，就改接线，再删节点。又是那个基本招式。', { '改接线': () => d.focus('replace_all_uses', 'erase_node') });

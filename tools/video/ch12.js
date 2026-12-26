@@ -1,6 +1,5 @@
 // Chapter 12: the runtime.
 // uses: steps/ch12_runtime/program.h, steps/ch12_runtime/runtime.cpp, steps/ch12_runtime/images/ch12_runtime.svg, ./build/ch12_runtime
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 12 章 Runtime';
 const DIR = 'steps/ch12_runtime/', SRC = DIR + 'runtime.cpp', OUT = './build/ch12_runtime';
@@ -37,6 +36,7 @@ scene('中间的合约', () => {
   say('常量，就是权重和参数表。还有总共需要多少主内存。', { '常量': () => c.focus('constants;'), '总共': () => c.focus('dram_bytes') });
   say('接着是执行的顺序。先在 CPU 上做前处理，再把输入，放到指定的地址。', { '前处理': () => c.focus('pre;'), '指定的': () => c.focus('input_addr') });
   say('跑完加速器的指令，从指定的地址拿出结果，最后做后处理。', { '加速器': () => c.focus('instrs;'), '拿出': () => c.focus('output_addr'), '后处理': () => c.focus('post;') });
+  say('最后面的 max position，是进阶篇的 GPT 才会用到的。我们的图片模型，永远是 0。', { 'max': () => c.focus('// Chapter 20', 'int max_position') });
 });
 
 scene('消失的概念', () => {
@@ -53,16 +53,18 @@ scene('消失的概念', () => {
 });
 
 scene('Session：准备一次', () => {
-  const c = code(SRC, 'Session::Session(const Program& program)', '^}', 60, 110, { size: 25, width: 1800 });
+  const c = code(SRC, 'Session::Session(const std::vector<Program>& programs', '^}', 60, 90, { size: 25, width: 1800, lead: 1.5 });
   c.show();
   say('Runtime 的核心，是一个类，叫做 Session。先看它的构造函数。', { '构造': () => c.focus('Session::Session') });
-  say('它只做一次的事情，都放在这里。先分配主内存。', { '分配': () => c.focus('device_(program.hw') });
+  say('它可以收下好几个程序，那是进阶篇才需要的。我们现在，只会给它一个。', { '好几个': () => c.focus('std::vector<Program>& programs') });
+  say('它只做一次的事情，都放在这里。先准备好设备，分配主内存。', { '设备': () => c.focus('device_(make(') });
+  say('这个设备，现在是第 06 章的模拟器。但是 Session 并不知道，所以到了硬件篇，可以直接换成真正的电路。', { '模拟器': () => c.focus('device_(make(') });
   say('再检查一次，指令有没有竞态。', { '检查': () => c.focus('check_races') });
   say('最后，把权重复制进去。', { '权重': () => c.focus('write_dram(0') });
   c.unfocus();
-  const t = text(960, 540, '权重有 30,288 字节，每张图片都重新复制？浪费！', { size: 44, weight: 600 });
+  const t = text(960, 640, '权重有 30,288 字节，每张图片都重新复制？浪费！', { size: 44, weight: 600 });
   say('如果每一张图片，都重新复制一次权重，就白白浪费了时间。', { '重新': () => t.show() });
-  const u = ['ONNX Runtime', 'TensorRT', '我们的 TinyNPU'].map((s, i) => box(450 + i * 510, 700, 460, 110, s, i === 2 ? SPM : GRAY, { size: 40, solid: i === 2 })), v = text(960, 820, 'Session session(program);　然后一直 session.run(image)', { size: 40, mono: true });
+  const u = ['ONNX Runtime', 'TensorRT', '我们的 TinyNPU'].map((s, i) => box(450 + i * 510, 750, 460, 100, s, i === 2 ? SPM : GRAY, { size: 40, solid: i === 2 })), v = text(960, 860, 'Session session(program);　然后一直 session.run(image)', { size: 40, mono: true });
   say('先建立 session，再反复地执行。业界的 ONNX Runtime、TensorRT，也都是这样用的。', { '业界': () => showAll(u, 0.15), '这样用': () => v.show() });
 });
 
@@ -73,8 +75,9 @@ scene('每次执行，只要五步', () => {
   say('第一，在 CPU 上做前处理，把图片转成整数。', { '前处理': () => s[0].show() });
   say('第二，把输入写进主内存。第三，启动加速器，跑完所有的指令。', { '写进': () => s[1].show(), '启动': () => s[2].show() });
   say('第四，把结果读出来。第五，做后处理，得到每个数字的概率。', { '读出来': () => s[3].show(), '后处理': () => s[4].show() });
-  const c = code(SRC, 'stats_ = device_.run(program_.instrs);', 'stats_ = device_.run(program_.instrs);', 60, 520, { size: 32, width: 1800 });
+  const c = code(SRC, 'stats_ = device_->run(program.instrs', 'stats_ = device_->run(program.instrs', 60, 520, { size: 32, width: 1800 });
   say('而启动加速器，在代码里只有一行。因为所有困难的事，编译器都已经做完了。', { '一行': () => c.show() });
+  say('后面的 position，也是留给 GPT 的。图片模型不用管它，永远是 0。', { 'position': () => c.focus('position') });
   const t = text(960, 760, '真实的 NPU：写几个寄存器，按下「开始」，等中断', { size: 42, color: SOFT });
   say('如果是真实的芯片，这一行会变成，写几个寄存器，按下开始，然后等它通知你做完了。', { '寄存器': () => t.show() });
 });

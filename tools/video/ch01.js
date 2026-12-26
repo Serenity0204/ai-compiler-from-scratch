@@ -1,6 +1,5 @@
 // Chapter 01: tensors and the computation graph.
 // uses: steps/ch01_graph/tensor.h, steps/ch01_graph/tensor.cpp, steps/ch01_graph/graph.h, steps/ch01_graph/graph.cpp, steps/ch01_graph/demo.cpp, steps/ch01_graph/images/ch01_layouts.svg, steps/ch01_graph/images/ch01_graph.svg, steps/ch01_graph/images/ch01_ssa.svg, ./build/ch01_graph
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 01 章 Tensor 与计算图';
 const DIR = 'steps/ch01_graph/', IMG = DIR + 'images/';
@@ -150,17 +149,18 @@ scene('计算图：Node 与 Value', () => {
   say('这个区别很重要。常量在编译的时候就知道了，所以编译器可以提前对它动手脚。');
 });
 
-files[DIR + 'graph.h'] = files[DIR + 'graph.h'].replace(/(float scale = 0.0f;).*/, '$1  // 第 05 章才会用到');
 scene('代码：Value、Node、Graph', () => {
-  const v = code(DIR + 'graph.h', 'struct Value {', '^};', 50, 110, { size: 26, width: 890 }), n = code(DIR + 'graph.h', 'struct Node {', '^};', 980, 110, { size: 26, width: 890 });
+  const v = code(DIR + 'graph.h', 'struct Value {', '^};', 60, 110, { size: 25, width: 1800 }), n = code(DIR + 'graph.h', 'struct Node {', '^};', 60, 110, { size: 32, width: 1800 });
   v.show();
   say('写成 C++，就是几个简单的 struct。Value 有名字、类型、形状。如果是常量，还会带着数据。', { '名字': () => v.focus('name;'), '形状': () => v.focus('Shape shape'), '常量': () => v.focus('is_const'), '数据': () => v.focus('Tensor data') });
-  n.show();
+  say('下面的 scale，第 05 章量化的时候才会用到。再往下，标着第 19、20、22 章的字段，是为了进阶篇的 GPT 加上的。现在全部都是默认值，先跳过就好。', { 'scale': () => v.focus('float scale'), '再往下': () => v.focus('channel_scales', 'view_step'), '先跳过': () => v.unfocus() });
+  v.hide();
+  n.show(0.4, 0.3);
   say('Node 有运算的种类，几个输入，一个输出，还有卷积的步长这一类的设定。', { '种类': () => n.focus('OpKind op'), '输入': () => n.focus('inputs;'), '输出': () => n.focus('int output'), '设定': () => n.focus('attrs;') });
-  const g = text(960, 700, 'Graph = vector<Value> + vector<Node>', { size: 46, weight: 700, mono: true, color: MXU[0] });
+  const g = text(960, 640, 'Graph = vector<Value> + vector<Node>', { size: 46, weight: 700, mono: true, color: MXU[0] });
   say('整张图，就是两个 vector，一个放 Value，一个放 Node。', { '两个': () => g.show() });
   n.focus('inputs;', 'int output');
-  const q = text(960, 800, '用整数编号，不用指针', { size: 44, weight: 600, color: DMA[0] });
+  const q = text(960, 760, '用整数编号，不用指针', { size: 44, weight: 600, color: DMA[0] });
   say('注意，输入和输出都是整数编号，不是指针。为什么呢？', { '整数编号': () => q.show() });
 });
 

@@ -81,7 +81,7 @@
   ]
  },
  "ch01": {
-  "duration": 832,
+  "duration": 846,
   "sections": [
    {
     "title": "开场",
@@ -137,52 +137,52 @@
    },
    {
     "title": "为什么用编号，不用指针？",
-    "start": 432.3
+    "start": 446.8
    },
    {
     "title": "用起来像这样",
-    "start": 456.7
+    "start": 471.2
    },
    {
     "title": "拓扑顺序",
-    "start": 489.4
+    "start": 503.9
    },
    {
     "title": "形状推导",
-    "start": 515.3
+    "start": 529.8
    },
    {
     "title": "SSA：每个值只定义一次",
-    "start": 566.4
+    "start": 580.9
    },
    {
     "title": "Verifier：编译器的安全带",
-    "start": 610.1
+    "start": 624.6
    },
    {
     "title": "跑起来",
-    "start": 647.6
+    "start": 662.1
    },
    {
     "title": "常见错误",
-    "start": 685.9
+    "start": 700.4
    },
    {
     "title": "动动脑",
-    "start": 724.9
+    "start": 739.4
    },
    {
     "title": "动动脑",
-    "start": 755.6
+    "start": 770.1
    },
    {
     "title": "小结",
-    "start": 793.7
+    "start": 808.2
    }
   ]
  },
  "ch02": {
-  "duration": 733,
+  "duration": 750,
   "sections": [
    {
     "title": "开场",
@@ -214,63 +214,63 @@
    },
    {
     "title": "存权重：add_const",
-    "start": 246.8
+    "start": 261.5
    },
    {
     "title": "想自己训练的话",
-    "start": 265.4
+    "start": 280.1
    },
    {
     "title": "两个示范模型",
-    "start": 301.7
+    "start": 316.4
    },
    {
     "title": "C++ 端：读取文件",
-    "start": 343.8
+    "start": 360.9
    },
    {
     "title": "importer 的五个步骤",
-    "start": 367.4
+    "start": 384.5
    },
    {
     "title": "符号表：名字变编号",
-    "start": 398.3
+    "start": 415.4
    },
    {
     "title": "读权重，读运算",
-    "start": 425.6
+    "start": 442.6
    },
    {
     "title": "好的错误信息",
-    "start": 466.8
+    "start": 483.9
    },
    {
     "title": "字节顺序",
-    "start": 489.5
+    "start": 506.6
    },
    {
     "title": "跑起来：两个模型",
-    "start": 524.0
+    "start": 541.1
    },
    {
     "title": "跑起来：一张图片",
-    "start": 555.1
+    "start": 572.2
    },
    {
     "title": "常见错误",
-    "start": 569.6
+    "start": 586.7
    },
    {
     "title": "动动脑",
-    "start": 611.6
+    "start": 628.7
    },
    {
     "title": "动动脑",
-    "start": 645.7
+    "start": 662.8
    },
    {
     "title": "小结",
-    "start": 695.6
+    "start": 712.6
    }
   ]
  },
@@ -364,7 +364,7 @@
   ]
  },
  "ch04": {
-  "duration": 747,
+  "duration": 760,
   "sections": [
    {
     "title": "开场",
@@ -396,72 +396,72 @@
    },
    {
     "title": "④ 死代码消除",
-    "start": 199.5
+    "start": 211.7
    },
    {
     "title": "把 BatchNorm 揉进卷积",
-    "start": 224.8
+    "start": 236.9
    },
    {
     "title": "手算一次",
-    "start": 266.5
+    "start": 278.6
    },
    {
     "title": "什么时候不能做？",
-    "start": 289.4
+    "start": 301.6
    },
    {
     "title": "布局转换：先求正确",
-    "start": 316.0
+    "start": 328.1
    },
    {
     "title": "连权重也一起转",
-    "start": 369.1
+    "start": 381.2
    },
    {
     "title": "四条清理规则",
-    "start": 397.2
+    "start": 409.4
    },
    {
     "title": "手算：合并两个 Transpose",
-    "start": 434.0
+    "start": 446.1
    },
    {
     "title": "Pass Manager",
-    "start": 465.7
+    "start": 477.8
    },
    {
     "title": "跑起来：一张很笨的图",
-    "start": 500.5
+    "start": 512.6
    },
    {
     "title": "跑起来：真正的 CNN",
-    "start": 528.5
+    "start": 540.7
    },
    {
     "title": "一个真实的故事",
-    "start": 560.6
+    "start": 572.8
    },
    {
     "title": "常见错误",
-    "start": 596.1
+    "start": 608.2
    },
    {
     "title": "动动脑",
-    "start": 638.0
+    "start": 650.1
    },
    {
     "title": "动动脑",
-    "start": 671.1
+    "start": 683.2
    },
    {
     "title": "小结",
-    "start": 712.0
+    "start": 724.1
    }
   ]
  },
  "ch05": {
-  "duration": 747,
+  "duration": 772,
   "sections": [
    {
     "title": "开场",
@@ -493,64 +493,64 @@
    },
    {
     "title": "只用整数做乘法",
-    "start": 235.0
+    "start": 248.3
    },
    {
     "title": "乘小数，但是不用小数",
-    "start": 275.2
+    "start": 288.6
    },
    {
     "title": "一个输出是怎么算出来的",
-    "start": 319.7
+    "start": 333.1
    },
    {
     "title": "每个通道一把尺",
-    "start": 360.5
+    "start": 373.8
    },
    {
     "title": "代码：每个通道",
-    "start": 394.5
+    "start": 407.8
    },
    {
     "title": "加法的陷阱",
-    "start": 433.9
+    "start": 459.3
    },
    {
     "title": "手算一次加法",
-    "start": 474.3
+    "start": 499.7
    },
    {
     "title": "图被分成三段",
-    "start": 509.3
+    "start": 534.7
    },
    {
     "title": "跑起来",
-    "start": 538.9
+    "start": 564.3
    },
    {
     "title": "准确率",
-    "start": 564.1
+    "start": 589.4
    },
    {
     "title": "常见错误",
-    "start": 591.6
+    "start": 617.0
    },
    {
     "title": "动动脑",
-    "start": 624.3
+    "start": 649.7
    },
    {
     "title": "动动脑",
-    "start": 662.5
+    "start": 687.9
    },
    {
     "title": "小结",
-    "start": 710.1
+    "start": 735.5
    }
   ]
  },
  "ch06": {
-  "duration": 736,
+  "duration": 762,
   "sections": [
    {
     "title": "开场",
@@ -586,56 +586,56 @@
    },
    {
     "title": "跳着搬",
-    "start": 289.1
+    "start": 315.1
    },
    {
     "title": "三个引擎怎么互相等？",
-    "start": 327.1
+    "start": 353.1
    },
    {
     "title": "模拟器：两个分开的问题",
-    "start": 375.4
+    "start": 401.4
    },
    {
     "title": "简化的模型",
-    "start": 413.9
+    "start": 439.9
    },
    {
     "title": "竞态检查",
-    "start": 431.0
+    "start": 457.1
    },
    {
     "title": "跑起来：手写五条指令",
-    "start": 473.6
+    "start": 499.6
    },
    {
     "title": "谁是瓶颈？",
-    "start": 515.8
+    "start": 541.8
    },
    {
     "title": "常见错误",
-    "start": 542.6
+    "start": 568.6
    },
    {
     "title": "手写的程序长什么样？",
-    "start": 583.7
+    "start": 609.7
    },
    {
     "title": "动动脑",
-    "start": 623.8
+    "start": 649.8
    },
    {
     "title": "动动脑",
-    "start": 661.4
+    "start": 687.4
    },
    {
     "title": "小结",
-    "start": 694.9
+    "start": 720.9
    }
   ]
  },
  "ch07": {
-  "duration": 788,
+  "duration": 801,
   "sections": [
    {
     "title": "开场",
@@ -683,27 +683,27 @@
    },
    {
     "title": "细节：两个输入，与顺序",
-    "start": 556.5
+    "start": 569.5
    },
    {
     "title": "细节：装不下怎么办",
-    "start": 594.3
+    "start": 607.3
    },
    {
     "title": "跑起来看看",
-    "start": 626.5
+    "start": 639.6
    },
    {
     "title": "三个常见错误",
-    "start": 681.1
+    "start": 694.1
    },
    {
     "title": "动动脑",
-    "start": 714.2
+    "start": 727.2
    },
    {
     "title": "小结",
-    "start": 745.3
+    "start": 758.3
    }
   ]
  },
@@ -801,7 +801,7 @@
   ]
  },
  "ch09": {
-  "duration": 711,
+  "duration": 729,
   "sections": [
    {
     "title": "开场",
@@ -829,59 +829,59 @@
    },
    {
     "title": "两个方向可以切",
-    "start": 201.5
+    "start": 219.4
    },
    {
     "title": "两层循环，谁在外面？",
-    "start": 242.3
+    "start": 260.2
    },
    {
     "title": "一样的东西，不要重复搬",
-    "start": 275.0
+    "start": 292.9
    },
    {
     "title": "地址：上一章的规划器",
-    "start": 306.8
+    "start": 324.7
    },
    {
     "title": "双缓冲的伏笔",
-    "start": 331.4
+    "start": 349.3
    },
    {
     "title": "切多大最好？",
-    "start": 366.0
+    "start": 383.9
    },
    {
     "title": "让编译器自己搜索",
-    "start": 401.4
+    "start": 419.3
    },
    {
     "title": "成本模型准不准？",
-    "start": 435.4
+    "start": 453.3
    },
    {
     "title": "跑起来",
-    "start": 475.8
+    "start": 493.7
    },
    {
     "title": "我们没有做的事",
-    "start": 519.5
+    "start": 537.4
    },
    {
     "title": "常见错误",
-    "start": 554.3
+    "start": 572.2
    },
    {
     "title": "动动脑",
-    "start": 596.1
+    "start": 614.0
    },
    {
     "title": "动动脑",
-    "start": 637.4
+    "start": 655.3
    },
    {
     "title": "小结",
-    "start": 674.5
+    "start": 692.4
    }
   ]
  },
@@ -967,7 +967,7 @@
   ]
  },
  "ch11": {
-  "duration": 662,
+  "duration": 692,
   "sections": [
    {
     "title": "开场",
@@ -995,56 +995,56 @@
    },
    {
     "title": "指令级：只加必要的等待",
-    "start": 203.4
+    "start": 220.0
    },
    {
     "title": "为什么没有变快？",
-    "start": 247.2
+    "start": 263.9
    },
    {
     "title": "双缓冲：两份台面",
-    "start": 284.1
+    "start": 300.8
    },
    {
     "title": "反而更慢？",
-    "start": 321.9
+    "start": 338.6
    },
    {
     "title": "列表调度",
-    "start": 360.1
+    "start": 376.7
    },
    {
     "title": "手算一次列表调度",
-    "start": 403.0
+    "start": 419.6
    },
    {
     "title": "代码：优先级与选择",
-    "start": 442.7
+    "start": 459.4
    },
    {
     "title": "四种排法",
-    "start": 479.0
+    "start": 508.2
    },
    {
     "title": "跑起来",
-    "start": 510.6
+    "start": 539.9
    },
    {
     "title": "常见错误",
-    "start": 546.1
+    "start": 575.4
    },
    {
     "title": "动动脑",
-    "start": 587.8
+    "start": 617.0
    },
    {
     "title": "小结",
-    "start": 629.1
+    "start": 658.3
    }
   ]
  },
  "ch12": {
-  "duration": 653,
+  "duration": 686,
   "sections": [
    {
     "title": "开场",
@@ -1064,63 +1064,63 @@
    },
    {
     "title": "消失的概念",
-    "start": 118.9
+    "start": 127.2
    },
    {
     "title": "Session：准备一次",
-    "start": 152.0
+    "start": 160.2
    },
    {
     "title": "每次执行，只要五步",
-    "start": 184.2
+    "start": 210.8
    },
    {
     "title": "文件格式",
-    "start": 224.7
+    "start": 258.0
    },
    {
     "title": "跑起来：做了什么",
-    "start": 276.1
+    "start": 309.4
    },
    {
     "title": "性能分析",
-    "start": 302.1
+    "start": 335.4
    },
    {
     "title": "每一组花了多少时间",
-    "start": 342.2
+    "start": 375.5
    },
    {
     "title": "怎么测试编译器？",
-    "start": 378.3
+    "start": 411.6
    },
    {
     "title": "逐位一致",
-    "start": 419.5
+    "start": 452.8
    },
    {
     "title": "随机测试",
-    "start": 451.9
+    "start": 485.2
    },
    {
     "title": "让工具帮你抓错",
-    "start": 491.9
+    "start": 525.2
    },
    {
     "title": "常见错误",
-    "start": 514.5
+    "start": 547.8
    },
    {
     "title": "动动脑",
-    "start": 549.4
+    "start": 582.7
    },
    {
     "title": "动动脑",
-    "start": 586.0
+    "start": 619.3
    },
    {
     "title": "小结",
-    "start": 618.9
+    "start": 652.2
    }
   ]
  },

@@ -1,6 +1,5 @@
 // Chapter 05: int8 quantization.
 // uses: steps/ch05_quantize/images/ch05_perchannel.svg, steps/ch05_quantize/quant_math.h, steps/ch05_quantize/quantize.cpp, steps/ch05_quantize/interpreter_int8.cpp, ./build/ch05_quantize
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 05 章 int8 量化';
 const DIR = 'steps/ch05_quantize/', OUT = './build/ch05_quantize';
@@ -66,9 +65,10 @@ scene('校准：最大值从哪里来？', () => {
 });
 
 scene('代码：calibrate', () => {
-  const c = code(DIR + 'quantize.cpp', 'for (const Tensor& sample : samples) {', 'm = std::max(m', 60, 130, { size: 28, width: 1800 });
+  const c = code(DIR + 'quantize.cpp', 'for (const Tensor& sample : samples) {', 'm = std::max(m', 60, 100, { size: 26, width: 1800 });
   c.show();
   say('校准的代码，只有几行。每一张样本图片，都用解释器跑一遍。', { '每一张': () => c.focus('for (const Tensor& sample'), '解释器': () => c.focus('run_graph_all') });
+  say('中间这两行，是为了进阶篇准备的。有的模型不只一个输入，多出来的，就先填 0。我们的模型只有一个输入，所以这里什么都不会发生。', { '中间': () => c.focus('std::vector<Tensor> inputs', 'for (size_t i = 1'), '填 0': () => c.focus('for (size_t i = 1') });
   say('还记得吗？第 03 章，我们把每一个中间结果，都留了下来。现在就派上用场了。');
   say('走过每一个结果里的每一个数字，取绝对值，留下最大的。', { '走过': () => c.focus('for (const auto& entry'), '最大的': () => c.focus('m = std::max(m') });
   c.unfocus();
@@ -138,6 +138,7 @@ scene('代码：每个通道', () => {
   say('接着，把每一个权重，变成整数。', { '变成整数': () => c.focus('std::llround', 'clamp_i8') });
   say('Bias 也要变成整数。它的 scale，是输入的 scale，乘上权重的 scale。', { 'Bias': () => c.focus('qb.i32[c]'), '输入的': () => c.focus('double s_bias') });
   say('最后，算出这个通道的倍率，换成一个整数，和一个右移的位数。', { '倍率': () => c.focus('to_fixed_point(s_bias') });
+  say('这里的 s out，就是输出的 scale。整层通常只有一个，所以永远取第 0 个。到了进阶篇，才会每个特征，都有自己的一个。', { '第 0': () => c.focus('to_fixed_point(s_bias') });
   const t = text(960, 860, '太大的浮点数，要先夹住，再转型：否则是 C++ 的未定义行为', { size: 38, weight: 600, color: RED[0] });
   say('这里还有一个小陷阱。太大的浮点数，如果直接转成整数，在 C++ 里是未定义的行为。所以要先夹住，再转型。', { '先夹住': () => { c.focus('std::min(1e9'); t.show(); } });
 });

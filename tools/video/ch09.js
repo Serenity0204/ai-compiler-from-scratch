@@ -1,6 +1,5 @@
 // Chapter 09: tiling.
 // uses: steps/ch09_tiling/tiling.cpp, steps/ch09_tiling/images/ch09_halo.svg, ./build/ch09_tiling
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 09 章 切块';
 const DIR = 'steps/ch09_tiling/', SRC = DIR + 'tiling.cpp', OUT = './build/ch09_tiling';
@@ -62,7 +61,9 @@ scene('代码：反向走过一组', () => {
   c.show();
   say('写成代码，就是从这一组的最后一个运算开始，往前走。', { '最后': () => c.focus('for (int k') });
   say('每一个运算，先假设是一对一，需要的输入，就等于输出。', { '一对一': () => c.focus('t.in = out') });
-  say('如果是卷积或者池化，再用刚才的公式修正。最后，这个运算要读的东西，就是前一个运算要产生的东西。', { '前一个': () => c.focus('out = t.in;  //') });
+  say('如果是卷积或者池化，再用刚才的公式修正。而且卷积的每一个输出通道，都要看全部的输入通道。', { '卷积或者': () => c.focus('if (is_window(n.op)) {', 't.in.h1, t.pad_top'), '而且': () => c.focus('if (n.op == OpKind::Conv2D)', 't.in.c1 = in.c;') });
+  say('全连接层更简单，它要读整份输入。中间的 MatMul 那一段，是进阶篇才加上的，意思也差不多，每一次都要读完整的一行。', { '全连接层': () => c.focus('if (n.op == OpKind::Gemm)', 't.in = {0, 1, 0'), 'MatMul': () => c.focus('if (n.op == OpKind::MatMul', 't.in.c1 = hwc_of') });
+  say('最后，这个运算要读的东西，就是前一个运算要产生的东西。', { '前一个': () => c.focus('out = t.in;  //') });
   say('就这样一路往前推，直到最前面的输入。');
 });
 

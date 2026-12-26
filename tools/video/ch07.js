@@ -1,6 +1,5 @@
 // Chapter 07: operator fusion.
 // uses: steps/ch07_fusion/fusion.cpp, steps/ch09_tiling/tiling.cpp, steps/ch14_compiler/compiler.cpp, ./build/ch07_fusion
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 07 章 算子融合';
 
@@ -405,6 +404,7 @@ scene('代码：从头往下长', () => {
   say('最外面这个循环，按照顺序，看每一个运算。如果不是芯片能做的，或者已经被别人接走了，就跳过。', {
     '最外面': () => c.focus('for (size_t'), '如果不是': () => c.focus('const Node& first', 'continue;'),
   });
+  say('最后那个 is view op，是进阶篇加上的。有些运算，只是说明数据在哪里，根本不用算，所以也跳过。我们的小网络里，没有这种运算。', { 'is': () => c.focus('is_view_op(first.op)') });
   say('不然的话，就用它来开一个新的组，并且在 taken 里面记下来，这个运算已经有主人了。', { '开一个': () => c.focus('Group group;', 'taken[i] = true;') });
   say('重点是下面这个 while 循环。首先，拿到目前这一组，最后一个运算的输出。', { 'while': () => c.focus('while (enable) {'), '首先': () => c.focus('int out =') });
   say('然后检查规则一。这个输出，只有一个使用者吗？不是的话，就 break，停下来。', { '规则一': () => c.focus('// Rule 1', 'break;') });
