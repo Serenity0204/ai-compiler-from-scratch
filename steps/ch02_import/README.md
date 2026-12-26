@@ -77,6 +77,8 @@ for node in traced.graph.nodes:
         add_node("Gemm", node, args + [w, b])
 ```
 
+> **源码现在多了几行**：进阶篇的模型有「没有 bias 的全连接层」和「一整句话的输入」，所以 `export.py` 多了两个判断。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch02_import/export.py)，道理一样。
+
 `add_const` 做两件事：把数字接到 `.bin` 的尾巴，并把当时的长度写进文本当作偏移。
 
 遇到不认识的层，脚本会直接报错 `NotImplementedError`。**宁可拒绝，也不要悄悄漏掉一层。**

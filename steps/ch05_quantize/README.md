@@ -56,6 +56,8 @@ for (const Tensor& sample : samples) {
 }
 ```
 
+> **源码现在多了几行**：第 20 章的模型不只一个输入，所以 `calibrate` 会先准备好其他输入。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch05_quantize/quantize.cpp)，道理一样。
+
 这叫**校准（calibration）**。我们用 64 张训练图片，不需要标签，也不需要重新训练，所以这种方法叫 **post-training quantization（训练后量化）**。
 
 **一个聪明的小细节。** 如果卷积后面接 ReLU，负数反正会被丢掉，就不该浪费刻度在负数上。所以 `choose_scales` 让卷积直接采用 **ReLU 之后**量到的范围。
@@ -124,6 +126,8 @@ for (int c = 0; c < channels; c++) {
   to_fixed_point(s_bias / s_out, n.attrs.mult[c], n.attrs.shift[c]);
 }
 ```
+
+> **源码现在多了几行**：第 22 章让输出也可以每个特征有自己的 scale，所以 `s_out` 变成一张表。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch05_quantize/quantize.cpp)，道理一样。
 
 ---
 
