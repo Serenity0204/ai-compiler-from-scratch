@@ -1847,6 +1847,107 @@
    }
   ]
  },
+ "ch20": {
+  "duration": 843,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "问题：健忘的 GPT",
+    "start": 23.7
+   },
+   {
+    "title": "哪些东西不用重算",
+    "start": 46.4
+   },
+   {
+    "title": "重算 vs 记住",
+    "start": 76.1
+   },
+   {
+    "title": "文字越长差越大",
+    "start": 128.4
+   },
+   {
+    "title": "什么是 cache",
+    "start": 148.3
+   },
+   {
+    "title": "新运算 Append",
+    "start": 171.8
+   },
+   {
+    "title": "图里没有修改",
+    "start": 205.0
+   },
+   {
+    "title": "原地写入",
+    "start": 233.8
+   },
+   {
+    "title": "看代码：建图和放置",
+    "start": 264.1
+   },
+   {
+    "title": "地址会移动",
+    "start": 291.5
+   },
+   {
+    "title": "K 一行，V 一列",
+    "start": 331.2
+   },
+   {
+    "title": "真正的指令",
+    "start": 364.2
+   },
+   {
+    "title": "softmax 也要知道 position",
+    "start": 390.5
+   },
+   {
+    "title": "数据竞争检查",
+    "start": 423.5
+   },
+   {
+    "title": "两个程序",
+    "start": 448.0
+   },
+   {
+    "title": "一起编译",
+    "start": 517.7
+   },
+   {
+    "title": "40 个 token 的提示",
+    "start": 565.0
+   },
+   {
+    "title": "答案一样吗，快了多少",
+    "start": 610.8
+   },
+   {
+    "title": "瓶颈在内存带宽",
+    "start": 654.9
+   },
+   {
+    "title": "写出来的字，和满了怎么办",
+    "start": 703.9
+   },
+   {
+    "title": "常见错误",
+    "start": 744.4
+   },
+   {
+    "title": "动动脑",
+    "start": 772.1
+   },
+   {
+    "title": "小结",
+    "start": 802.2
+   }
+  ]
+ },
  "ch21": {
   "duration": 858,
   "sections": [
