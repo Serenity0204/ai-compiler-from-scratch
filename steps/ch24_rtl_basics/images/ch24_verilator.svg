@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="398" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">没有芯片，怎么跑硬件？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">Verilator 把电路翻译成 C++ 类，我们的 C++ 程序负责按时钟</text>
+<rect x="40" y="130" width="180" height="84" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="130.0" y="169.12" font-size="17" fill="white" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">requantize.sv</text>
+<text x="130.0" y="189.12" font-size="12" fill="white" text-anchor="middle" xml:space="preserve">我们写的电路</text>
+<rect x="296" y="130" width="160" height="84" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="376.0" y="169.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">Verilator</text>
+<text x="376.0" y="189.48" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">翻译</text>
+<rect x="532" y="130" width="190" height="84" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="627.0" y="169.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Vrequantize.h</text>
+<text x="627.0" y="189.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">普通的 C++ 类</text>
+<rect x="800" y="96" width="164" height="64" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="882.0" y="124.75999999999999" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">demo / 测试</text>
+<text x="882.0" y="144.76" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">和 C++ 的答案比对</text>
+<rect x="800" y="184" width="164" height="64" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="882.0" y="212.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">波形文件</text>
+<text x="882.0" y="232.76" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">GTKWave 可以看</text>
+<path d="M222 172 L292 172" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M458 172 L528 172" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M724 160 L796 130" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M724 184 L796 214" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="296" y="256" width="160" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="376.0" y="279.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">Yosys</text>
+<text x="376.0" y="299.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">翻译成逻辑门</text>
+<path d="M130 216 L130 282 L292 282" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#m5B6B82)"/>
+<rect x="532" y="256" width="190" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="627.0" y="287.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">8,000 多个逻辑门</text>
+<path d="M458 282 L528 282" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#m5B6B82)"/>
+<rect x="32" y="332" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="361.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">同一份 .sv 有两条路：上面是模拟，这一篇的重点；下面是合成，变成真正的电路</text>
+</svg>

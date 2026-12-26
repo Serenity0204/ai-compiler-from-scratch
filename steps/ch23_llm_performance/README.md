@@ -299,4 +299,4 @@ weights with 4 bits:  63.3 MB of weights + 4.7 MB of cache ->  941 tokens per se
 
 > **面试时可以这样说**：「我用 roofline 模型分析自己的编译器。GPT-2 的 decode 每字节只有 1 次乘加，是带宽受限，实测达到理论上限的 94%，所以乘法器加到 4 倍只快 1%，带宽加倍却快 1.85 倍。这也解释了为什么 4 位量化、批处理和推测解码有效：它们都在减少每个 token 要搬的字节。」
 
-上一章：[第 22 章　LLM 量化](../ch22_llm_quant/README.md)　｜　回到开头：[第 00 章](../ch00_overview/README.md)
+上一章：[第 22 章　LLM 量化](../ch22_llm_quant/README.md)　｜　下一章：[第 24 章　从 C++ 到硬件](../ch24_rtl_basics/README.md)

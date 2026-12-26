@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="458" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">同一组权重，要用几次才划算？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">16×16 的阵列，20 组随机权重，Verilator 量到的利用率</text>
+<text x="234" y="126" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">每组 1 个向量</text>
+<rect x="250" y="100" width="500.0" height="40" rx="6" fill="#F1F5F9"/>
+<rect x="250" y="100" width="28.5" height="40" rx="6" fill="#DC2F45"/>
+<text x="766.0" y="126" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">5.7%</text>
+<text x="292.5" y="126" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">全连接层：每个权重只用一次</text>
+<text x="234" y="182" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">每组 4 个向量</text>
+<rect x="250" y="156" width="500.0" height="40" rx="6" fill="#F1F5F9"/>
+<rect x="250" y="156" width="112.5" height="40" rx="6" fill="#DC2F45"/>
+<text x="766.0" y="182" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">22.5%</text>
+<text x="234" y="238" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">每组 16 个向量</text>
+<rect x="250" y="212" width="500.0" height="40" rx="6" fill="#F1F5F9"/>
+<rect x="250" y="212" width="436.0" height="40" rx="6" fill="#7C3AED"/>
+<text x="766.0" y="238" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">87.2%</text>
+<text x="264" y="238" font-size="14" fill="white" text-anchor="start" xml:space="preserve">换权重的时间刚好藏起来</text>
+<text x="234" y="294" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">每组 64 个向量</text>
+<rect x="250" y="268" width="500.0" height="40" rx="6" fill="#F1F5F9"/>
+<rect x="250" y="268" width="482.5" height="40" rx="6" fill="#7C3AED"/>
+<text x="766.0" y="294" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">96.5%</text>
+<text x="234" y="350" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">每组 196 个向量</text>
+<rect x="250" y="324" width="500.0" height="40" rx="6" fill="#F1F5F9"/>
+<rect x="250" y="324" width="494.0" height="40" rx="6" fill="#7C3AED"/>
+<text x="766.0" y="350" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">98.8%</text>
+<text x="264" y="350" font-size="14" fill="white" text-anchor="start" xml:space="preserve">14×14 的卷积输出</text>
+<rect x="32" y="392" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="421.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">一组权重至少要用 16 个向量，阵列才不会等权重</text>
+</svg>

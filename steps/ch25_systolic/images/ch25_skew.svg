@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" width="1000" height="590" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="588" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">阶梯：让每个数字刚好在对的时间相遇</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">外面看到的是整齐的向量，斜的部分由阵列边缘的寄存器自动完成</text>
+<rect x="400" y="130" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="428" y="164" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="462" y="130" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="490" y="164" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="524" y="130" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="552" y="164" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<rect x="586" y="130" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="614" y="164" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<path d="M386 158 L397 158" fill="none" stroke="#0E9F6E" stroke-width="2" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="156" y="136" width="70" height="44" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="191.0" y="163.76" font-size="16" fill="white" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x[0]</text>
+<line x1="228" y1="158" x2="386" y2="158" stroke="#0E9F6E" stroke-width="2"/>
+<rect x="400" y="192" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="428" y="226" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="462" y="192" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="490" y="226" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<rect x="524" y="192" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="552" y="226" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="586" y="192" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="614" y="226" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<rect x="356" y="206" width="28" height="28" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<path d="M386 220 L397 220" fill="none" stroke="#0E9F6E" stroke-width="2" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="156" y="198" width="70" height="44" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="191.0" y="225.76" font-size="16" fill="white" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x[1]</text>
+<line x1="228" y1="220" x2="352" y2="220" stroke="#0E9F6E" stroke-width="2"/>
+<rect x="400" y="254" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="428" y="288" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<rect x="462" y="254" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="490" y="288" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="524" y="254" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="552" y="288" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<rect x="586" y="254" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="614" y="288" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<rect x="356" y="268" width="28" height="28" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<rect x="322" y="268" width="28" height="28" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<path d="M386 282 L397 282" fill="none" stroke="#0E9F6E" stroke-width="2" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="156" y="260" width="70" height="44" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="191.0" y="287.76" font-size="16" fill="white" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x[2]</text>
+<line x1="228" y1="282" x2="318" y2="282" stroke="#0E9F6E" stroke-width="2"/>
+<rect x="400" y="316" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="428" y="350" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="462" y="316" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="490" y="350" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<rect x="524" y="316" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="552" y="350" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<rect x="586" y="316" width="56" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="614" y="350" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6</text>
+<rect x="356" y="330" width="28" height="28" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<rect x="322" y="330" width="28" height="28" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<rect x="288" y="330" width="28" height="28" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<path d="M386 344 L397 344" fill="none" stroke="#0E9F6E" stroke-width="2" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="156" y="322" width="70" height="44" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="191.0" y="349.76" font-size="16" fill="white" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x[3]</text>
+<line x1="228" y1="344" x2="284" y2="344" stroke="#0E9F6E" stroke-width="2"/>
+<rect x="414" y="384" width="28" height="26" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<rect x="414" y="416" width="28" height="26" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<rect x="414" y="448" width="28" height="26" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="428" y="502" font-size="14" fill="#0284C7" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">out[0]</text>
+<rect x="476" y="384" width="28" height="26" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<rect x="476" y="416" width="28" height="26" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="490" y="502" font-size="14" fill="#0284C7" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">out[1]</text>
+<rect x="538" y="384" width="28" height="26" rx="5" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="552" y="502" font-size="14" fill="#0284C7" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">out[2]</text>
+<text x="614" y="502" font-size="14" fill="#0284C7" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">out[3]</text>
+<text x="191" y="118" font-size="15" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">同时进来</text>
+<text x="690" y="156" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">格子里的数字：</text>
+<text x="690" y="183" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">第一个向量的 x</text>
+<text x="690" y="210" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">第几个周期走到这里</text>
+<text x="690" y="237" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve"></text>
+<text x="690" y="264" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">黄色小方块：</text>
+<text x="690" y="291" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">一个寄存器，慢一个周期</text>
+<text x="690" y="340" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">左边：第 r 行等 r 个周期</text>
+<text x="690" y="367" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">下面：先算完的列等最后一列</text>
+<text x="690" y="394" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">所以答案又同时出去</text>
+<rect x="32" y="526" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="555.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">4×4：4 + 4 − 1 = 7 个周期后出来。16×16：16 + 16 − 1 = 31 个周期</text>
+</svg>

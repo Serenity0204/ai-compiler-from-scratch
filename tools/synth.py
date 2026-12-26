@@ -1,0 +1,85 @@
+"""Synthesizes a circuit: turns SystemVerilog into logic gates and registers with Yosys.
+
+Usage: python tools/synth.py                              all circuits, prints a table
+       python tools/synth.py requantize                   one circuit
+       python tools/synth.py systolic_array ROWS=2 COLS=2 --netlist gates.v
+
+Fails if a circuit cannot be built: unknown constructs, latches, wires with two drivers, loops.
+Needs a recent Yosys: pip install yowasp-yosys
+"""
+import concurrent.futures as cf
+import glob
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+SOURCES = sorted(glob.glob(os.path.join(ROOT, "steps", "*", "*.sv")))
+
+
+def find_yosys():
+    # Yosys from Ubuntu 24.04 (0.33) does not know arrays such as logic [3:0][7:0], so prefer the other one.
+    beside = os.path.join(os.path.dirname(sys.executable), "yowasp-yosys")
+    return os.environ.get("YOSYS") or shutil.which("yowasp-yosys") or (beside if os.path.exists(beside) else shutil.which("yosys"))
+
+
+def synthesize(top, params=(), netlist=None):
+    """Returns (number of gates, number of register bits)."""
+    commands = ["read_verilog -sv -DSYNTHESIS " + " ".join(os.path.basename(s) for s in SOURCES)]
+    if params:
+        commands.append("chparam " + " ".join("-set " + p.replace("=", " ") for p in params) + " " + top)
+    commands += [
+        f"hierarchy -check -top {top}",
+        "proc",
+        "select -assert-none t:$dlatch t:$adlatch t:$dlatchsr",  # a latch is always a mistake here
+        f"synth -top {top}",
+        "check -assert",
+        "stat",
+    ]
+    if netlist:
+        # The parameters are part of the module's name now; give it back its own name.
+        commands += [f"rename -top {top}", "write_verilog -noattr netlist.v"]
+    # The YoWASP version sees only the current folder, so everything it needs is copied there.
+    with tempfile.TemporaryDirectory() as work:
+        for s in SOURCES:
+            shutil.copy(s, work)
+        done = subprocess.run([find_yosys(), "-p", "; ".join(commands)], cwd=work, capture_output=True, text=True)
+        if done.returncode == 0 and netlist:
+            shutil.copyfile(os.path.join(work, "netlist.v"), netlist)
+    if done.returncode != 0:
+        raise RuntimeError(f"{top}: " + "\n".join((done.stdout + done.stderr).strip().splitlines()[-4:]))
+    # The last block of the last `stat` is the whole design, or the only module.
+    block = re.split(r"^===.*===$", done.stdout.rsplit("Printing statistics.", 1)[1], flags=re.M)[-1]
+    cells = {name: int(n) for n, name in re.findall(r"^\s+(\d+)\s+(\$_\w+_)$", block, flags=re.M)}
+    registers = sum(n for name, n in cells.items() if "DFF" in name)
+    return sum(cells.values()) - registers, registers
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--netlist"]
+    netlist = None
+    if "--netlist" in sys.argv:
+        netlist = sys.argv[sys.argv.index("--netlist") + 1]
+        args.remove(netlist)
+    if not find_yosys():
+        sys.exit("Yosys was not found: pip install yowasp-yosys")
+    params = [a for a in args if "=" in a]
+    names = [a for a in args if "=" not in a] or [os.path.splitext(os.path.basename(s))[0] for s in SOURCES]
+    failed = False
+    print(f"{'circuit':18}{'gates':>10}{'register bits':>16}")
+    with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
+        for name, job in [(n, pool.submit(synthesize, n, params, netlist)) for n in names]:
+            try:
+                gates, registers = job.result()
+                print(f"{name:18}{gates:10,}{registers:16,}")
+            except RuntimeError as e:
+                failed = True
+                print(f"FAILED {e}")
+    sys.exit(failed)
+
+
+if __name__ == "__main__":
+    main()

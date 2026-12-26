@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">valid 和 ready：两个人都点头，东西才算交出去</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">寄件人说「我有东西」（valid），收件人说「我有空」（ready）</text>
+<rect x="32" y="92" width="222" height="128" rx="12" fill="white" stroke="#64748B" stroke-width="1.6"/>
+<text x="143" y="122" font-size="16" fill="#64748B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">valid=0  ready=0</text>
+<text x="143" y="158" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">没有东西，也没有空</text>
+<text x="143" y="194" font-size="18" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">什么都不发生</text>
+<rect x="270" y="92" width="222" height="128" rx="12" fill="white" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="381" y="122" font-size="16" fill="#DC2F45" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">valid=1  ready=0</text>
+<text x="381" y="158" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">有东西，但是对方没空</text>
+<text x="381" y="194" font-size="18" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">等，东西不能变</text>
+<rect x="508" y="92" width="222" height="128" rx="12" fill="white" stroke="#64748B" stroke-width="1.6"/>
+<text x="619" y="122" font-size="16" fill="#64748B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">valid=0  ready=1</text>
+<text x="619" y="158" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">有空，但是没有东西</text>
+<text x="619" y="194" font-size="18" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">等</text>
+<rect x="746" y="92" width="222" height="128" rx="12" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="857" y="122" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">valid=1  ready=1</text>
+<text x="857" y="158" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">有东西，也有空</text>
+<text x="857" y="194" font-size="18" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">成交！</text>
+<text x="32" y="262" font-size="17" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">中间放一个小货架（stream_fifo，两格）：寄件人很快，收件人三个周期才来一次</text>
+<text x="221.0" y="292" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 0</text>
+<text x="307.0" y="292" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 1</text>
+<text x="393.0" y="292" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 2</text>
+<text x="479.0" y="292" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 3</text>
+<text x="565.0" y="292" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 4</text>
+<text x="651.0" y="292" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 5</text>
+<text x="737.0" y="292" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 6</text>
+<text x="823.0" y="292" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 7</text>
+<text x="909.0" y="292" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 8</text>
+<text x="160" y="325" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">放进货架</text>
+<rect x="180" y="304" width="82" height="30" rx="6" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="221.0" y="324.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="266" y="304" width="82" height="30" rx="6" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="307.0" y="324.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<rect x="352" y="304" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="393.0" y="324.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="438" y="304" width="82" height="30" rx="6" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="479.0" y="324.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="524" y="304" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="565.0" y="324.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="610" y="304" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="651.0" y="324.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="696" y="304" width="82" height="30" rx="6" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="737.0" y="324.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<rect x="782" y="304" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="823.0" y="324.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="868" y="304" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="909.0" y="324.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<text x="160" y="373" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">货架上</text>
+<rect x="180" y="352" width="82" height="30" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="221.0" y="372.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">空</text>
+<rect x="266" y="352" width="82" height="30" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="307.0" y="372.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="352" y="352" width="82" height="30" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="393.0" y="372.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1 2</text>
+<rect x="438" y="352" width="82" height="30" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="479.0" y="372.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<rect x="524" y="352" width="82" height="30" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="565.0" y="372.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2 3</text>
+<rect x="610" y="352" width="82" height="30" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="651.0" y="372.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2 3</text>
+<rect x="696" y="352" width="82" height="30" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="737.0" y="372.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="782" y="352" width="82" height="30" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="823.0" y="372.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3 4</text>
+<rect x="868" y="352" width="82" height="30" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="909.0" y="372.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3 4</text>
+<text x="160" y="421" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">拿走</text>
+<rect x="180" y="400" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="221.0" y="420.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="266" y="400" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="307.0" y="420.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="352" y="400" width="82" height="30" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="393.0" y="420.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="438" y="400" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="479.0" y="420.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="524" y="400" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="565.0" y="420.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="610" y="400" width="82" height="30" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="651.0" y="420.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<rect x="696" y="400" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="737.0" y="420.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="782" y="400" width="82" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="823.0" y="420.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<rect x="868" y="400" width="82" height="30" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="909.0" y="420.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="32" y="456" width="936" height="74" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="486.5" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">周期 2：货架满了，in_ready 变成 0，寄件人手上的 3 只好再等一个周期</text>
+<text x="500.0" y="511.5" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">没有任何东西丢掉，也没有任何东西送两次</text>
+</svg>

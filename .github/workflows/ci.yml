@@ -15,6 +15,19 @@ jobs:
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator
+      - run: pipx install yowasp-yosys
       - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_CXX_FLAGS=-Werror ${{ matrix.flags }}
       - run: cmake --build build -j4
       - run: ctest --test-dir build --output-on-failure -j4
+
+  # The hardware tests once more, but with the logic gates that Yosys makes from the circuits.
+  gates:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator
+      - run: pipx install yowasp-yosys
+      - run: cmake -S . -B build -DTNPU_GATES=ON
+      - run: cmake --build build -j4 --target test_rtl_basics test_rtl_systolic
+      - run: ctest --test-dir build --output-on-failure -R test_rtl

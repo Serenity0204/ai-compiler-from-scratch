@@ -32,6 +32,11 @@ ctest --test-dir build -j4
 ./build/tnrun build/cnn.tnpu --profile            # run 200 MNIST images
 ```
 
+The hardware chapters (24 and later, in progress) build the accelerator itself in SystemVerilog. They need
+[Verilator](https://verilator.org) (`apt install verilator`) and are left out without it. With
+`pip install yowasp-yosys`, `python tools/synth.py` turns every circuit into logic gates, and
+`cmake -DTNPU_GATES=ON` runs the same tests on those gates.
+
 ## What the compiler does
 
 | Stage | Techniques | Code | Chapter |
@@ -129,6 +134,8 @@ the bandwidth 1.85x.
   Face `tokenizers` on more than 600,000 tokens.
 - The cycle counts of the MLP and the CNN are pinned by a test.
 - Every pass is followed by the IR verifier, and every program is checked for data races.
+- The circuits are compared with the C++ functions they replace, with random inputs and random pauses. All of
+  them pass lint without a warning and can be synthesized, and the synthesized gates pass the same tests.
 - `cmake -DTNPU_SANITIZE=ON` builds with AddressSanitizer and UndefinedBehaviorSanitizer.
 
 ## Limitations

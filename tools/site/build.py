@@ -20,7 +20,7 @@ STEPS = os.path.join(ROOT, "steps")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site")
 REPO = "https://github.com/Serenity0204/ai-compiler-from-scratch"
 BLOB = REPO + "/blob/master/"
-CODE = (".h", ".cpp", ".py", ".sh")
+CODE = (".sv", ".h", ".cpp", ".py", ".sh")
 
 # Length and sections of each video, written by tools/video/publish.py. The videos themselves
 # are on the branch "videos"; pages.yml copies them into the site.
@@ -28,7 +28,8 @@ VIDEOS = json.load(open(os.path.join(ROOT, "tools", "video", "videos.json"), enc
 
 PARTS = [("开始", ["ch00", "ch01", "ch02", "ch03"]), ("让模型变小", ["ch04", "ch05"]),
          ("认识硬件", ["ch06"]), ("为硬件编译", ["ch07", "ch08", "ch09", "ch10", "ch11"]),
-         ("跑起来", ["ch12", "ch13", "ch14"]), ("进阶篇：编译 GPT", ["ch15", "ch16", "ch17", "ch18", "ch19", "ch20", "ch21", "ch22", "ch23"])]
+         ("跑起来", ["ch12", "ch13", "ch14"]), ("进阶篇：编译 GPT", ["ch15", "ch16", "ch17", "ch18", "ch19", "ch20", "ch21", "ch22", "ch23"]),
+         ("硬件篇：把芯片刻出来", ["ch24", "ch25"])]
 
 
 def read(*path):
@@ -37,10 +38,10 @@ def read(*path):
 
 
 def code_files(step):
-    """Headers first, then implementations, then the demo and scripts."""
+    """Circuits first, then headers, implementations, the demo and scripts."""
     def order(name):
         stem, ext = os.path.splitext(name)
-        return (name == "demo.cpp", ext in (".py", ".sh"), stem, ext != ".h")
+        return (ext != ".sv", name == "demo.cpp", ext in (".py", ".sh"), stem, ext != ".h")
     return sorted((f for f in os.listdir(os.path.join(STEPS, step)) if f.endswith(CODE)), key=order)
 
 

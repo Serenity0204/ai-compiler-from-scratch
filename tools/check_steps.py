@@ -11,7 +11,7 @@ for step in sorted(os.listdir(STEPS)):
     folder = os.path.join(STEPS, step)
     for name in sorted(os.listdir(folder)):
         path = os.path.join(folder, name)
-        if not name.endswith((".h", ".cpp", ".md")):
+        if not name.endswith((".h", ".cpp", ".sv", ".md")):
             continue
         text = open(path, encoding="utf-8").read()
 
@@ -21,6 +21,12 @@ for step in sorted(os.listdir(STEPS)):
             for used in re.findall(r'#include "(\w+)/', text):
                 if used > step:
                     errors.append(f"{step}/{name} includes the later step {used}")
+
+        # Circuits contain only what can be built; everything for testing belongs to the C++ side.
+        if name.endswith(".sv"):
+            code = re.sub(r"//.*", "", text)
+            for wrong in re.findall(r"\binitial\b|\$display|\$random|\$finish|#\d+\s*;", code):
+                errors.append(f"{step}/{name} uses {wrong}, which is not a circuit")
 
         if name.endswith(".md"):
             text = re.sub(r"```.*?```", "", text, flags=re.S)
