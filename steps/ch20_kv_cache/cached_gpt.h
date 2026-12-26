@@ -28,8 +28,8 @@ CachedPrograms compile_cached_gpt(const GptWeights& w, int context, int chunk, c
 
 class CachedGenerator {
  public:
-  CachedGenerator(const GptWeights& weights, const CachedPrograms& programs)
-      : weights_(weights), session_({programs.prefill.program, programs.decode.program}),
+  CachedGenerator(const GptWeights& weights, const CachedPrograms& programs, const DeviceFactory& make = make_simulator)
+      : weights_(weights), session_({programs.prefill.program, programs.decode.program}, make),
         chunk_(programs.chunk), context_(programs.context) {}
 
   // Forgets everything, reads a text and returns the scores of the next token.

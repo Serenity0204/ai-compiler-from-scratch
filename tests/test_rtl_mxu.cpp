@@ -78,7 +78,8 @@ static bool random_conv(const Limits& most, Instr& in) {
   return at <= kSpm;
 }
 
-// busy: how often the scratchpad says "wait", from 0 (never) to 9 (almost always).
+// busy: how often the scratchpad says "wait", from 0 (never) to 9 (almost always). Every port gets a
+// different number up to this one: some mistakes only show when one port is much slower than another.
 static void compare(EngineDriver<Vmxu>& mxu, const Instr& in, int busy) {
   bool extreme = pick(0, 4) == 0;  // only -128 and 127
   for (uint8_t& b : mxu.memory) b = static_cast<uint8_t>(extreme ? (pick(0, 1) ? 127 : -128) : pick(-128, 127));
@@ -87,7 +88,8 @@ static void compare(EngineDriver<Vmxu>& mxu, const Instr& in, int busy) {
     std::memcpy(&mxu.memory[static_cast<size_t>(in.params + 12 * c)], p, sizeof p);
   }
   std::vector<uint8_t> expected = run_on_simulator(mxu.memory, in);
-  mxu.run(in, [&](int) { return pick(0, 9) < busy; });
+  int each[3] = {pick(0, busy), pick(0, busy), pick(0, busy)};
+  mxu.run(in, [&](int port) { return pick(0, 9) < each[port]; });
   expect(mxu.memory == expected, "same bytes in the whole scratchpad: " + to_string(in));
 }
 

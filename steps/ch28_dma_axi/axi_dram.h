@@ -45,6 +45,7 @@ class AxiDram {
     bus->r_resp = bus->r_last = 0;
     if (r_valid_) {
       const Burst& b = reads_.front();
+      set_id(bus, b.id, 0);
       bool exists = b.address + kBeat <= bytes_.size();
       uint64_t data = 0;
       if (exists) std::memcpy(&data, &bytes_[b.address], kBeat);
@@ -62,6 +63,7 @@ class AxiDram {
   void sample(Bus& bus) {
     if (bus->ar_valid && bus->ar_ready) {
       reads_.push_back(burst(bus->ar_addr, bus->ar_len));
+      reads_.back().id = get_id(bus, 0);
       stats.read_bursts++;
     }
     if (r_valid_ && bus->r_ready) {
@@ -95,6 +97,7 @@ class AxiDram {
     size_t address;
     int beats_left;
     int64_t ready_at;
+    int id = 0;
   };
   struct Data {
     uint64_t data;
@@ -112,6 +115,17 @@ class AxiDram {
     check(address / 4096 == (address + static_cast<uint32_t>(beats) * kBeat - 1) / 4096, "AXI: a burst crosses a 4 KB boundary");
     return {address, beats, now_ + config.latency};
   }
+
+  // Chapter 30: when several circuits share the bus, a request carries a number that says who asked,
+  // and the answer carries the same number. The first version is for a bus that has these signals.
+  template <class Bus>
+  static auto get_id(Bus& bus, int) -> decltype(static_cast<int>(bus->ar_id)) { return bus->ar_id; }
+  template <class Bus>
+  static int get_id(Bus&, long) { return 0; }
+  template <class Bus>
+  static auto set_id(Bus& bus, int id, int) -> decltype(static_cast<void>(bus->r_id)) { bus->r_id = static_cast<uint8_t>(id); }
+  template <class Bus>
+  static void set_id(Bus&, int, long) {}
 
   void write_beat() {
     Burst& b = writes_.front();

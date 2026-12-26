@@ -42,7 +42,9 @@ module mxu_output (
   logic [2:0][15:0] p;  // address, first output channel, number of the set
   logic [1:0]       p_last;
   logic             p_step, p_done;
-  logic [1:0]       sets;  // how many sets are loaded and still needed: 0, 1 or 2
+  logic [1:0]       sets;        // how many sets are loaded and still needed: 0, 1 or 2
+  logic [1:0]       sets_ready;  // ... and not used yet. The last results of a group may still be on
+                                 // their way when the first ones of the next group want to start.
 
   loop_nest #(.LOOPS(2), .VALUES(3)) param_loops (
       .clk, .start, .step(p_step),
@@ -92,7 +94,7 @@ module mxu_output (
   // Everything moves together, or stands still while the scratchpad is busy.
   logic move, out_valid;
   logic [1:0] strips_ready;  // complete strips that are not read yet
-  assign t_step     = move && !t_done && strips_ready != 0 && sets != 0 && !rst;
+  assign t_step     = move && !t_done && strips_ready != 0 && sets_ready != 0 && !rst;
   assign read       = t_step;
   assign read_pixel = t[1][6:0];
 
@@ -150,10 +152,12 @@ module mxu_output (
   always_ff @(posedge clk) begin
     if (rst || start) begin
       sets         <= '0;
+      sets_ready   <= '0;
       strips_ready <= '0;
       read_half    <= 1'b0;
     end else begin
       sets         <= sets + 2'(set_loaded) - 2'(set_unused);
+      sets_ready   <= sets_ready + 2'(set_loaded) - 2'(t_step && (&t_last[2:0]));
       strips_ready <= strips_ready + 2'(strip_ready) - 2'(t_step && (&t_last[1:0]));
       if (t_step && (&t_last[1:0])) read_half <= !read_half;
     end

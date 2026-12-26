@@ -25,8 +25,8 @@ CompileResult compile_gpt(const GptWeights& w, int tokens, const std::vector<int
 // The simple way: for every new token, the whole text goes through the model again.
 class TextGenerator {
  public:
-  TextGenerator(const GptWeights& weights, const Program& program)
-      : weights_(weights), session_(program), window_(program.input_shape[1]) {}
+  TextGenerator(const GptWeights& weights, const Program& program, const DeviceFactory& make = make_simulator)
+      : weights_(weights), session_(program, make), window_(program.input_shape[1]) {}
 
   // The scores of all possible next tokens.
   std::vector<float> next_scores(const std::vector<int>& ids);

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="478" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">为什么要三条队？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">指令按照程序的顺序进来，但是不同引擎可以互相超车</text>
+<text x="60" y="120" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">程序</text>
+<rect x="130" y="94" width="70" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="165.0" y="121.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">D1</text>
+<rect x="212" y="94" width="70" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="247.0" y="121.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">M1</text>
+<rect x="294" y="94" width="70" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="329.0" y="121.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">M2</text>
+<rect x="376" y="94" width="70" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="411.0" y="121.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">D2</text>
+<rect x="458" y="94" width="70" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="493.0" y="121.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">V1</text>
+<rect x="540" y="94" width="70" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="575.0" y="121.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">D3</text>
+<text x="60" y="192" font-size="17" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">一条队</text>
+<rect x="130" y="172" width="830" height="26" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="130" y="172" width="90" height="26" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="175.0" y="189.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">D1</text>
+<rect x="540" y="172" width="90" height="26" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="585.0" y="189.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">D2</text>
+<rect x="700" y="172" width="90" height="26" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="745.0" y="189.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">D3</text>
+<rect x="130" y="204" width="830" height="26" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="220" y="204" width="160" height="26" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="300.0" y="221.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">M1</text>
+<rect x="380" y="204" width="160" height="26" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="460.0" y="221.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">M2</text>
+<rect x="130" y="236" width="830" height="26" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="630" y="236" width="60" height="26" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="660.0" y="253.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">V1</text>
+<text x="960" y="290" font-size="14" fill="#5B6B82" text-anchor="end" xml:space="preserve">M2 没有开始，后面的 D2 就出不来</text>
+<text x="60" y="336" font-size="17" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">三条队</text>
+<rect x="130" y="316" width="830" height="26" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="130" y="316" width="90" height="26" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="175.0" y="333.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">D1</text>
+<rect x="222" y="316" width="90" height="26" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="267.0" y="333.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">D2</text>
+<rect x="314" y="316" width="90" height="26" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="359.0" y="333.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">D3</text>
+<rect x="130" y="348" width="830" height="26" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="220" y="348" width="160" height="26" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="300.0" y="365.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">M1</text>
+<rect x="382" y="348" width="160" height="26" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="462.0" y="365.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">M2</text>
+<rect x="130" y="380" width="830" height="26" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="314" y="380" width="60" height="26" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="344.0" y="397.68" font-size="13" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">V1</text>
+<rect x="32" y="422" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="451.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">D2 不用等 M1、M2 做完，就可以先把下一块数据搬进来</text>
+</svg>

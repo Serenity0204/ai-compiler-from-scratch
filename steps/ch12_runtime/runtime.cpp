@@ -30,15 +30,19 @@ static int64_t checked_dram_size(const Program& p) {
   return p.dram_bytes;
 }
 
-Session::Session(const std::vector<Program>& programs)
-    : programs_(programs), device_(programs.at(0).hw, checked_dram_size(programs.at(0))) {
+std::unique_ptr<Device> make_simulator(const HwConfig& hw, int64_t dram_bytes) {
+  return std::make_unique<Simulator>(hw, dram_bytes);
+}
+
+Session::Session(const std::vector<Program>& programs, const DeviceFactory& make)
+    : programs_(programs), device_(make(programs.at(0).hw, checked_dram_size(programs.at(0)))) {
   const Program& first = programs_[0];
   for (const Program& p : programs_) {
     check(p.dram_bytes == first.dram_bytes && (&p == &first || p.constants.empty()),
           "these programs were not compiled together");
     check_races(p.instrs);
   }
-  device_.write_dram(0, first.constants.data(), static_cast<int64_t>(first.constants.size()));
+  device_->write_dram(0, first.constants.data(), static_cast<int64_t>(first.constants.size()));
 }
 
 Tensor Session::run(int which, const Tensor& input, int position) {
@@ -50,13 +54,13 @@ Tensor Session::run(int which, const Tensor& input, int position) {
   Tensor x = input;
   for (const HostStep& s : program.pre) x = run_host_step(s, x);
   check(x.dtype == DType::I8, "the accelerator input must be int8");
-  device_.write_dram(program.input_addr, x.i8.data(), x.size());
+  device_->write_dram(program.input_addr, x.i8.data(), x.size());
 
-  stats_ = device_.run(program.instrs, position);
+  stats_ = device_->run(program.instrs, position);
   if (program.output_shape.empty()) return {};  // it only filled the cache
 
   raw_output_ = make_tensor(DType::I8, program.output_shape);
-  device_.read_dram(program.output_addr, raw_output_.i8.data(), raw_output_.size());
+  device_->read_dram(program.output_addr, raw_output_.i8.data(), raw_output_.size());
   Tensor y = raw_output_;
   for (const HostStep& s : program.post) y = run_host_step(s, y);
   return y;

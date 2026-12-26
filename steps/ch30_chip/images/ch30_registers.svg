@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="498" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">CPU 怎么指挥芯片：写几个寄存器</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">每个寄存器有一个地址，32 位</text>
+<rect x="32" y="96" width="936" height="40" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="56" y="123" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x08</text>
+<text x="170" y="123" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">PROGRAM</text>
+<text x="360" y="123" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">程序在 DRAM 的哪里</text>
+<text x="936" y="123" font-size="15" fill="#B7860B" text-anchor="end" font-weight="700" xml:space="preserve">CPU 写</text>
+<rect x="32" y="142" width="936" height="40" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="56" y="169" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x0C</text>
+<text x="170" y="169" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">COUNT</text>
+<text x="360" y="169" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">有几条指令</text>
+<text x="936" y="169" font-size="15" fill="#B7860B" text-anchor="end" font-weight="700" xml:space="preserve">CPU 写</text>
+<rect x="32" y="188" width="936" height="40" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="56" y="215" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x10</text>
+<text x="170" y="215" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">POSITION</text>
+<text x="360" y="215" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">KV cache 里有几个 token</text>
+<text x="936" y="215" font-size="15" fill="#B7860B" text-anchor="end" font-weight="700" xml:space="preserve">CPU 写</text>
+<rect x="32" y="234" width="936" height="40" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="56" y="261" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x00</text>
+<text x="170" y="261" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">START</text>
+<text x="360" y="261" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">写 1，开始</text>
+<text x="936" y="261" font-size="15" fill="#B7860B" text-anchor="end" font-weight="700" xml:space="preserve">CPU 写</text>
+<rect x="32" y="280" width="936" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="56" y="307" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x04</text>
+<text x="170" y="307" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">STATUS</text>
+<text x="360" y="307" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">在跑吗？做完了吗？有错吗？</text>
+<text x="936" y="307" font-size="15" fill="#0284C7" text-anchor="end" font-weight="700" xml:space="preserve">CPU 读</text>
+<rect x="32" y="326" width="936" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="56" y="353" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x14</text>
+<text x="170" y="353" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">CYCLES</text>
+<text x="360" y="353" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">用了几个周期</text>
+<text x="936" y="353" font-size="15" fill="#0284C7" text-anchor="end" font-weight="700" xml:space="preserve">CPU 读</text>
+<rect x="32" y="372" width="936" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="56" y="399" font-size="16" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x18</text>
+<text x="170" y="399" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">BUSY</text>
+<text x="360" y="399" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">三个引擎各忙了多久</text>
+<text x="936" y="399" font-size="15" fill="#0284C7" text-anchor="end" font-weight="700" xml:space="preserve">CPU 读</text>
+<rect x="32" y="434" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="463.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">和第 06 章的 run() 一样：给它程序，等它做完，拿走结果</text>
+</svg>

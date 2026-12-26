@@ -273,7 +273,7 @@ MLP 整体会慢 10 倍吗？不会。它的权重还得先从 DRAM 搬进来，
 circuit                gates   register bits   memory bytes
 loop_nest                625              97
 accumulator            4,213             331         16,384
-mxu                  318,802          28,522         16,384
+mxu                  318,813          28,524         16,384
 ```
 
 MXU 有 32 万个逻辑门：阵列占一半，16 个 `requantize` 占四成。会累加的 32 位乘法器，比 int8 的乘法器贵得多。

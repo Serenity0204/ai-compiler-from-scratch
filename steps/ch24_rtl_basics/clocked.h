@@ -23,6 +23,7 @@ class Clocked {
   }
   ~Clocked() {
     if (trace_) trace_->close();
+    Verilated::threadContextp(&context_);  // the clean-up asks for it, and another circuit may have been last
     top_->final();
   }
 

@@ -125,6 +125,10 @@ if(verilator_FOUND)
     "ch28_dma_axi dma"
     "ch29_vpu vpu_lane"
     "ch29_vpu vpu"
+    "ch30_chip registers"
+    "ch30_chip fetch"
+    "ch30_chip dispatch"
+    "ch30_chip tinynpu"
   )
   if(TNPU_GATES)
     execute_process(COMMAND ${synth} --netlists ${CMAKE_BINARY_DIR}/gates ${circuits} RESULT_VARIABLE failed)
@@ -158,6 +162,9 @@ if(verilator_FOUND)
   endif()
   get_target_property(generated tnpu_rtl INTERFACE_INCLUDE_DIRECTORIES)
   set_target_properties(tnpu_rtl PROPERTIES INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${generated}")
+  # The circuit of the whole chip, ready for the runtime.
+  add_library(tnpu_chip steps/ch30_chip/chip_device.cpp)
+  target_link_libraries(tnpu_chip PUBLIC tnpu_rtl)
 else()
   message(STATUS "Verilator not found: the hardware chapters (24 and later) are left out")
 endif()
@@ -172,7 +179,7 @@ foreach(path ${demos})
     continue()
   endif()
   add_executable(${demo} ${path})
-  target_link_libraries(${demo} $<IF:$<BOOL:${circuits}>,tnpu_rtl,tnpu_compiler>)
+  target_link_libraries(${demo} $<IF:$<BOOL:${circuits}>,tnpu_chip,tnpu_compiler>)
   add_test(NAME ${demo} COMMAND ${demo} WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
   set_tests_properties(${demo} PROPERTIES ENVIRONMENT TNPU_SKIP_GPT2=1)
 endforeach()
@@ -187,7 +194,7 @@ foreach(path ${tests})
     if(NOT verilator_FOUND)
       continue()
     endif()
-    set(library tnpu_rtl)
+    set(library tnpu_chip)
   endif()
   add_executable(${t} ${path})
   target_link_libraries(${t} ${library})

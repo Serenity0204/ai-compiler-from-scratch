@@ -25,18 +25,27 @@ struct SimStats {
   std::vector<TraceEvent> trace;
 };
 
-class Simulator {
+// What the runtime needs from an accelerator. In chapter 30 there is a second one: the real circuit.
+class Device {
+ public:
+  virtual ~Device() = default;
+  virtual void write_dram(int64_t addr, const void* data, int64_t bytes) = 0;
+  virtual void read_dram(int64_t addr, void* data, int64_t bytes) const = 0;
+  virtual SimStats run(const std::vector<Instr>& program, int position) = 0;
+};
+
+class Simulator : public Device {
  public:
   Simulator(const HwConfig& hw, int64_t dram_bytes);
 
   // Host access to DRAM (what a driver would do over PCIe or shared memory).
-  void write_dram(int64_t addr, const void* data, int64_t bytes);
-  void read_dram(int64_t addr, void* data, int64_t bytes) const;
+  void write_dram(int64_t addr, const void* data, int64_t bytes) override;
+  void read_dram(int64_t addr, void* data, int64_t bytes) const override;
 
   // Executes the program and returns timing. Instructions take effect in program order,
   // which equals the parallel hardware's behaviour as long as check_races() passes.
   // `position` is the value of the position register (chapter 20).
-  SimStats run(const std::vector<Instr>& program, int position = 0);
+  SimStats run(const std::vector<Instr>& program, int position = 0) override;
 
  private:
   void execute(const Instr& in);
