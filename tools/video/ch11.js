@@ -1,5 +1,6 @@
 // Chapter 11: scheduling.
 // uses: steps/ch11_schedule/scheduler.cpp, steps/ch11_schedule/images/ch11_cnn_timelines.svg, ./build/ch11_schedule
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 11 章 调度';
 const DIR = 'steps/ch11_schedule/', SRC = DIR + 'scheduler.cpp', OUT = './build/ch11_schedule';

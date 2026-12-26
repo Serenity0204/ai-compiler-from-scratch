@@ -1,5 +1,6 @@
 // Chapter 05: int8 quantization.
 // uses: steps/ch05_quantize/images/ch05_perchannel.svg, steps/ch05_quantize/quant_math.h, steps/ch05_quantize/quantize.cpp, steps/ch05_quantize/interpreter_int8.cpp, ./build/ch05_quantize
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 05 章 int8 量化';
 const DIR = 'steps/ch05_quantize/', OUT = './build/ch05_quantize';
