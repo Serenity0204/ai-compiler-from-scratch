@@ -235,9 +235,10 @@ int8, one scale per value         4.10
 
 ```
 prefill 2562960 cycles, decode 2168337 cycles
-The capital of France is Paris's largest city, and the other two cities are in the heart of the French metropolitan area, where the main highways are. There are also several metro networks that connect the cities. But the largest
 bit-exact with the interpreter: 5 of 5 positions
 ```
+
+> The capital of France is Paris's largest city, and the other two cities are in the heart of the French metropolitan area, where the main highways are. There are also several metro networks that connect the cities. But the largest
 
 **通顺的英文，而且全部是 int8！** 内容依然不可靠，但这是 GPT-2 原本的程度。
 

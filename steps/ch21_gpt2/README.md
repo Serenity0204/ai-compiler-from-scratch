@@ -155,8 +155,9 @@ unbelievable                    |un|bel|iev|able|
 ```
 12 layers, 12 heads, width 768, context 1024, vocabulary 50257
 "The capital of France is" -> ' the' -100.25 ' now' -100.82 ' a' -100.86
-The capital of France is a sprawling metropolis, with a metropolitan area of more than 2 million people, with large-scale cities such as Paris, Lyon and Marseille. It was the birthplace of the French Enlightenment, where
 ```
+
+> The capital of France is a sprawling metropolis, with a metropolitan area of more than 2 million people, with large-scale cities such as Paris, Lyon and Marseille. It was the birthplace of the French Enlightenment, where
 
 **通顺的英文！** 语法正确，也知道巴黎、里昂、马赛都在法国。但内容不可靠：它没有直接回答 Paris，还把「首都」写得像一个国家。这是 GPT-2 本身的能力，不是我们的错误。它只学过「接下一个字」，没有学过「回答问题」。
 
