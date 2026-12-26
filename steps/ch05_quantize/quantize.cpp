@@ -58,7 +58,8 @@ std::map<int, float> calibrate(const Graph& g, const std::vector<Tensor>& sample
 bool npu_supports(OpKind op) {
   return op == OpKind::Conv2D || op == OpKind::Gemm || op == OpKind::Relu ||
          op == OpKind::MaxPool || op == OpKind::AvgPool || op == OpKind::Add ||
-         op == OpKind::MatMul || op == OpKind::CausalSoftmax;
+         op == OpKind::MatMul || op == OpKind::CausalSoftmax || op == OpKind::Gelu ||
+         op == OpKind::LayerNorm;
 }
 
 static float scale_for(float max_abs) {
@@ -198,6 +199,21 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
       Tensor table = make_tensor(DType::I32, {kExpTableSize});
       table.i32 = make_exp_table(s_in);
       qn.inputs.push_back(q.add_constant(n.name + ".exp_table", table));
+    }
+    if (n.op == OpKind::Gelu) {
+      // An int8 input has only 256 possible values: compute all the answers now.
+      Tensor all = make_tensor(DType::F32, {256}), table;
+      for (int i = 0; i < 256; i++) all.f32[i] = s_in * static_cast<float>(i - 128);
+      table = quantize_tensor(eval_node(g, n, {&all}), s_out);
+      qn.inputs.push_back(q.add_constant(n.name + ".table", table));
+    }
+    if (n.op == OpKind::LayerNorm) {
+      const Value &gain = g.values[n.inputs[1]], &shift = g.values[n.inputs[2]];
+      check(gain.is_const && shift.is_const, n.name + ": gain and shift must be constants");
+      std::vector<int32_t> words = make_layer_norm_table(gain.data.f32, shift.data.f32, n.attrs.eps, {s_in}, {s_out});
+      Tensor table = make_tensor(DType::I32, {static_cast<int>(words.size())});
+      table.i32 = words;
+      qn.inputs = {qn.inputs[0], q.add_constant(n.name + ".table", table)};
     }
     if (n.op == OpKind::Add) {
       qn.inputs[1] = get_i8(n.inputs[1]);

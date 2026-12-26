@@ -35,4 +35,15 @@ const int kExpTableSize = 256;
 std::vector<int32_t> make_exp_table(float scale);
 void softmax_row_i8(const int8_t* x, int n, int valid, const int32_t* exp_table, int8_t* out);
 
+// Integer LayerNorm of one row, implemented in layer_norm_i8.cpp (chapter 18). `table` holds
+// everything that is known at compile time, see make_layer_norm_table().
+const int kLayerNormHeader = 4;      // int32 words before the entries of the channels
+const int kLayerNormWords = 4;       // int32 words per channel: {weight, mult, shift, bias}
+const int kNormBits = 16;            // fractional bits of the normalized numbers
+const int kStepBits = 8;             // fractional bits of the result, before the last rounding
+std::vector<int32_t> make_layer_norm_table(const std::vector<float>& gain, const std::vector<float>& shift,
+                                           float eps, const std::vector<float>& scale_in,
+                                           const std::vector<float>& scale_out);
+void layer_norm_row_i8(const int8_t* x, int n, const int32_t* table, int8_t* out);
+
 }  // namespace tnpu

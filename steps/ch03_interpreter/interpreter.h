@@ -35,4 +35,7 @@ Tensor eval_node_int8(const Graph& g, const Node& node, const std::vector<const 
 // MatMul and CausalSoftmax, f32 and int8, implemented in attention_kernels.cpp (chapter 16).
 Tensor eval_attention_node(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
 
+// Gelu and LayerNorm, f32 and int8, implemented in nonlinear_kernels.cpp (chapter 18).
+Tensor eval_nonlinear_node(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
+
 }  // namespace tnpu

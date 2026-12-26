@@ -20,7 +20,8 @@ static const OpNameEntry kOpNames[] = {
     {OpKind::Transpose, "Transpose"}, {OpKind::Softmax, "Softmax"},
     {OpKind::Identity, "Identity"},   {OpKind::Quantize, "Quantize"},
     {OpKind::Dequantize, "Dequantize"}, {OpKind::MatMul, "MatMul"},
-    {OpKind::CausalSoftmax, "CausalSoftmax"}};
+    {OpKind::CausalSoftmax, "CausalSoftmax"}, {OpKind::Gelu, "Gelu"},
+    {OpKind::LayerNorm, "LayerNorm"}};
 
 const char* op_name(OpKind op) {
   for (const OpNameEntry& e : kOpNames) {
@@ -211,6 +212,20 @@ Shape infer_shape(const Graph& g, OpKind op, const std::vector<int>& inputs, con
       // The int8 version has a second input: the table of exp() values.
       check(inputs.size() == 1 || inputs.size() == 2, where + "expects one input");
       check(x.size() == 3 && x[0] == 1 && x[1] == x[2], where + "expects a square matrix [1, T, T]");
+      return x;
+    case OpKind::Gelu:
+      // The int8 version has a second input: the table with all 256 answers.
+      check(inputs.size() == 1 || inputs.size() == 2, where + "expects one input");
+      return x;
+    case OpKind::LayerNorm:
+      check(is_matrix(x), where + "expects a matrix");
+      if (g.values[inputs[0]].dtype == DType::I8) {  // gain and shift are packed into one table
+        check(inputs.size() == 2, where + "expects x and a table");
+      } else {
+        check(inputs.size() == 3 && g.values[inputs[1]].shape == Shape{x.back()} &&
+                  g.values[inputs[2]].shape == Shape{x.back()},
+              where + "gain and shift must be [features]");
+      }
       return x;
     case OpKind::Relu:
     case OpKind::Softmax:

@@ -12,11 +12,13 @@ std::vector<int8_t> layout_constants(const Graph& g, const std::vector<Group>& g
   for (const Group& group : groups) {
     for (int id : group.nodes) {
       const Node& n = g.nodes[id];
-      if (n.op == OpKind::CausalSoftmax) {  // its parameters are the table of exp() values
+      if (n.op == OpKind::CausalSoftmax || n.op == OpKind::Gelu || n.op == OpKind::LayerNorm) {
+        // Its parameters are a table that quantization has prepared.
         const Tensor& table = g.values[n.inputs[1]].data;
         layout.params[id] = static_cast<int64_t>(bytes.size());
         bytes.resize(bytes.size() + table.bytes());
-        std::memcpy(&bytes[layout.params[id]], table.i32.data(), table.bytes());
+        const void* data = table.dtype == DType::I8 ? static_cast<const void*>(table.i8.data()) : table.i32.data();
+        std::memcpy(&bytes[layout.params[id]], data, table.bytes());
         align();
       }
       if (n.op != OpKind::Conv2D && n.op != OpKind::Gemm && n.op != OpKind::MatMul) continue;
@@ -104,7 +106,8 @@ std::vector<Instr> generate_group(const Graph& g, const Group& group, const Tili
           in.src2 = spm_addr(tile.weight[k]);
           in.params = spm_addr(tile.params[k]);
         }
-        if (in.op == Opcode::VecSoftmax) in.params = spm_addr(tile.params[k]);
+        bool table = in.op == Opcode::VecSoftmax || in.op == Opcode::VecLookup || in.op == Opcode::VecLayerNorm;
+        if (table) in.params = spm_addr(tile.params[k]);
         if (in.op == Opcode::VecAdd) {
           // The chain may arrive as the first or as the second operand of the Add.
           bool first = n.inputs[0] == chain_value;

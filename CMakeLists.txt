@@ -28,6 +28,7 @@ add_library(tnpu_runtime
   steps/ch12_runtime/program.cpp
   steps/ch12_runtime/runtime.cpp
   steps/ch18_nonlinear/softmax_i8.cpp
+  steps/ch18_nonlinear/layer_norm_i8.cpp
 )
 target_include_directories(tnpu_runtime PUBLIC steps)
 
@@ -50,6 +51,7 @@ add_library(tnpu_compiler
   steps/ch15_transformer/tiny_gpt.cpp
   steps/ch16_attention/attention.cpp
   steps/ch16_attention/attention_kernels.cpp
+  steps/ch18_nonlinear/nonlinear_kernels.cpp
   steps/common/svg.cpp
 )
 target_link_libraries(tnpu_compiler PUBLIC tnpu_runtime)

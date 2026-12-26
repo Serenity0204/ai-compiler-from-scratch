@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="498" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">为什么不交给 CPU 算？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">GPT-2 有 12 层。每一层的中间，都有芯片原本不会算的运算</text>
+<rect x="32" y="92" width="936" height="158" rx="14" fill="white" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="54" y="122" font-size="17" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">交给 CPU：每一层要来回很多次</text>
+<text x="54" y="164" font-size="15" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">芯片</text>
+<text x="54" y="220" font-size="15" fill="#5B6B82" text-anchor="start" font-weight="700" xml:space="preserve">CPU</text>
+<rect x="108" y="200" width="92" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="154.0" y="222.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">norm</text>
+<rect x="215" y="142" width="92" height="34" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="261.0" y="164.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">Q K V</text>
+<path d="M200 217 L213 159" fill="none" stroke="#DC2F45" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<rect x="322" y="200" width="92" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="368.0" y="222.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">softmax</text>
+<path d="M307 159 L320 217" fill="none" stroke="#DC2F45" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<rect x="429" y="142" width="92" height="34" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="475.0" y="164.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">混合</text>
+<path d="M414 217 L427 159" fill="none" stroke="#DC2F45" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<rect x="536" y="200" width="92" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="582.0" y="222.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">norm</text>
+<path d="M521 159 L534 217" fill="none" stroke="#DC2F45" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<rect x="643" y="142" width="92" height="34" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="689.0" y="164.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">变宽</text>
+<path d="M628 217 L641 159" fill="none" stroke="#DC2F45" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<rect x="750" y="200" width="92" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="796.0" y="222.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">GELU</text>
+<path d="M735 159 L748 217" fill="none" stroke="#DC2F45" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<rect x="857" y="142" width="92" height="34" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="903.0" y="164.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">变窄</text>
+<path d="M842 217 L855 159" fill="none" stroke="#DC2F45" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<rect x="32" y="264" width="936" height="158" rx="14" fill="white" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="54" y="294" font-size="17" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">芯片自己会算：全部留在芯片上</text>
+<rect x="108" y="338" width="92" height="34" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="154.0" y="360.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">norm</text>
+<rect x="215" y="338" width="92" height="34" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="261.0" y="360.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">Q K V</text>
+<path d="M200 355 L213 355" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="322" y="338" width="92" height="34" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="368.0" y="360.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">softmax</text>
+<path d="M307 355 L320 355" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="429" y="338" width="92" height="34" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="475.0" y="360.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">混合</text>
+<path d="M414 355 L427 355" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="536" y="338" width="92" height="34" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="582.0" y="360.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">norm</text>
+<path d="M521 355 L534 355" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="643" y="338" width="92" height="34" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="689.0" y="360.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">变宽</text>
+<path d="M628 355 L641 355" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="750" y="338" width="92" height="34" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="796.0" y="360.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">GELU</text>
+<path d="M735 355 L748 355" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="857" y="338" width="92" height="34" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="903.0" y="360.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">变窄</text>
+<path d="M842 355 L855 355" fill="none" stroke="#5B6B82" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="32" y="436" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="465.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">每次交接，双方都要停下来等对方。交接的次数越多，浪费的时间越多</text>
+</svg>

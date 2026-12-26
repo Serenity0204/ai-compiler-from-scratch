@@ -17,7 +17,7 @@ std::vector<int> activation_inputs(const Graph& g, const Node& n) {
 // Ops that may continue a chain: they work on small pieces of the previous result.
 static bool can_follow(OpKind op) {
   return op == OpKind::Relu || op == OpKind::Add || op == OpKind::MaxPool || op == OpKind::AvgPool ||
-         op == OpKind::CausalSoftmax;
+         op == OpKind::CausalSoftmax || op == OpKind::Gelu;
 }
 
 std::vector<Group> fuse_ops(const Graph& g, bool enable) {

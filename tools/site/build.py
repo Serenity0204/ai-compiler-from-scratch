@@ -28,7 +28,7 @@ VIDEOS = json.load(open(os.path.join(ROOT, "tools", "video", "videos.json"), enc
 
 PARTS = [("开始", ["ch00", "ch01", "ch02", "ch03"]), ("让模型变小", ["ch04", "ch05"]),
          ("认识硬件", ["ch06"]), ("为硬件编译", ["ch07", "ch08", "ch09", "ch10", "ch11"]),
-         ("跑起来", ["ch12", "ch13", "ch14"]), ("进阶篇：编译 GPT", ["ch15", "ch16"])]
+         ("跑起来", ["ch12", "ch13", "ch14"]), ("进阶篇：编译 GPT", ["ch15", "ch16", "ch17", "ch18"])]
 
 
 def read(*path):

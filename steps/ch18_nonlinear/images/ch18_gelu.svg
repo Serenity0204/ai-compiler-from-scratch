@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="498" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">GELU：把所有答案先算好</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">输入是 int8，只有 256 种可能。scale = 0.05，所以真实的值从 -6.4 到 6.35</text>
+<rect x="32" y="92" width="470" height="310" rx="14" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<line x1="48" y1="300" x2="486" y2="300" stroke="#CBD5E1" stroke-width="1.6"/>
+<line x1="270" y1="108" x2="270" y2="386" stroke="#CBD5E1" stroke-width="1.6"/>
+<circle cx="52.39999999999998" cy="300.000000016905" r="3.4" fill="#0284C7"/>
+<circle cx="59.19999999999999" cy="300.00000005951216" r="3.4" fill="#0284C7"/>
+<circle cx="66.0" cy="300.0000002012639" r="3.4" fill="#0284C7"/>
+<circle cx="72.79999999999998" cy="300.00000065386513" r="3.4" fill="#0284C7"/>
+<circle cx="79.6" cy="300.00000204062917" r="3.4" fill="#0284C7"/>
+<circle cx="86.39999999999998" cy="300.00000611763437" r="3.4" fill="#0284C7"/>
+<circle cx="93.19999999999999" cy="300.00001761710575" r="3.4" fill="#0284C7"/>
+<circle cx="100.0" cy="300.0000487307672" r="3.4" fill="#0284C7"/>
+<circle cx="106.79999999999998" cy="300.0001294711544" r="3.4" fill="#0284C7"/>
+<circle cx="113.6" cy="300.0003303879155" r="3.4" fill="#0284C7"/>
+<circle cx="120.39999999999998" cy="300.0008097165686" r="3.4" fill="#0284C7"/>
+<circle cx="127.19999999999999" cy="300.00190577295945" r="3.4" fill="#0284C7"/>
+<circle cx="134.0" cy="300.0043072888893" r="3.4" fill="#0284C7"/>
+<circle cx="140.79999999999998" cy="300.00934736727515" r="3.4" fill="#0284C7"/>
+<circle cx="147.6" cy="300.01947489143527" r="3.4" fill="#0284C7"/>
+<circle cx="154.39999999999998" cy="300.03894902311225" r="3.4" fill="#0284C7"/>
+<circle cx="161.2" cy="300.07476060764526" r="3.4" fill="#0284C7"/>
+<circle cx="168.0" cy="300.1376895992263" r="3.4" fill="#0284C7"/>
+<circle cx="174.8" cy="300.24324840745675" r="3.4" fill="#0284C7"/>
+<circle cx="181.6" cy="300.41204902129675" r="3.4" fill="#0284C7"/>
+<circle cx="188.39999999999998" cy="300.668918931447" r="3.4" fill="#0284C7"/>
+<circle cx="195.2" cy="301.0399778740097" r="3.4" fill="#0284C7"/>
+<circle cx="202.0" cy="301.5470089724762" r="3.4" fill="#0284C7"/>
+<circle cx="208.8" cy="302.19893552971104" r="3.4" fill="#0284C7"/>
+<circle cx="215.6" cy="302.98108146845595" r="3.4" fill="#0284C7"/>
+<circle cx="222.4" cy="303.8440169795275" r="3.4" fill="#0284C7"/>
+<circle cx="229.2" cy="304.6948425450457" r="3.4" fill="#0284C7"/>
+<circle cx="236.0" cy="305.39427863366956" r="3.4" fill="#0284C7"/>
+<circle cx="242.8" cy="305.7624668414684" r="3.4" fill="#0284C7"/>
+<circle cx="249.6" cy="305.5947636021015" r="3.4" fill="#0284C7"/>
+<circle cx="256.4" cy="304.6862643140996" r="3.4" fill="#0284C7"/>
+<circle cx="263.2" cy="302.8610339758141" r="3.4" fill="#0284C7"/>
+<circle cx="270.0" cy="300.0" r="3.4" fill="#0284C7"/>
+<circle cx="276.8" cy="296.0610339758141" r="3.4" fill="#0284C7"/>
+<circle cx="283.6" cy="291.0862643140996" r="3.4" fill="#0284C7"/>
+<circle cx="290.4" cy="285.1947636021015" r="3.4" fill="#0284C7"/>
+<circle cx="297.2" cy="278.5624668414684" r="3.4" fill="#0284C7"/>
+<circle cx="304.0" cy="271.39427863366956" r="3.4" fill="#0284C7"/>
+<circle cx="310.8" cy="263.89484254504566" r="3.4" fill="#0284C7"/>
+<circle cx="317.6" cy="256.2440169795275" r="3.4" fill="#0284C7"/>
+<circle cx="324.4" cy="248.58108146845595" r="3.4" fill="#0284C7"/>
+<circle cx="331.2" cy="240.99893552971105" r="3.4" fill="#0284C7"/>
+<circle cx="338.0" cy="233.5470089724762" r="3.4" fill="#0284C7"/>
+<circle cx="344.8" cy="226.2399778740097" r="3.4" fill="#0284C7"/>
+<circle cx="351.6" cy="219.068918931447" r="3.4" fill="#0284C7"/>
+<circle cx="358.4" cy="212.01204902129675" r="3.4" fill="#0284C7"/>
+<circle cx="365.2" cy="205.0432484074567" r="3.4" fill="#0284C7"/>
+<circle cx="372.0" cy="198.13768959922626" r="3.4" fill="#0284C7"/>
+<circle cx="378.8" cy="191.27476060764525" r="3.4" fill="#0284C7"/>
+<circle cx="385.6" cy="184.43894902311223" r="3.4" fill="#0284C7"/>
+<circle cx="392.4" cy="177.6194748914353" r="3.4" fill="#0284C7"/>
+<circle cx="399.20000000000005" cy="170.8093473672751" r="3.4" fill="#0284C7"/>
+<circle cx="406.0" cy="164.0043072888893" r="3.4" fill="#0284C7"/>
+<circle cx="412.8" cy="157.20190577295946" r="3.4" fill="#0284C7"/>
+<circle cx="419.6" cy="150.4008097165686" r="3.4" fill="#0284C7"/>
+<circle cx="426.4" cy="143.60033038791545" r="3.4" fill="#0284C7"/>
+<circle cx="433.20000000000005" cy="136.80012947115435" r="3.4" fill="#0284C7"/>
+<circle cx="440.0" cy="130.00004873076722" r="3.4" fill="#0284C7"/>
+<text x="150" y="126" font-size="15" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">每一点就是表里的一格</text>
+<text x="150" y="150" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">（这里只画出四分之一）</text>
+<text x="134" y="322" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">-4</text>
+<text x="406" y="322" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">4</text>
+<text x="748" y="112" font-size="17" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">编译时：算 256 次</text>
+<rect x="530" y="128" width="90" height="36" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="575.0" y="151.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-128</text>
+<path d="M622 146 L650 146" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="656" y="128" width="90" height="36" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="701.0" y="151.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="764" y="152" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">gelu(-6.40) = 0.00</text>
+<rect x="530" y="172" width="90" height="36" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="575.0" y="195.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-10</text>
+<path d="M622 190 L650 190" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="656" y="172" width="90" height="36" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="701.0" y="195.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-3</text>
+<text x="764" y="196" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">gelu(-0.50) = -0.15</text>
+<rect x="530" y="216" width="90" height="36" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="575.0" y="239.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">10</text>
+<path d="M622 234 L650 234" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="656" y="216" width="90" height="36" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="701.0" y="239.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<text x="764" y="240" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">gelu(0.50) = 0.35</text>
+<rect x="530" y="260" width="90" height="36" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="575.0" y="283.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">40</text>
+<path d="M622 278 L650 278" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="656" y="260" width="90" height="36" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="701.0" y="283.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">39</text>
+<text x="764" y="284" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">gelu(2.00) = 1.95</text>
+<rect x="530" y="304" width="90" height="36" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="575.0" y="327.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">127</text>
+<path d="M622 322 L650 322" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="656" y="304" width="90" height="36" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="701.0" y="327.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">127</text>
+<text x="764" y="328" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">gelu(6.35) = 6.35</text>
+<text x="748" y="376" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">执行时：out = table[in]</text>
+<rect x="32" y="424" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="453.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">不管函数多复杂，只要输入是一个 int8，就是一张 256 字节的表</text>
+</svg>

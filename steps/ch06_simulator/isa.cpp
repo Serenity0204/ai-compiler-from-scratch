@@ -19,6 +19,8 @@ const char* opcode_name(Opcode op) {
     case Opcode::VecMaxPool: return "maxpool";
     case Opcode::VecAvgPool: return "avgpool";
     case Opcode::VecSoftmax: return "softmax";
+    case Opcode::VecLookup: return "lookup";
+    case Opcode::VecLayerNorm: return "norm";
   }
   return "?";
 }
@@ -32,6 +34,7 @@ Engine engine_of(Opcode op) {
 static int64_t div_ceil(int64_t a, int64_t b) { return (a + b - 1) / b; }
 
 static const int64_t kDivideCycles = 16;      // the VPU's integer divider
+static const int64_t kRootCycles = 16;        // integer square root, one bit per cycle
 static const int64_t kExpTableBytes = 1024;   // 256 x int32
 
 int64_t instr_cycles(const HwConfig& hw, const Instr& in) {
@@ -55,6 +58,7 @@ int64_t instr_cycles(const HwConfig& hw, const Instr& in) {
                                   div_ceil(in.in_c, hw.mxu_rows) * div_ceil(in.out_c, hw.mxu_cols);
     case Opcode::VecAdd:
     case Opcode::VecRelu:
+    case Opcode::VecLookup:
       return hw.vpu_startup + div_ceil(out_elements, hw.vpu_lanes);
     case Opcode::VecMaxPool:
     case Opcode::VecAvgPool:
@@ -63,6 +67,10 @@ int64_t instr_cycles(const HwConfig& hw, const Instr& in) {
       // Per row: find the maximum, add up the exponentials, divide once, scale the results.
       return hw.vpu_startup +
              int64_t{in.out_h} * in.out_w * (3 * div_ceil(in.out_c, hw.vpu_lanes) + kDivideCycles);
+    case Opcode::VecLayerNorm:
+      // Per row: add up x and x^2, one root, one division, then two multiplications per number.
+      return hw.vpu_startup + int64_t{in.out_h} * in.out_w *
+                                  (3 * div_ceil(in.out_c, hw.vpu_lanes) + kRootCycles + kDivideCycles);
   }
   return 0;
 }
@@ -94,6 +102,11 @@ std::string to_string(const Instr& in) {
     case Opcode::VecSoftmax:
       std::snprintf(buf, sizeof buf, "%s %-8s in:0x%04x exp:0x%04x -> 0x%04x %dx%dx%d valid %d..%d", eng, name,
                     in.src, in.params, in.dst, in.out_h, in.out_w, in.out_c, in.valid, in.valid + in.out_h - 1);
+      break;
+    case Opcode::VecLookup:
+    case Opcode::VecLayerNorm:
+      std::snprintf(buf, sizeof buf, "%s %-8s in:0x%04x table:0x%04x -> 0x%04x %dx%dx%d", eng, name, in.src,
+                    in.params, in.dst, in.out_h, in.out_w, in.out_c);
       break;
     default:
       std::snprintf(buf, sizeof buf, "%s %-8s in:0x%04x %dx%dx%d -> 0x%04x %dx%dx%d k%d s%d", eng, name,
@@ -145,6 +158,16 @@ std::vector<MemRange> memory_accesses(const Instr& in) {
     case Opcode::VecSoftmax:
       spm(false, in.src, in_bytes);
       spm(false, in.params, kExpTableBytes);
+      spm(true, in.dst, out_bytes);
+      break;
+    case Opcode::VecLookup:
+      spm(false, in.src, in_bytes);
+      spm(false, in.params, 256);
+      spm(true, in.dst, out_bytes);
+      break;
+    case Opcode::VecLayerNorm:
+      spm(false, in.src, in_bytes);
+      spm(false, in.params, 16 + int64_t{in.out_c} * 16);
       spm(true, in.dst, out_bytes);
       break;
   }

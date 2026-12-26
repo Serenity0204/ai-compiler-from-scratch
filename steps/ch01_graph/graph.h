@@ -31,7 +31,9 @@ enum class OpKind {
   Dequantize, // i8 -> f32
   // Added in chapters 16 to 18, for Transformers:
   MatMul,        // inputs: a [T, D], b [S, D], optional bias [S]. Result [1, T, S] = alpha * a * b^T + bias
-  CausalSoftmax  // softmax of every row, where row t only sees the columns 0..t
+  CausalSoftmax, // softmax of every row, where row t only sees the columns 0..t
+  Gelu,          // element-wise, a smooth Relu
+  LayerNorm      // inputs: x, gain [D], shift [D]. Every row gets mean 0 and variance 1 first
 };
 
 const char* op_name(OpKind op);
@@ -47,10 +49,11 @@ struct Attrs {
   int kernel = 1;                       // MaxPool / AvgPool (square window)
   int stride = 1;                       // Conv2D / pools
   int pad = 0;                          // Conv2D / pools (same on all 4 sides)
-  float eps = 1e-5f;                    // BatchNorm
+  float eps = 1e-5f;                    // BatchNorm / LayerNorm
   Layout layout = Layout::NCHW;         // Conv2D / BatchNorm / pools
   std::vector<int> perm;                // Transpose
   float alpha = 1.0f;                   // MatMul
+  bool approximate = false;             // Gelu: use the tanh formula, like GPT-2
   // Filled in by quantization (chapter 5): real multiplier = mult * 2^-shift.
   // Conv2D/Gemm/MatMul: one entry per output channel. AvgPool: one. Add: one per input.
   std::vector<int32_t> mult;

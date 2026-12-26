@@ -29,6 +29,14 @@ static int kernel_of(const Graph& g, const Node& n) {
   return 1;
 }
 
+// Ops that read a table prepared by the compiler: always the second input of the node.
+static bool uses_table(OpKind op) {
+  return op == OpKind::CausalSoftmax || op == OpKind::Gelu || op == OpKind::LayerNorm;
+}
+
+// Ops that mix all numbers of a row, so that the row must not be cut.
+static bool needs_whole_rows(OpKind op) { return op == OpKind::CausalSoftmax || op == OpKind::LayerNorm; }
+
 bool is_fused_relu(const Graph& g, const Group& group, size_t k) {
   if (k == 0 || g.nodes[group.nodes[k]].op != OpKind::Relu) return false;
   OpKind prev = g.nodes[group.nodes[k - 1]].op;
@@ -63,7 +71,7 @@ static std::vector<NodeTile> propagate_back(const Graph& g, const Group& group, 
         t.in.c1 = in.c;
       }
     }
-    if (n.op == OpKind::MatMul || n.op == OpKind::CausalSoftmax) {  // needs complete rows
+    if (n.op == OpKind::MatMul || needs_whole_rows(n.op)) {
       t.in.c0 = 0;
       t.in.c1 = hwc_of(g.values[n.inputs[0]].shape).c;
     }
@@ -109,6 +117,8 @@ Instr compute_shape(const Graph& g, const Group& group, size_t k, const NodeTile
     case OpKind::MaxPool: i.op = Opcode::VecMaxPool; break;
     case OpKind::AvgPool: i.op = Opcode::VecAvgPool; break;
     case OpKind::CausalSoftmax: i.op = Opcode::VecSoftmax; break;
+    case OpKind::Gelu: i.op = Opcode::VecLookup; break;
+    case OpKind::LayerNorm: i.op = Opcode::VecLayerNorm; break;
     default: check(false, std::string("no TinyNPU instruction for ") + op_name(n.op));
   }
   i.in_h = t.in.h1 - t.in.h0;
@@ -211,7 +221,7 @@ TilingPlan build_tiling(const Graph& g, const Group& group, const HwConfig& hw, 
         tile.weight[k] = load_buffer(BufferKind::Weight, n.inputs[1], node_id, channels, w_bytes);
         tile.params[k] = load_buffer(BufferKind::Params, -1, node_id, channels, int64_t{12} * shape.out_c);
       }
-      if (n.op == OpKind::CausalSoftmax) {
+      if (uses_table(n.op)) {
         int64_t bytes = g.values[n.inputs[1]].data.bytes();
         tile.params[k] = load_buffer(BufferKind::Params, -1, node_id, {0, 0, 0, 1}, bytes);
       }
@@ -220,7 +230,7 @@ TilingPlan build_tiling(const Graph& g, const Group& group, const HwConfig& hw, 
         tile.operand[k] = load_buffer(BufferKind::Operand, other, -1, t.out, out_bytes);
       }
       // Element-wise ops overwrite their input; the others need a new buffer.
-      bool in_place = n.op == OpKind::Relu || n.op == OpKind::Add || n.op == OpKind::CausalSoftmax;
+      bool in_place = n.op == OpKind::Relu || n.op == OpKind::Add || uses_table(n.op);
       if (!in_place) chain_buffer = new_buffer(BufferKind::Temp, n.output, node_id, t.out, out_bytes);
       tile.output[k] = chain_buffer;
       chain_value = n.output;
@@ -276,7 +286,7 @@ bool choose_tiling(const Graph& g, const Group& group, const HwConfig& hw, bool 
   // Cutting channels makes sense only when weights are involved, and a softmax needs whole rows.
   std::vector<int> c_sizes = {full.c};
   bool whole_rows = false;
-  for (int id : group.nodes) whole_rows = whole_rows || g.nodes[id].op == OpKind::CausalSoftmax;
+  for (int id : group.nodes) whole_rows = whole_rows || needs_whole_rows(g.nodes[id].op);
   if (uses_mxu(g.nodes[group.nodes[0]].op) && !whole_rows) {
     for (int c = (full.c - 1) / hw.mxu_cols * hw.mxu_cols; c > 0; c -= hw.mxu_cols) c_sizes.push_back(c);
     for (int c = hw.mxu_cols / 2; c > 0; c /= 2) {

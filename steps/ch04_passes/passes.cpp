@@ -64,7 +64,7 @@ static std::string cse_key(const Node& n) {
   os << op_name(n.op) << "|";
   for (int in : n.inputs) os << in << ",";
   os << "|" << n.attrs.kernel << "," << n.attrs.stride << "," << n.attrs.pad << ","
-     << n.attrs.eps << "," << n.attrs.alpha << "," << static_cast<int>(n.attrs.layout) << "|";
+     << n.attrs.eps << "," << n.attrs.alpha << "," << n.attrs.approximate << "," << static_cast<int>(n.attrs.layout) << "|";
   for (int p : n.attrs.perm) os << p << ",";
   return os.str();
 }

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="458" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">免费的除法：藏进倍率里</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">int8 的结果本来就要乘一个倍率，多一个 1/√d，只是换一个常量</text>
+<rect x="40" y="150" width="150" height="72" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="115.0" y="183.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">Q 的 int8</text>
+<text x="115.0" y="203.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">4 代表 4×0.5 = 2</text>
+<rect x="40" y="252" width="150" height="72" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="115.0" y="285.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">K 的 int8</text>
+<text x="115.0" y="305.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">4 代表 4×0.5 = 2</text>
+<path d="M190 186 L232 186 L232 226 L262 226" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M190 288 L232 288 L232 248 L262 248" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="270" y="200" width="150" height="74" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="345.0" y="234.48" font-size="18" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">4 × 4 ＝ 16</text>
+<text x="345.0" y="254.48" font-size="12" fill="white" text-anchor="middle" xml:space="preserve">int32 累加器</text>
+<path d="M420 222 L470 222 L470 176 L510 176" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<path d="M420 252 L470 252 L470 300 L510 300" fill="none" stroke="#0E9F6E" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="518" y="140" width="130" height="72" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="583.0" y="182.84" font-size="19" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">× 5.000</text>
+<path d="M648 176 L690 176" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<rect x="698" y="140" width="80" height="72" rx="8" fill="#DC2F45" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="738.0" y="183.92" font-size="22" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">80</text>
+<text x="882" y="174" font-size="17" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">80 × 0.05 = 4.00</text>
+<rect x="518" y="264" width="130" height="72" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="583.0" y="306.84" font-size="19" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">× 3.536</text>
+<path d="M648 300 L690 300" fill="none" stroke="#0E9F6E" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="698" y="264" width="80" height="72" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="738.0" y="307.92" font-size="22" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">57</text>
+<text x="882" y="298" font-size="17" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">57 × 0.05 = 2.85</text>
+<text x="882" y="200" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">没有除以 √2</text>
+<text x="882" y="324" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">除以 √2（正确答案 2.83）</text>
+<text x="500" y="370" font-size="19" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">3.536 ＝ 0.5 × 0.5 ÷ 0.05 ÷ √2</text>
+<rect x="32" y="392" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="421.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">编译时先算好 3.536，执行时一条指令都不会多</text>
+</svg>

@@ -107,6 +107,20 @@ void Simulator::exec_vector(const Instr& in) {
     }
     return;
   }
+  if (in.op == Opcode::VecLookup) {
+    const int8_t* table = &spm_[in.params];
+    for (int64_t i = 0; i < n; i++) out[i] = table[int{a[i]} + 128];
+    return;
+  }
+  if (in.op == Opcode::VecLayerNorm) {
+    std::vector<int32_t> table(static_cast<size_t>(kLayerNormHeader + in.out_c * kLayerNormWords));
+    std::memcpy(table.data(), &spm_[in.params], table.size() * 4);
+    for (int row = 0; row < in.out_h; row++) {
+      int64_t at = int64_t{row} * in.out_c;
+      layer_norm_row_i8(a + at, in.out_c, table.data(), out + at);
+    }
+    return;
+  }
   // Pooling.
   bool is_max = in.op == Opcode::VecMaxPool;
   for (int oh = 0; oh < in.out_h; oh++) {

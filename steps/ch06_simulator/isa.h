@@ -37,7 +37,10 @@ enum class Opcode {
   VecRelu,     // VPU: max(a, 0)
   VecMaxPool,  // VPU
   VecAvgPool,  // VPU
-  VecSoftmax   // VPU: softmax of every row (added in chapter 18)
+  // Added in chapter 18, all on the VPU:
+  VecSoftmax,   // softmax of every row
+  VecLookup,    // out = table[in], for any function of one int8 number
+  VecLayerNorm  // every row gets mean 0 and variance 1, then x gain + shift
 };
 const char* opcode_name(Opcode op);
 Engine engine_of(Opcode op);
@@ -54,7 +57,8 @@ struct Instr {
   int32_t dram = 0;
   int32_t src = 0;     // first input
   int32_t src2 = 0;    // Conv: weights [oc, k, k, ic]; VecAdd: second operand
-  int32_t params = 0;  // Conv: per output channel {bias, mult, shift}, 3 x int32; VecSoftmax: exp table
+  int32_t params = 0;  // Conv: per output channel {bias, mult, shift}, 3 x int32; for the
+                       // instructions of chapter 18: their table
   int32_t dst = 0;
 
   // DMA: copies `rows` pieces of `row_bytes`. Pieces are packed in the SPM and

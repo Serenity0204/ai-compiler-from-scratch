@@ -116,6 +116,7 @@ Tensor eval_node(const Graph& g, const Node& n, const std::vector<const Tensor*>
   if (n.op == OpKind::Transpose) return transpose(*in[0], n.attrs.perm);
 
   if (n.op == OpKind::MatMul || n.op == OpKind::CausalSoftmax) return eval_attention_node(g, n, in);
+  if (n.op == OpKind::Gelu || n.op == OpKind::LayerNorm) return eval_nonlinear_node(g, n, in);
 
   // Anything that reads or writes int8 goes to the integer kernels.
   if (in[0]->dtype == DType::I8 || n.op == OpKind::Quantize) return eval_node_int8(g, n, in);

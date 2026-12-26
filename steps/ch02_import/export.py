@@ -83,6 +83,11 @@ def export_tgraph(model, name, input_shape, path):
                 add_node(op, node, args, f"kernel={_one(m.kernel_size)} stride={_one(m.stride)} pad={_one(m.padding)}")
             elif isinstance(m, nn.ReLU):
                 add_node("Relu", node, args)
+            elif isinstance(m, nn.GELU):  # chapter 18
+                add_node("Gelu", node, args, "approximate=1" if m.approximate == "tanh" else "")
+            elif isinstance(m, nn.LayerNorm):  # chapter 18
+                params = [add_const(f"{t}.weight", m.weight), add_const(f"{t}.bias", m.bias)]
+                add_node("LayerNorm", node, args + params, f"eps={m.eps}")
             elif isinstance(m, nn.Flatten):
                 add_node("Flatten", node, args)
             elif isinstance(m, nn.Dropout):

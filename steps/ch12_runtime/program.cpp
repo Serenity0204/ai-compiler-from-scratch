@@ -36,7 +36,7 @@ static std::vector<int32_t*> instr_fields(Instr& i) {  // everything except the 
 }
 
 static const char kMagic[4] = {'T', 'N', 'P', 'U'};
-static const int32_t kVersion = 2;  // 2: instructions have the field `valid` (chapter 18)
+static const int32_t kVersion = 2;  // 2: the new instructions of chapter 18, and their field `valid`
 
 // ---------------------------------------------------------------- writing
 
@@ -164,7 +164,7 @@ Program load_program(const std::string& path) {
   p.instrs.resize(r.count(4));
   for (Instr& in : p.instrs) {
     int32_t op = r.i32();
-    check(op >= 0 && op <= static_cast<int32_t>(Opcode::VecSoftmax), path + ": bad opcode");
+    check(op >= 0 && op <= static_cast<int32_t>(Opcode::VecLayerNorm), path + ": bad opcode");
     in.op = static_cast<Opcode>(op);
     for (int32_t* field : instr_fields(in)) *field = r.i32();
   }

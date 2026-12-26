@@ -372,4 +372,4 @@ Matrix v = columns(qkv, 2 * width + h * depth, depth);
 
 > **面试时可以这样说**：「Attention 是 softmax(QKᵀ/√d)·V。Q、K、V 是同一个输入经过三个线性层；点积衡量相似度；除以 √d 是因为点积的标准差随 √d 增长，会让 softmax 饱和；因果遮罩让第 t 个 token 只能看到前面。从编译器的角度，它和 CNN 最大的不同，是矩阵乘法的两边都是运行时才知道的，而且计算量随长度平方增长。」
 
-上一章：[第 15 章　Transformer 全景](../ch15_transformer/README.md)　｜　下一章：第 17 章　矩阵乘法上芯片（正在写）
+上一章：[第 15 章　Transformer 全景](../ch15_transformer/README.md)　｜　下一章：[第 17 章　矩阵乘法上芯片](../ch17_matmul/README.md)
