@@ -1,5 +1,6 @@
 # 第 26 章　SPM：七个人，一个仓库
 
+> **选读**：硬件篇（第 24 到 31 章）写给对电路有兴趣的人。跳过它，不影响前面任何内容。  
 > **这一章你会得到**：芯片上的 32 KB 内存。三个引擎可以同时读写，从任何地址开始都行，而且保证没有人会永远等下去。  
 > **对应代码**：[`sram.sv`](sram.sv)、[`arbiter.sv`](arbiter.sv)、[`spm.sv`](spm.sv)、[`spm_driver.h`](spm_driver.h)、[`bits.h`](bits.h)  
 > **Demo**：`./build/ch26_spm`（源码 [`demo.cpp`](demo.cpp)）

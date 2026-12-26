@@ -1,5 +1,6 @@
 # 第 25 章　Systolic array：芯片的心脏
 
+> **选读**：硬件篇（第 24 到 31 章）写给对电路有兴趣的人。跳过它，不影响前面任何内容。  
 > **这一章你会得到**：亲手让四个数字在 2×2 的阵列里走一遍，再做出 16×16、每个周期 256 次乘法的真正电路，而且可以一边算一边换权重。  
 > **对应代码**：[`pe.sv`](pe.sv)、[`delay.sv`](delay.sv)、[`systolic_array.sv`](systolic_array.sv)、[`array_driver.h`](array_driver.h)  
 > **Demo**：`./build/ch25_systolic`（源码 [`demo.cpp`](demo.cpp)）

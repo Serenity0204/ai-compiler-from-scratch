@@ -1,5 +1,6 @@
 # 第 27 章　完整的 MXU：把七层循环变成电路
 
+> **选读**：硬件篇（第 24 到 31 章）写给对电路有兴趣的人。跳过它，不影响前面任何内容。  
 > **这一章你会得到**：真正执行 `Conv` 指令的矩阵单元。它自己算地址、读 SPM、累加、变回 int8、写回去，结果和第 06 章的模拟器一个 bit 都不差。  
 > **对应代码**：[`loop_nest.sv`](loop_nest.sv)、[`mxu_input.sv`](mxu_input.sv)、[`accumulator.sv`](accumulator.sv)、[`mxu_output.sv`](mxu_output.sv)、[`mxu.sv`](mxu.sv)、[`instruction.h`](instruction.h)、[`engine_driver.h`](engine_driver.h)  
 > **Demo**：`./build/ch27_mxu`（源码 [`demo.cpp`](demo.cpp)）

@@ -1,5 +1,6 @@
 # 第 28 章　DMA 与 AXI4：和外面的世界说话
 
+> **选读**：硬件篇（第 24 到 31 章）写给对电路有兴趣的人。跳过它，不影响前面任何内容。  
 > **这一章你会得到**：把数据从 DRAM 搬进 SPM、再搬回去的 DMA。它用的是业界标准的 AXI4 总线。DRAM 用 C++ 写，可以随意调整延迟，也会检查我们有没有遵守规则。  
 > **对应代码**：[`cutter.sv`](cutter.sv)、[`dma.sv`](dma.sv)、[`axi_rules.sv`](axi_rules.sv)、[`axi_dram.h`](axi_dram.h)、[`dma_driver.h`](dma_driver.h)  
 > **Demo**：`./build/ch28_dma_axi`（源码 [`demo.cpp`](demo.cpp)）

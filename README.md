@@ -10,7 +10,7 @@ The project doubles as a 15-chapter beginner tutorial (in Simplified Chinese) wi
 hand-worked examples, a runnable demo per chapter, and exercises with answers.
 An advanced part (chapters 15 to 23) teaches the same compiler to compile Transformers, up to the real
 GPT-2 with 124 million parameters. Chapters 0 to 23 also have a narrated video of 10 to 15 minutes each on
-the website (Chinese; the voice is computer-generated). A hardware part (chapters 24 to 31, no videos yet)
+the website (Chinese; the voice is computer-generated). An optional hardware part (chapters 24 to 31, text only)
 replaces the simulator with a synthesizable circuit that runs the same programs, including a GPT.
 
 ![Compilation pipeline](steps/ch00_overview/images/ch00_journey.svg)
@@ -33,7 +33,7 @@ ctest --test-dir build -j4
 ./build/tnrun build/cnn.tnpu --profile            # run 200 MNIST images
 ```
 
-The hardware chapters (24 to 31) build the accelerator itself in SystemVerilog. They need
+The optional hardware chapters (24 to 31) build the accelerator itself in SystemVerilog. They need
 [Verilator](https://verilator.org) (`apt install verilator`) and are left out without it. With
 `pip install yowasp-yosys`, `python tools/synth.py` turns every circuit into logic gates, and
 `cmake -DTNPU_GATES=ON` runs the same tests on those gates.

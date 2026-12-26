@@ -1,5 +1,6 @@
 # 第 30 章　整颗芯片：让三个引擎一起工作
 
+> **选读**：硬件篇（第 24 到 31 章）写给对电路有兴趣的人。跳过它，不影响前面任何内容。  
 > **这一章你会得到**：一颗完整的 TinyNPU。它自己从 DRAM 读指令、自己决定什么时候开始，跑完 MLP 和 CNN，每一个字节都和模拟器相同。  
 > **对应代码**：[`tinynpu.sv`](tinynpu.sv)、[`registers.sv`](registers.sv)、[`fetch.sv`](fetch.sv)、[`dispatch.sv`](dispatch.sv)、[`chip_device.cpp`](chip_device.cpp)  
 > **Demo**：`./build/ch30_chip`（源码 [`demo.cpp`](demo.cpp)）

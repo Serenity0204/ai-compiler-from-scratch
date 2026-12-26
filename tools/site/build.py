@@ -29,7 +29,7 @@ VIDEOS = json.load(open(os.path.join(ROOT, "tools", "video", "videos.json"), enc
 PARTS = [("开始", ["ch00", "ch01", "ch02", "ch03"]), ("让模型变小", ["ch04", "ch05"]),
          ("认识硬件", ["ch06"]), ("为硬件编译", ["ch07", "ch08", "ch09", "ch10", "ch11"]),
          ("跑起来", ["ch12", "ch13", "ch14"]), ("进阶篇：编译 GPT", ["ch15", "ch16", "ch17", "ch18", "ch19", "ch20", "ch21", "ch22", "ch23"]),
-         ("硬件篇：把芯片刻出来", ["ch24", "ch25", "ch26", "ch27", "ch28", "ch29", "ch30", "ch31"])]
+         ("硬件篇（选读）：把芯片刻出来", ["ch24", "ch25", "ch26", "ch27", "ch28", "ch29", "ch30", "ch31"])]
 
 
 def read(*path):
@@ -187,11 +187,11 @@ def main():
                 got = re.search(r"\*\*这一章你会得到\*\*：(.*)", read(STEPS, step, "README.md")).group(1).strip()
                 got = re.sub(r"[*`]", "", got)
                 video = VIDEOS.get(step[:4])
-                length = f'<small>影片 {clock(video["duration"])}</small>' if video else ""
+                length = f'<small>影片 {clock(video["duration"])}</small>' if video else "<small>选读</small>" if "选读" in part else ""
                 rows += f'<li><a href="{step}/"><b>{number}</b><span><strong>{html.escape(title)}{length}</strong>{html.escape(got)}</span></a></li>'
         cards.append(f'<section><h2>{part}</h2><ol class="chapters">{rows}</ol></section>')
     home = f"""<div class="home"><h1>从零用 C++ 写一个 AI 编译器</h1>
-<p class="lead">把 PyTorch 模型一步步变成加速器指令，再真正跑起来。只用基础 C++ 语法与 STL，最后用 SystemVerilog 把芯片也做出来。每一步都有插图、手算例子和可以执行的代码，第 00 到 23 章还有讲解影片。</p>
+<p class="lead">把 PyTorch 模型一步步变成加速器指令，再真正跑起来。只用基础 C++ 语法与 STL。每一步都有插图、手算例子和可以执行的代码，第 00 到 23 章还有讲解影片。有兴趣的话，还可以选读硬件篇：用 SystemVerilog 把芯片也做出来。</p>
 <p class="actions"><a class="button" href="ch00_overview/">从第 00 章开始</a><a href="{REPO}">GitHub 上的源代码</a></p>
 <a class="figure" href="ch00_overview/images/ch00_journey.svg"><img alt="一个模型从 PyTorch 到芯片的旅程" src="ch00_overview/images/ch00_journey.svg"></a>
 {"".join(cards)}</div>"""

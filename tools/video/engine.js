@@ -149,13 +149,12 @@ function group(build, { x = 0, y = 0, on = false } = {}) {
 // ---------- code and program output ----------
 
 const CPP = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|\b(if|for|while|return|break|continue|const|static|bool|int|true|false|size_t|auto)\b|\b(std|vector|Graph|Node|Group|OpKind|DType|TilingPlan|Instr)\b|\b(\d+)\b/g;
-const VERILOG = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|\b(module|endmodule|input|output|logic|signed|unsigned|always_ff|always_comb|posedge|negedge|assign|begin|end|if|else|for|generate|endgenerate|genvar|parameter|localparam|int|typedef|enum|struct|packed|case|endcase|default|function|endfunction|automatic|return|assert|property|endproperty|disable|iff)\b|(\$\w+)|\b(\d*'s?[bdh][0-9a-fA-F_]+|'[01]|\d+)\b/g;
 const CODE_COLORS = [null, '#5F7A4E', '#A8501C', '#7C3AED', '#0369A1', '#B45309'];
 
-function codeLine(node, line, words = CPP) {
+function codeLine(node, line) {
   let end = 0;
   const add = (s, color) => { if (s) { const t = svg('tspan', { fill: color }, node); t.textContent = s; } };
-  for (const m of line.matchAll(words)) {
+  for (const m of line.matchAll(CPP)) {
     add(line.slice(end, m.index), INK);
     add(m[0], CODE_COLORS[[1, 2, 3, 4, 5].find(i => m[i] !== undefined)]);
     end = m.index + m[0].length;
@@ -188,7 +187,7 @@ function code(file, from, to, x, y, { size = 22, width = 1200, title = file, lea
     band = new El(svg('rect', { x: 8, width: width - 16, rx: 8, fill: plain ? '#334155' : '#FEF3C7' }), { h: step, o: 0 }, (n, v) => n.setAttribute('height', v.h));
     rows.forEach((row, i) => {
       const node = svg('text', { 'font-size': size, class: 'mono', 'xml:space': 'preserve' });
-      if (plain) { node.textContent = row.slice(indent); node.setAttribute('fill', '#E2E8F0'); } else codeLine(node, row.slice(indent), /\.sv$/.test(file) ? VERILOG : CPP);
+      if (plain) { node.textContent = row.slice(indent); node.setAttribute('fill', '#E2E8F0'); } else codeLine(node, row.slice(indent));
       lineEls.push(new El(node, { x: 26, y: top + (i + 0.5) * step, o: plain ? 0 : 1 }));
     });
   }, { x, y });

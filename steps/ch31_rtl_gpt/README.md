@@ -1,5 +1,6 @@
 # 第 31 章　在电路上跑 GPT
 
+> **选读**：硬件篇（第 24 到 31 章）写给对电路有兴趣的人。跳过它，不影响前面任何内容。  
 > **这一章你会得到**：芯片的最后一块：softmax、GELU、LayerNorm 的电路。然后我们自己的 GPT，在我们自己刻出来的电路上写莎士比亚，每一个字都和模拟器相同。  
 > **对应代码**：[`divide_root.sv`](divide_root.sv)、[`nonlinear_lane.sv`](nonlinear_lane.sv)、[`nonlinear.sv`](nonlinear.sv)，接到 [`tinynpu.sv`](../ch30_chip/tinynpu.sv)  
 > **Demo**：`./build/ch31_rtl_gpt`（大约一分钟，源码 [`demo.cpp`](demo.cpp)）

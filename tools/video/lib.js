@@ -181,38 +181,3 @@ function timeline(x, y, w, total, { rows = ['DMA', 'MXU'], h = 84, gap = 24, siz
   if (tick) for (let t = 0; t <= total; t += tick) text(x + t * k, bottom, t, { size: 24, color: SOFT, on: true });
   return { frame, bottom, X: t => x + t * k, add: (r, start, len, label, pal = PAL[r]) => box(x + (start + len / 2) * k, Y(r), len * k - 6, h, label, pal, { size, solid: true, r: 8 }) };
 }
-
-// A waveform: one column per clock cycle. rows: {name, clock: true} | {name, bits: [0, 1, ...]} | {name, bus: [5, '', 7], pal}
-// An empty bus value means "nothing useful here". step(c) shows cycle c and moves the marker to it; upto(a, b) shows several.
-function wave(x, y, rows, { cw = 130, h = 62, gap = 22, names = 230, size = 28, cycles = 0, numbers = true } = {}) {
-  const n = cycles || Math.max(...rows.map(r => (r.bits || r.bus || []).length)), pitch = h + gap, top = numbers ? 44 : 0;
-  const height = top + rows.length * pitch - gap;
-  const band = new El(svg('rect', { x: x + names, y: y - 6, width: cw, height: height + 18, rx: 8, fill: '#FEF3C7' }), { o: 0 });
-  const line = (points, color) => svg('polyline', { points: points.map(p => p.join()).join(' '), fill: 'none', stroke: color, 'stroke-width': 5, 'stroke-linejoin': 'round' });
-  const put = (cx, cy, s, o = {}) => { svg('text', Object.assign({ x: cx, y: cy, 'font-size': size, 'text-anchor': 'middle', fill: INK }, o)).textContent = s; };
-  const labels = rows.map((r, i) => group(() => put(x + names - 24, y + top + i * pitch + h / 2, r.name, { 'text-anchor': 'end', class: 'mono' })));
-  const columns = Array.from({ length: n }, (_, c) => group(() => {
-    const left = x + names + c * cw, right = left + cw;
-    if (numbers) put(left + cw / 2, y + 14, c, { fill: SOFT, 'font-size': size * 0.9 });
-    rows.forEach((r, i) => {
-      const hi = y + top + i * pitch + 4, lo = hi + h - 8, color = (r.pal || DMA)[0];
-      if (r.clock) line([[left, lo], [left, hi], [left + cw / 2, hi], [left + cw / 2, lo], [right, lo]], INK);
-      else if (r.bits) { if (r.bits[c] !== undefined) line([[left, (c ? r.bits[c - 1] : r.bits[0]) ? hi : lo], [left, r.bits[c] ? hi : lo], [right, r.bits[c] ? hi : lo]], color); }
-      else if (r.bus[c] !== undefined && r.bus[c] !== '') {
-        const p = r.pal || MXU, k = 12, m = (hi + lo) / 2;
-        svg('polygon', { points: [[left + 2, m], [left + k, hi], [right - k, hi], [right - 2, m], [right - k, lo], [left + k, lo]].map(q => q.join()).join(' '), fill: p[1], stroke: p[0], 'stroke-width': 3 });
-        put(left + cw / 2, m, r.bus[c], { 'font-weight': 600 });
-      } else line([[left, (hi + lo) / 2], [right, (hi + lo) / 2]], LINE);
-    });
-  }));
-  const api = {
-    height, columns, labels, band,
-    names: () => { showAll(labels, 0.08); return api; },
-    mark: c => { band.to({ x: c * cw }, band.target.o ? 0.35 : 0).show(0.2); return api; },
-    step: c => { columns[c].show(0.3); return api.mark(c); },
-    upto: (a, b, gapTime = 0.25) => { for (let c = a; c <= b; c++) columns[c].show(0.3, (c - a) * gapTime); return api; },
-    unmark: () => { band.hide(); return api; },
-    hide: () => { hideAll(labels); hideAll(columns); band.hide(); },
-  };
-  return api;
-}

@@ -1,5 +1,6 @@
 # 第 24 章　从 C++ 到硬件：时钟、寄存器、流水线
 
+> **选读**：硬件篇（第 24 到 31 章）写给对电路有兴趣的人。跳过它，不影响前面任何内容。  
 > **这一章你会得到**：写出第一批真正的电路，用 C++ 程序按时钟、看波形；最后做出芯片里真的会用到的零件 `requantize`，和第 05 章的 C++ 一百万笔全部相同。  
 > **对应代码**：[`relu.sv`](relu.sv)、[`counter.sv`](counter.sv)、[`swap.sv`](swap.sv)、[`stream_fifo.sv`](stream_fifo.sv)、[`requantize.sv`](requantize.sv)、[`clocked.h`](clocked.h)  
 > **Demo**：`./build/ch24_rtl_basics`（源码 [`demo.cpp`](demo.cpp)）
