@@ -304,4 +304,4 @@ systolic_array       166,401          19,919
 
 > **面试时可以这样说**：「我用 SystemVerilog 实现了参数化的 weight-stationary systolic array。权重带着列编号逐格传递，双份权重寄存器加上跟随数据的切换信号，让切换没有空泡；同一组权重处理 16 个以上的向量时不会停顿，处理 196 个向量时实测利用率 98.8%。我也量化了它的弱点：全连接层每个权重只用一次，利用率只有约 6%，这也是真实 NPU 常见的取舍。」
 
-上一章：[第 24 章　从 C++ 到硬件](../ch24_rtl_basics/README.md)　｜　下一章：第 26 章　SPM（制作中）
+上一章：[第 24 章　从 C++ 到硬件](../ch24_rtl_basics/README.md)　｜　下一章：[第 26 章　SPM](../ch26_spm/README.md)

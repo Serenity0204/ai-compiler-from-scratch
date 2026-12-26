@@ -28,5 +28,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y verilator
       - run: pipx install yowasp-yosys
       - run: cmake -S . -B build -DTNPU_GATES=ON
-      - run: cmake --build build -j4 --target test_rtl_basics test_rtl_systolic
+      - run: cmake --build build -j4 --target test_rtl_basics test_rtl_systolic test_rtl_spm
       - run: ctest --test-dir build --output-on-failure -R "test_rtl|synthesis"

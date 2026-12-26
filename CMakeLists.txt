@@ -102,44 +102,56 @@ if(verilator_FOUND)
     message(FATAL_ERROR "TNPU_GATES needs Yosys: pip install yowasp-yosys")
   endif()
 
-  # add_circuit(<folder> <module> [NAME name] [PARAMS A=1 B=2]) makes the C++ class V<name>.
-  function(add_circuit folder module)
-    cmake_parse_arguments(ARG "" "NAME" "PARAMS" ${ARGN})
-    if(NOT ARG_NAME)
-      set(ARG_NAME ${module})
+  # Every circuit that C++ uses: <folder> <module> [<name> <parameter>=<value> ...]. Makes the class V<name>.
+  set(circuits
+    "ch24_rtl_basics relu"
+    "ch24_rtl_basics counter"
+    "ch24_rtl_basics swap"
+    "ch24_rtl_basics stream_fifo"
+    "ch24_rtl_basics requantize"
+    "ch25_systolic pe"
+    "ch25_systolic systolic_array"
+    "ch25_systolic systolic_array array2x2 ROWS=2 COLS=2"
+    "ch25_systolic systolic_array array4x4 ROWS=4 COLS=4"
+    "ch25_systolic systolic_array array3x5 ROWS=3 COLS=5"
+    "ch26_spm arbiter"
+    "ch26_spm spm"
+    "ch26_spm spm spm_2_banks BANKS=2"
+    "ch26_spm spm spm_8_banks BANKS=8"
+    "ch26_spm spm spm_no_turns TURNS=0"
+    "ch27_mxu loop_nest"
+    "ch27_mxu mxu"
+  )
+  if(TNPU_GATES)
+    execute_process(COMMAND ${synth} --netlists ${CMAKE_BINARY_DIR}/gates ${circuits} RESULT_VARIABLE failed)
+    if(failed)
+      message(FATAL_ERROR "the synthesis failed")
+    endif()
+  endif()
+  foreach(circuit ${circuits})
+    separate_arguments(circuit)
+    list(POP_FRONT circuit folder name)
+    set(module ${name})
+    if(circuit)
+      list(POP_FRONT circuit name)
     endif()
     set(source ${CMAKE_SOURCE_DIR}/steps/${folder}/${module}.sv)
-    set(options -Wall ${search})
-    foreach(p ${ARG_PARAMS})
-      list(APPEND options -G${p})
-    endforeach()
-    add_test(NAME lint_${ARG_NAME} COMMAND ${VERILATOR_BIN} --lint-only ${options} --top-module ${module} ${source})
+    list(TRANSFORM circuit PREPEND -G)
+    # All warnings, except for signals that are not used: engines ignore some fields of an instruction.
+    set(options -Wall -Wno-UNUSEDSIGNAL -Wno-PINCONNECTEMPTY ${search} ${circuit})
+    add_test(NAME lint_${name} COMMAND ${VERILATOR_BIN} --lint-only ${options} --top-module ${module} ${source})
     if(TNPU_GATES)
-      set(source ${CMAKE_BINARY_DIR}/gates/${ARG_NAME}.v)
-      set(options -Wno-fatal -Wno-lint -Wno-style --trace-depth 1)  # record only the outside
-      file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/gates)
-      execute_process(COMMAND ${synth} ${module} ${ARG_PARAMS} --netlist ${source} RESULT_VARIABLE failed)
-      if(failed)
-        message(FATAL_ERROR "synthesis of ${module} failed")
-      endif()
+      set(source ${CMAKE_BINARY_DIR}/gates/${name}.v)
+      set(options -Wno-fatal -Wno-lint -Wno-style ${search} --trace-depth 1)  # record only the outside
     endif()
-    verilate(tnpu_rtl SOURCES ${source} TOP_MODULE ${module} PREFIX V${ARG_NAME} TRACE
-             VERILATOR_ARGS ${options})
-  endfunction()
-
-  add_circuit(ch24_rtl_basics relu)
-  add_circuit(ch24_rtl_basics counter)
-  add_circuit(ch24_rtl_basics swap)
-  add_circuit(ch24_rtl_basics stream_fifo)
-  add_circuit(ch24_rtl_basics requantize)
-  add_circuit(ch25_systolic pe)
-  add_circuit(ch25_systolic systolic_array)
-  add_circuit(ch25_systolic systolic_array NAME array2x2 PARAMS ROWS=2 COLS=2)
-  add_circuit(ch25_systolic systolic_array NAME array4x4 PARAMS ROWS=4 COLS=4)
-  add_circuit(ch25_systolic systolic_array NAME array3x5 PARAMS ROWS=3 COLS=5)
+    verilate(tnpu_rtl SOURCES ${source} TOP_MODULE ${module} PREFIX V${name} TRACE VERILATOR_ARGS --assert ${options})
+  endforeach()
 
   target_link_libraries(tnpu_rtl PUBLIC tnpu_compiler)
   target_compile_options(tnpu_rtl PRIVATE -w)  # generated code: its style is not our business
+  if(TNPU_SANITIZE)
+    target_compile_options(tnpu_rtl PRIVATE -fno-sanitize=all)  # takes half an hour otherwise
+  endif()
   get_target_property(generated tnpu_rtl INTERFACE_INCLUDE_DIRECTORIES)
   set_target_properties(tnpu_rtl PROPERTIES INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${generated}")
 else()

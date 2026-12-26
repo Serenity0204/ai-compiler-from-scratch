@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="498" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">同一个像素，连续来两次</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">读出旧的总和、加上去、写回来，需要两个周期</text>
+<text x="278" y="110" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 0</text>
+<text x="428" y="110" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 1</text>
+<text x="578" y="110" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 2</text>
+<text x="728" y="110" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">周期 3</text>
+<text x="190" y="160" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">第一个：+5</text>
+<rect x="210" y="124" width="136" height="58" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="278.0" y="158.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">读旧的总和</text>
+<rect x="360" y="124" width="136" height="58" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="428.0" y="158.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">100 + 5，写回</text>
+<text x="190" y="238" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">第二个：+3</text>
+<rect x="360" y="202" width="136" height="58" rx="8" fill="#DC2F45" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="428.0" y="236.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">读旧的总和</text>
+<rect x="510" y="202" width="136" height="58" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="578.0" y="236.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">? + 3，写回</text>
+<text x="530" y="160" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">105 在这里才写进内存</text>
+<text x="32" y="312" font-size="17" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">第二个在周期 1 就去读，读到的还是 100</text>
+<rect x="60" y="334" width="400" height="60" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="260.0" y="370.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">100 + 3 = 103，正确答案是 108</text>
+<rect x="540" y="334" width="400" height="60" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="740.0" y="370.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">中间隔一个周期，就读得到 105</text>
+<rect x="32" y="420" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="449.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">我们的 MXU 换权重至少隔一个周期，所以不会发生。放一个断言看守</text>
+</svg>

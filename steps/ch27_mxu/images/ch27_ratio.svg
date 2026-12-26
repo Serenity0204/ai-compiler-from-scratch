@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="428" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">电路比公式慢多少？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">三个模型全部的 Conv 指令，用真正的电路量出来的周期 ÷ 第 06 章的公式</text>
+<line x1="290" y1="100" x2="290" y2="332" stroke="#5B6B82" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="290" y="350" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">1.00 = 和公式一样</text>
+<text x="212" y="142" font-size="18" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">CNN</text>
+<rect x="230" y="108" width="69.0" height="52" rx="6" fill="#7C3AED"/>
+<text x="313.0" y="142" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">1.15 倍</text>
+<text x="429.0" y="142" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">每组权重用 28 到 56 次</text>
+<text x="212" y="218" font-size="18" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">mini GPT</text>
+<rect x="230" y="184" width="105.6" height="52" rx="6" fill="#7C3AED"/>
+<text x="349.6" y="218" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">1.76 倍</text>
+<text x="465.6" y="218" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">每组权重用 1 到 64 次</text>
+<text x="212" y="294" font-size="18" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">MLP</text>
+<rect x="230" y="260" width="618.0" height="52" rx="6" fill="#DC2F45"/>
+<text x="862.0" y="294" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">10.30 倍</text>
+<text x="250" y="293" font-size="15" fill="white" text-anchor="start" xml:space="preserve">每组权重只用 1 次</text>
+<rect x="32" y="364" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="393.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">公式忘了算：换一组权重至少要 16 个周期</text>
+</svg>

@@ -17,7 +17,10 @@ namespace tnpu {
 template <class Circuit>
 class Clocked {
  public:
-  Clocked() : top_(std::make_unique<Circuit>(&context_)) {}
+  Clocked() {
+    context_.randReset(2);  // like in a real chip, registers start with garbage until they are reset
+    top_ = std::make_unique<Circuit>(&context_);
+  }
   ~Clocked() {
     if (trace_) trace_->close();
     top_->final();
