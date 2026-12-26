@@ -9,12 +9,15 @@
 namespace tnpu {
 
 Hwc hwc_of(const Shape& s) {
-  check((s.size() == 4 || s.size() == 2) && s[0] == 1, "unsupported activation shape " + shape_str(s));
-  if (s.size() == 4) return {s[1], s[2], s[3]};
-  return {1, 1, s[1]};
+  if (s.size() == 2) return {s[0], 1, s[1]};
+  check(s.size() >= 3 && s.size() <= 4 && s[0] == 1, "unsupported activation shape " + shape_str(s));
+  if (s.size() == 3) return {s[1], 1, s[2]};  // a sequence: one row per token
+  return {s[1], s[2], s[3]};
 }
 
-static bool uses_mxu(OpKind op) { return op == OpKind::Conv2D || op == OpKind::Gemm; }
+static bool uses_mxu(OpKind op) {
+  return op == OpKind::Conv2D || op == OpKind::Gemm || op == OpKind::MatMul;
+}
 
 static bool is_window(OpKind op) {
   return op == OpKind::Conv2D || op == OpKind::MaxPool || op == OpKind::AvgPool;
@@ -60,6 +63,10 @@ static std::vector<NodeTile> propagate_back(const Graph& g, const Group& group, 
         t.in.c1 = in.c;
       }
     }
+    if (n.op == OpKind::MatMul || n.op == OpKind::CausalSoftmax) {  // needs complete rows
+      t.in.c0 = 0;
+      t.in.c1 = hwc_of(g.values[n.inputs[0]].shape).c;
+    }
     if (n.op == OpKind::Gemm) {
       t.in = {0, 1, 0, static_cast<int>(num_elements(g.values[n.inputs[0]].shape))};
     }
@@ -95,11 +102,13 @@ Instr compute_shape(const Graph& g, const Group& group, size_t k, const NodeTile
   Instr i;
   switch (n.op) {
     case OpKind::Conv2D:
-    case OpKind::Gemm: i.op = Opcode::Conv; break;
+    case OpKind::Gemm:
+    case OpKind::MatMul: i.op = Opcode::Conv; break;  // both are 1x1 convolutions
     case OpKind::Add: i.op = Opcode::VecAdd; break;
     case OpKind::Relu: i.op = Opcode::VecRelu; break;
     case OpKind::MaxPool: i.op = Opcode::VecMaxPool; break;
     case OpKind::AvgPool: i.op = Opcode::VecAvgPool; break;
+    case OpKind::CausalSoftmax: i.op = Opcode::VecSoftmax; break;
     default: check(false, std::string("no TinyNPU instruction for ") + op_name(n.op));
   }
   i.in_h = t.in.h1 - t.in.h0;
@@ -114,6 +123,7 @@ Instr compute_shape(const Graph& g, const Group& group, size_t k, const NodeTile
     i.pad_top = t.pad_top;
     i.pad_left = n.attrs.pad;
   }
+  if (n.op == OpKind::CausalSoftmax) i.valid = t.out.h0 + 1;  // row t sees the columns 0..t
   if (k + 1 < group.nodes.size() && is_fused_relu(g, group, k + 1)) i.clamp_min = 0;
   return i;
 }
@@ -201,12 +211,16 @@ TilingPlan build_tiling(const Graph& g, const Group& group, const HwConfig& hw, 
         tile.weight[k] = load_buffer(BufferKind::Weight, n.inputs[1], node_id, channels, w_bytes);
         tile.params[k] = load_buffer(BufferKind::Params, -1, node_id, channels, int64_t{12} * shape.out_c);
       }
+      if (n.op == OpKind::CausalSoftmax) {
+        int64_t bytes = g.values[n.inputs[1]].data.bytes();
+        tile.params[k] = load_buffer(BufferKind::Params, -1, node_id, {0, 0, 0, 1}, bytes);
+      }
       if (n.op == OpKind::Add) {
         int other = n.inputs[0] == chain_value ? n.inputs[1] : n.inputs[0];
         tile.operand[k] = load_buffer(BufferKind::Operand, other, -1, t.out, out_bytes);
       }
       // Element-wise ops overwrite their input; the others need a new buffer.
-      bool in_place = n.op == OpKind::Relu || n.op == OpKind::Add;
+      bool in_place = n.op == OpKind::Relu || n.op == OpKind::Add || n.op == OpKind::CausalSoftmax;
       if (!in_place) chain_buffer = new_buffer(BufferKind::Temp, n.output, node_id, t.out, out_bytes);
       tile.output[k] = chain_buffer;
       chain_value = n.output;
@@ -259,9 +273,11 @@ bool choose_tiling(const Graph& g, const Group& group, const HwConfig& hw, bool 
 
   // Channels are cut in multiples of the array width: anything else wastes columns.
   // Smaller pieces are only a last resort for layers that would not fit otherwise.
-  // Cutting channels makes sense only when weights are involved.
+  // Cutting channels makes sense only when weights are involved, and a softmax needs whole rows.
   std::vector<int> c_sizes = {full.c};
-  if (uses_mxu(g.nodes[group.nodes[0]].op)) {
+  bool whole_rows = false;
+  for (int id : group.nodes) whole_rows = whole_rows || g.nodes[id].op == OpKind::CausalSoftmax;
+  if (uses_mxu(g.nodes[group.nodes[0]].op) && !whole_rows) {
     for (int c = (full.c - 1) / hw.mxu_cols * hw.mxu_cols; c > 0; c -= hw.mxu_cols) c_sizes.push_back(c);
     for (int c = hw.mxu_cols / 2; c > 0; c /= 2) {
       if (c < full.c) c_sizes.push_back(c);
@@ -275,6 +291,7 @@ bool choose_tiling(const Graph& g, const Group& group, const HwConfig& hw, bool 
 
   bool found = false;
   for (int c : c_sizes) {
+    if (found && c < hw.mxu_cols) break;  // no need for the last resort
     for (int h : h_sizes) {
       for (bool channels_outer : {true, false}) {
         TilingPlan plan = build_tiling(g, group, hw, h, c, channels_outer, double_buffer);

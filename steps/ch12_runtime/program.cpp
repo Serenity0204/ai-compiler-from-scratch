@@ -32,11 +32,11 @@ static std::vector<int32_t*> instr_fields(Instr& i) {  // everything except the 
   return {&i.wait[0], &i.wait[1], &i.wait[2], &i.dram, &i.src, &i.src2, &i.params, &i.dst,
           &i.rows, &i.row_bytes, &i.dram_stride, &i.in_h, &i.in_w, &i.in_c, &i.out_h, &i.out_w,
           &i.out_c, &i.kernel, &i.stride, &i.pad_top, &i.pad_left, &i.clamp_min, &i.clamp_max,
-          &i.mult_a, &i.mult_b, &i.shift, &i.tag};
+          &i.mult_a, &i.mult_b, &i.shift, &i.valid, &i.tag};
 }
 
 static const char kMagic[4] = {'T', 'N', 'P', 'U'};
-static const int32_t kVersion = 1;
+static const int32_t kVersion = 2;  // 2: instructions have the field `valid` (chapter 15)
 
 // ---------------------------------------------------------------- writing
 
@@ -164,7 +164,7 @@ Program load_program(const std::string& path) {
   p.instrs.resize(r.count(4));
   for (Instr& in : p.instrs) {
     int32_t op = r.i32();
-    check(op >= 0 && op <= static_cast<int32_t>(Opcode::VecAvgPool), path + ": bad opcode");
+    check(op >= 0 && op <= static_cast<int32_t>(Opcode::VecSoftmax), path + ": bad opcode");
     in.op = static_cast<Opcode>(op);
     for (int32_t* field : instr_fields(in)) *field = r.i32();
   }

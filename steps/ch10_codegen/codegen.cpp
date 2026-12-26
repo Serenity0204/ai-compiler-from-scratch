@@ -12,19 +12,27 @@ std::vector<int8_t> layout_constants(const Graph& g, const std::vector<Group>& g
   for (const Group& group : groups) {
     for (int id : group.nodes) {
       const Node& n = g.nodes[id];
-      if (n.op != OpKind::Conv2D && n.op != OpKind::Gemm) continue;
+      if (n.op == OpKind::CausalSoftmax) {  // its parameters are the table of exp() values
+        const Tensor& table = g.values[n.inputs[1]].data;
+        layout.params[id] = static_cast<int64_t>(bytes.size());
+        bytes.resize(bytes.size() + table.bytes());
+        std::memcpy(&bytes[layout.params[id]], table.i32.data(), table.bytes());
+        align();
+      }
+      if (n.op != OpKind::Conv2D && n.op != OpKind::Gemm && n.op != OpKind::MatMul) continue;
       // Weights: [out_channels, ...], so one output channel is one contiguous piece.
-      const Tensor& w = g.values[n.inputs[1]].data;
-      if (layout.value.count(n.inputs[1]) == 0) {
-        layout.value[n.inputs[1]] = static_cast<int64_t>(bytes.size());
+      for (int input : {n.inputs[0], n.inputs[1]}) {
+        if (!g.values[input].is_const || layout.value.count(input) > 0) continue;
+        const Tensor& w = g.values[input].data;
+        layout.value[input] = static_cast<int64_t>(bytes.size());
         bytes.insert(bytes.end(), w.i8.begin(), w.i8.end());
         align();
       }
       // Table with 12 bytes per output channel.
       layout.params[id] = static_cast<int64_t>(bytes.size());
-      const Tensor& bias = g.values[n.inputs[2]].data;
-      for (size_t c = 0; c < bias.i32.size(); c++) {
-        int32_t entry[3] = {bias.i32[c], n.attrs.mult[c], n.attrs.shift[c]};
+      for (size_t c = 0; c < n.attrs.mult.size(); c++) {
+        int32_t bias = n.inputs.size() > 2 ? g.values[n.inputs[2]].data.i32[c] : 0;
+        int32_t entry[3] = {bias, n.attrs.mult[c], n.attrs.shift[c]};
         int8_t raw[12];
         std::memcpy(raw, entry, 12);
         bytes.insert(bytes.end(), raw, raw + 12);
@@ -96,6 +104,7 @@ std::vector<Instr> generate_group(const Graph& g, const Group& group, const Tili
           in.src2 = spm_addr(tile.weight[k]);
           in.params = spm_addr(tile.params[k]);
         }
+        if (in.op == Opcode::VecSoftmax) in.params = spm_addr(tile.params[k]);
         if (in.op == Opcode::VecAdd) {
           // The chain may arrive as the first or as the second operand of the Add.
           bool first = n.inputs[0] == chain_value;

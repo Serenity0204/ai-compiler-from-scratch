@@ -27,6 +27,7 @@ add_library(tnpu_runtime
   steps/ch06_simulator/simulator.cpp
   steps/ch12_runtime/program.cpp
   steps/ch12_runtime/runtime.cpp
+  steps/ch15_attention/softmax_i8.cpp
 )
 target_include_directories(tnpu_runtime PUBLIC steps)
 
@@ -46,6 +47,7 @@ add_library(tnpu_compiler
   steps/ch11_schedule/scheduler.cpp
   steps/ch13_mlir/mlir_export.cpp
   steps/ch14_compiler/compiler.cpp
+  steps/ch15_attention/attention_kernels.cpp
   steps/common/svg.cpp
 )
 target_link_libraries(tnpu_compiler PUBLIC tnpu_runtime)

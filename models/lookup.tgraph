@@ -1,0 +1,23 @@
+tgraph 1
+name lookup
+input x 1,32,21
+const embed.weight 32,21 0
+const query.weight 32,32 2688
+const key.weight 32,32 6784
+const value.weight 32,32 10880
+const proj.weight 32,32 14976
+const proj.bias 32 19072
+const head.weight 11,32 19200
+const head.bias 11 20608
+node MatMul embed x,embed.weight
+node MatMul query embed,query.weight
+node MatMul key embed,key.weight
+node MatMul value embed,value.weight
+node MatMul attention_scores query,key alpha=0.176776695
+node CausalSoftmax attention_weights attention_scores
+node Transpose attention_vt value perm=0,2,1
+node MatMul attention attention_weights,attention_vt
+node MatMul proj attention,proj.weight,proj.bias
+node Add add embed,proj
+node MatMul head add,head.weight,head.bias
+output head

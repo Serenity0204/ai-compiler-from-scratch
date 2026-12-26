@@ -95,6 +95,7 @@ Graph load_tgraph(const std::string& path) {
         else if (key == "pad") attrs.pad = std::stoi(value);
         else if (key == "eps") attrs.eps = std::stof(value);
         else if (key == "perm") attrs.perm = parse_ints(value);
+        else if (key == "alpha") attrs.alpha = std::stof(value);
         else check(false, where + "unknown attribute " + key);
       }
       symbols[name] = g.add_node(op, name, inputs, attrs);
@@ -135,6 +136,7 @@ void save_tgraph(const Graph& g, const std::string& path) {
     }
     if (n.op == OpKind::BatchNorm) text << " eps=" << n.attrs.eps;
     if (n.op == OpKind::Transpose) text << " perm=" << join_ints(n.attrs.perm);
+    if (n.op == OpKind::MatMul) text << " alpha=" << n.attrs.alpha;
     text << "\n";
   }
   for (int id : g.outputs) text << "output " << g.values[id].name << "\n";

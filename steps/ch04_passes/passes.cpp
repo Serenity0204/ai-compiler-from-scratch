@@ -64,7 +64,7 @@ static std::string cse_key(const Node& n) {
   os << op_name(n.op) << "|";
   for (int in : n.inputs) os << in << ",";
   os << "|" << n.attrs.kernel << "," << n.attrs.stride << "," << n.attrs.pad << ","
-     << n.attrs.eps << "," << static_cast<int>(n.attrs.layout) << "|";
+     << n.attrs.eps << "," << n.attrs.alpha << "," << static_cast<int>(n.attrs.layout) << "|";
   for (int p : n.attrs.perm) os << p << ",";
   return os.str();
 }
@@ -227,6 +227,19 @@ static bool simplify_transposes_once(Graph& g) {
         n.inputs[0] = g.nodes[p].inputs[0];
         n.attrs.perm = merged;
         changed = true;
+        continue;
+      }
+      // Rule 4 (chapter 15): MatMul computes a * b^T, and (a * b^T)^T = b * a^T. So a
+      // transposed product is the same product with its two inputs swapped.
+      int m = g.producer_of(n.inputs[0]);
+      bool swappable = m >= 0 && g.nodes[m].op == OpKind::MatMul && g.nodes[m].inputs.size() == 2 &&
+                       n.attrs.perm == std::vector<int>{0, 2, 1} && g.has_single_use(n.inputs[0]);
+      if (swappable) {
+        n.op = OpKind::MatMul;
+        n.inputs = {g.nodes[m].inputs[1], g.nodes[m].inputs[0]};
+        n.attrs = g.nodes[m].attrs;
+        erase_node(g, m);
+        return true;
       }
       continue;
     }

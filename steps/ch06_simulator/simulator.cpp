@@ -98,6 +98,15 @@ void Simulator::exec_vector(const Instr& in) {
     for (int64_t i = 0; i < n; i++) out[i] = std::max<int8_t>(a[i], 0);
     return;
   }
+  if (in.op == Opcode::VecSoftmax) {
+    int32_t table[kExpTableSize];
+    std::memcpy(table, &spm_[in.params], sizeof table);
+    for (int row = 0; row < in.out_h; row++) {
+      int64_t at = int64_t{row} * in.out_c;
+      softmax_row_i8(a + at, in.out_c, in.valid + row, table, out + at);
+    }
+    return;
+  }
   // Pooling.
   bool is_max = in.op == Opcode::VecMaxPool;
   for (int oh = 0; oh < in.out_h; oh++) {

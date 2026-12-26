@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "ch03_interpreter/host_kernels.h"
 #include "ch03_interpreter/interpreter.h"
 #include "ch05_quantize/quant_math.h"
 
@@ -56,7 +57,8 @@ std::map<int, float> calibrate(const Graph& g, const std::vector<Tensor>& sample
 
 bool npu_supports(OpKind op) {
   return op == OpKind::Conv2D || op == OpKind::Gemm || op == OpKind::Relu ||
-         op == OpKind::MaxPool || op == OpKind::AvgPool || op == OpKind::Add;
+         op == OpKind::MaxPool || op == OpKind::AvgPool || op == OpKind::Add ||
+         op == OpKind::MatMul || op == OpKind::CausalSoftmax;
 }
 
 static float scale_for(float max_abs) {
@@ -77,12 +79,13 @@ static std::map<int, float> choose_scales(const Graph& g, const std::map<int, fl
     bool into_relu = g.has_single_use(n.output) && g.nodes[users[0]].op == OpKind::Relu;
     if (into_relu && !keeps_scale(n.op)) scale[n.output] = scale[g.nodes[users[0]].output];
     if (keeps_scale(n.op)) scale[n.output] = scale[n.inputs[0]];
+    if (n.op == OpKind::CausalSoftmax) scale[n.output] = scale_for(1.0f);  // probabilities: 0 to 1
   }
   return scale;
 }
 
-// Quantizes weight and bias of a Conv2D / Gemm, one scale per output channel.
-static void quantize_weights(Graph& q, Node& n, const Tensor& w, const Tensor& b, float s_in,
+// Quantizes weight and bias of a Conv2D / Gemm / MatMul, one scale per output channel.
+static void quantize_weights(Graph& q, Node& n, const Tensor& w, const Tensor& b, double s_in,
                              float s_out) {
   int channels = w.shape[0];
   int64_t per_channel = w.size() / channels;
@@ -96,7 +99,7 @@ static void quantize_weights(Graph& q, Node& n, const Tensor& w, const Tensor& b
     float biggest = 0.0f;
     for (int64_t i = 0; i < per_channel; i++) biggest = std::max(biggest, std::fabs(src[i]));
     double s_w = scale_for(biggest);
-    double s_bias = static_cast<double>(s_in) * s_w;  // scale of the int32 accumulator
+    double s_bias = s_in * s_w;  // scale of the int32 accumulator
 
     for (int64_t i = 0; i < per_channel; i++) {
       int64_t v = std::llround(src[i] / s_w);
@@ -106,8 +109,19 @@ static void quantize_weights(Graph& q, Node& n, const Tensor& w, const Tensor& b
     qb.i32[c] = static_cast<int32_t>(std::min(1e9, std::max(-1e9, bias)));
     to_fixed_point(s_bias / s_out, n.attrs.mult[c], n.attrs.shift[c]);
   }
+  n.inputs.resize(3);
   n.inputs[1] = q.add_constant(n.name + ".qweight", qw);
   n.inputs[2] = q.add_constant(n.name + ".qbias", qb);
+}
+
+// Quantizes a constant with one single scale.
+static int quantize_constant(Graph& q, const Value& v, float& s) {
+  float biggest = 0.0f;
+  for (float x : v.data.f32) biggest = std::max(biggest, std::fabs(x));
+  s = scale_for(biggest);
+  int id = q.add_constant(v.name + ".q", quantize_tensor(v.data, s));
+  q.values[id].scale = s;
+  return id;
 }
 
 Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
@@ -148,14 +162,42 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
 
     Node qn = n;
     float s_out = scale.at(n.output);
-    float s_in = scale.at(n.inputs[0]);
-    qn.inputs[0] = get_i8(n.inputs[0]);
+    float s_in = 0.0f;
+    if (g.values[n.inputs[0]].is_const) {  // only MatMul(weight, x), see chapter 15
+      qn.inputs[0] = quantize_constant(q, g.values[n.inputs[0]], s_in);
+    } else {
+      s_in = scale.at(n.inputs[0]);
+      qn.inputs[0] = get_i8(n.inputs[0]);
+    }
 
     if (n.op == OpKind::Conv2D || n.op == OpKind::Gemm) {
       const Value& w = g.values[n.inputs[1]];
       const Value& b = g.values[n.inputs[2]];
       check(w.is_const && b.is_const, n.name + ": weight and bias must be constants");
       quantize_weights(q, qn, w.data, b.data, s_in, s_out);
+    }
+    if (n.op == OpKind::MatMul) {
+      // Multiplying by alpha costs nothing: it disappears into the requantization multiplier.
+      double s_scaled = static_cast<double>(s_in) * n.attrs.alpha;
+      const Value& b = g.values[n.inputs[1]];
+      int columns = g.values[n.output].shape[2];
+      qn.attrs.alpha = 1.0f;
+      if (b.is_const) {  // a fully connected layer, applied to every token
+        Tensor bias = n.inputs.size() > 2 ? g.values[n.inputs[2]].data : make_tensor(DType::F32, {columns});
+        quantize_weights(q, qn, b.data, bias, s_scaled, s_out);
+      } else {  // both inputs are only known at run time: one multiplier for everything
+        check(n.inputs.size() == 2, n.name + ": a bias needs constant weights");
+        qn.inputs[1] = get_i8(n.inputs[1]);
+        int32_t mult = 0, shift = 0;
+        to_fixed_point(s_scaled * scale.at(n.inputs[1]) / s_out, mult, shift);
+        qn.attrs.mult.assign(columns, mult);
+        qn.attrs.shift.assign(columns, shift);
+      }
+    }
+    if (n.op == OpKind::CausalSoftmax) {
+      Tensor table = make_tensor(DType::I32, {kExpTableSize});
+      table.i32 = make_exp_table(s_in);
+      qn.inputs.push_back(q.add_constant(n.name + ".exp_table", table));
     }
     if (n.op == OpKind::Add) {
       qn.inputs[1] = get_i8(n.inputs[1]);

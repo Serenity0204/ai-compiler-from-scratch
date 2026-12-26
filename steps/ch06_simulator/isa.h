@@ -36,7 +36,8 @@ enum class Opcode {
   VecAdd,      // VPU: clamp((a * mult_a + b * mult_b) >> shift)
   VecRelu,     // VPU: max(a, 0)
   VecMaxPool,  // VPU
-  VecAvgPool   // VPU
+  VecAvgPool,  // VPU
+  VecSoftmax   // VPU: softmax of every row (added in chapter 15)
 };
 const char* opcode_name(Opcode op);
 Engine engine_of(Opcode op);
@@ -53,7 +54,7 @@ struct Instr {
   int32_t dram = 0;
   int32_t src = 0;     // first input
   int32_t src2 = 0;    // Conv: weights [oc, k, k, ic]; VecAdd: second operand
-  int32_t params = 0;  // Conv: per output channel {bias, mult, shift}, 3 x int32
+  int32_t params = 0;  // Conv: per output channel {bias, mult, shift}, 3 x int32; VecSoftmax: exp table
   int32_t dst = 0;
 
   // DMA: copies `rows` pieces of `row_bytes`. Pieces are packed in the SPM and
@@ -71,6 +72,9 @@ struct Instr {
   // Output stage.
   int32_t clamp_min = -128, clamp_max = 127;  // clamp_min = 0 is a free Relu
   int32_t mult_a = 0, mult_b = 0, shift = 0;  // VecAdd, VecAvgPool (mult_a only)
+
+  // VecSoftmax: the first row uses `valid` inputs, and each following row uses one more.
+  int32_t valid = 0;
 
   // Debug information, ignored by the hardware: which group the instruction came from.
   int32_t tag = 0;

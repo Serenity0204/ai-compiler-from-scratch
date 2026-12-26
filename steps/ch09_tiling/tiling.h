@@ -9,7 +9,8 @@
 
 namespace tnpu {
 
-// Height x width x channels of an activation. A [1, N] vector is viewed as 1 x 1 x N.
+// Height x width x channels of an activation. A [1, N] vector is viewed as 1 x 1 x N, and a
+// sequence [1, tokens, features] as tokens x 1 x features.
 struct Hwc {
   int h = 1, w = 1, c = 1;
 };

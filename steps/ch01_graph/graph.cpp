@@ -19,7 +19,8 @@ static const OpNameEntry kOpNames[] = {
     {OpKind::Add, "Add"},             {OpKind::Flatten, "Flatten"},
     {OpKind::Transpose, "Transpose"}, {OpKind::Softmax, "Softmax"},
     {OpKind::Identity, "Identity"},   {OpKind::Quantize, "Quantize"},
-    {OpKind::Dequantize, "Dequantize"}};
+    {OpKind::Dequantize, "Dequantize"}, {OpKind::MatMul, "MatMul"},
+    {OpKind::CausalSoftmax, "CausalSoftmax"}};
 
 const char* op_name(OpKind op) {
   for (const OpNameEntry& e : kOpNames) {
@@ -117,6 +118,9 @@ void Graph::replace_all_uses(int old_value, int new_value) {
 
 // ---------------------------------------------------------------- shape inference
 
+// [1, rows, cols] or, for constants, [rows, cols].
+static bool is_matrix(const Shape& s) { return s.size() == 2 || (s.size() == 3 && s[0] == 1); }
+
 static int window_out(int in, int kernel, int stride, int pad) {
   return (in + 2 * pad - kernel) / stride + 1;
 }
@@ -193,6 +197,21 @@ Shape infer_shape(const Graph& g, OpKind op, const std::vector<int>& inputs, con
       for (int p : a.perm) out.push_back(x[p]);
       return out;
     }
+    case OpKind::MatMul: {
+      check(inputs.size() == 2 || inputs.size() == 3, where + "expects a, b and maybe a bias");
+      const Shape& b = g.values[inputs[1]].shape;
+      check(is_matrix(x) && is_matrix(b), where + "expects two matrices");
+      check(x.back() == b.back(), where + "last dimension differs from " + shape_str(b));
+      check(a.alpha > 0, where + "alpha must be positive");
+      int rows = x[x.size() - 2], cols = b[b.size() - 2];
+      check(inputs.size() == 2 || g.values[inputs[2]].shape == Shape{cols}, where + "bias must be [columns]");
+      return {1, rows, cols};
+    }
+    case OpKind::CausalSoftmax:
+      // The int8 version has a second input: the table of exp() values.
+      check(inputs.size() == 1 || inputs.size() == 2, where + "expects one input");
+      check(x.size() == 3 && x[0] == 1 && x[1] == x[2], where + "expects a square matrix [1, T, T]");
+      return x;
     case OpKind::Relu:
     case OpKind::Softmax:
     case OpKind::Identity:
@@ -255,6 +274,7 @@ std::string to_string(const Graph& g) {
          << (n.attrs.layout == Layout::NHWC ? " NHWC" : " NCHW");
     }
     if (n.op == OpKind::Transpose) os << " perm=" << shape_str(n.attrs.perm);
+    if (n.op == OpKind::MatMul && n.attrs.alpha != 1.0f) os << " alpha=" << n.attrs.alpha;
     os << " : " << dtype_name(out.dtype) << shape_str(out.shape);
     if (out.scale > 0) os << " scale=" << out.scale;
     os << "\n";

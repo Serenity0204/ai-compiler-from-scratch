@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <vector>
 
 namespace tnpu {
 
@@ -26,5 +27,12 @@ void to_fixed_point(double real, int32_t& mult, int32_t& shift);
 
 // Same, but for two numbers that must share one shift (needed by quantized Add).
 void to_fixed_point_pair(double a, double b, int32_t& mult_a, int32_t& mult_b, int32_t& shift);
+
+// Integer softmax of one row, implemented in softmax_i8.cpp (chapter 15).
+// exp_table[d] = exp(-scale * d) for the 256 possible differences d between two int8 numbers.
+// Only the first `valid` inputs count, the other outputs are 0. The output scale is 1/127.
+const int kExpTableSize = 256;
+std::vector<int32_t> make_exp_table(float scale);
+void softmax_row_i8(const int8_t* x, int n, int valid, const int32_t* exp_table, int8_t* out);
 
 }  // namespace tnpu

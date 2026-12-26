@@ -28,7 +28,10 @@ enum class OpKind {
   Softmax,    // over the last dimension
   Identity,   // e.g. Dropout in inference mode
   Quantize,   // f32 -> i8
-  Dequantize  // i8 -> f32
+  Dequantize, // i8 -> f32
+  // Added in chapter 15, for Transformers:
+  MatMul,        // inputs: a [T, D], b [S, D], optional bias [S]. Result [1, T, S] = alpha * a * b^T + bias
+  CausalSoftmax  // softmax of every row, where row t only sees the columns 0..t
 };
 
 const char* op_name(OpKind op);
@@ -47,8 +50,9 @@ struct Attrs {
   float eps = 1e-5f;                    // BatchNorm
   Layout layout = Layout::NCHW;         // Conv2D / BatchNorm / pools
   std::vector<int> perm;                // Transpose
+  float alpha = 1.0f;                   // MatMul
   // Filled in by quantization (chapter 5): real multiplier = mult * 2^-shift.
-  // Conv2D/Gemm: one entry per output channel. AvgPool: one. Add: one per input.
+  // Conv2D/Gemm/MatMul: one entry per output channel. AvgPool: one. Add: one per input.
   std::vector<int32_t> mult;
   std::vector<int32_t> shift;
 };

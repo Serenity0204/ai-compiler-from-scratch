@@ -18,6 +18,7 @@ const char* opcode_name(Opcode op) {
     case Opcode::VecRelu: return "relu";
     case Opcode::VecMaxPool: return "maxpool";
     case Opcode::VecAvgPool: return "avgpool";
+    case Opcode::VecSoftmax: return "softmax";
   }
   return "?";
 }
@@ -29,6 +30,9 @@ Engine engine_of(Opcode op) {
 }
 
 static int64_t div_ceil(int64_t a, int64_t b) { return (a + b - 1) / b; }
+
+static const int64_t kDivideCycles = 16;      // the VPU's integer divider
+static const int64_t kExpTableBytes = 1024;   // 256 x int32
 
 int64_t instr_cycles(const HwConfig& hw, const Instr& in) {
   int64_t out_elements = int64_t{in.out_h} * in.out_w * in.out_c;
@@ -55,6 +59,10 @@ int64_t instr_cycles(const HwConfig& hw, const Instr& in) {
     case Opcode::VecMaxPool:
     case Opcode::VecAvgPool:
       return hw.vpu_startup + div_ceil(out_elements * window, hw.vpu_lanes);
+    case Opcode::VecSoftmax:
+      // Per row: find the maximum, add up the exponentials, divide once, scale the results.
+      return hw.vpu_startup +
+             int64_t{in.out_h} * in.out_w * (3 * div_ceil(in.out_c, hw.vpu_lanes) + kDivideCycles);
   }
   return 0;
 }
@@ -82,6 +90,10 @@ std::string to_string(const Instr& in) {
     case Opcode::VecAdd:
       std::snprintf(buf, sizeof buf, "%s %-8s a:0x%04x b:0x%04x -> 0x%04x %dx%dx%d%s", eng, name, in.src,
                     in.src2, in.dst, in.out_h, in.out_w, in.out_c, in.clamp_min == 0 ? " +relu" : "");
+      break;
+    case Opcode::VecSoftmax:
+      std::snprintf(buf, sizeof buf, "%s %-8s in:0x%04x exp:0x%04x -> 0x%04x %dx%dx%d valid %d..%d", eng, name,
+                    in.src, in.params, in.dst, in.out_h, in.out_w, in.out_c, in.valid, in.valid + in.out_h - 1);
       break;
     default:
       std::snprintf(buf, sizeof buf, "%s %-8s in:0x%04x %dx%dx%d -> 0x%04x %dx%dx%d k%d s%d", eng, name,
@@ -128,6 +140,11 @@ std::vector<MemRange> memory_accesses(const Instr& in) {
     case Opcode::VecMaxPool:
     case Opcode::VecAvgPool:
       spm(false, in.src, in_bytes);
+      spm(true, in.dst, out_bytes);
+      break;
+    case Opcode::VecSoftmax:
+      spm(false, in.src, in_bytes);
+      spm(false, in.params, kExpTableBytes);
       spm(true, in.dst, out_bytes);
       break;
   }
