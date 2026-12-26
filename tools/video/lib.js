@@ -98,7 +98,8 @@ function figure(file, { x = 960, y = 505, w = 1500, maxH = 790 } = {}) {
   // The smallest rectangle around the text; '^' in front takes the next larger one.
   const area = key => {
     const up = key.match(/^\^*/)[0].length, str = key.slice(up);
-    const t = [...inner.querySelectorAll('text')].find(n => n.textContent.includes(str));
+    const [, words, nth] = str.match(/^(.*?)(?:#(\d))?$/);  // 'text#2': the second one with this text
+    const t = [...inner.querySelectorAll('text')].filter(n => n.textContent.includes(words))[(nth || 1) - 1];
     if (!t) throw new Error(`"${str}" is not in ${file}: ` + [...inner.querySelectorAll('text')].map(n => n.textContent).join(' | '));
     const b = t.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
     const around = [...inner.querySelectorAll('rect')].map(r => r.getBBox()).filter(r => r.x <= cx && r.x + r.width >= cx && r.y <= cy && r.y + r.height >= cy && r.width * r.height > b.width * b.height * 0.9).sort((p, q) => p.width * p.height - q.width * q.height);

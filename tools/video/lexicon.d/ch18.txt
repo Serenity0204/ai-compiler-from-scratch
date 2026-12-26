@@ -1,0 +1,10 @@
+gelu ʤ ˈ ɛ l u
+gpt ʤ ˌ i p ˌ i t ˈ i
+layernorm l ˈ A ə ɹ n ˌ ɔ ɹ m
+silu s ˈ I l u
+eps ˈ ɛ p s
+tanh t ˈ æ n ʧ
+exp ˈ ɛ k s p
+valid v ˈ æ l ɪ d
+erf ˈ ɜ ɹ f
+sigmoid s ˈ ɪ ɡ m ˌ Y d
