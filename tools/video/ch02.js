@@ -1,5 +1,6 @@
 // Chapter 02: from PyTorch to the IR.
 // uses: steps/ch02_import/images/ch02_export.svg, steps/ch02_import/export.py, steps/ch02_import/importer.cpp, steps/ch02_import/dataset.cpp, models/mlp.tgraph, ./build/ch02_import
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 02 章 导入 PyTorch 模型';
 const DIR = 'steps/ch02_import/';

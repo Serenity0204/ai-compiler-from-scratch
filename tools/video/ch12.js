@@ -1,5 +1,6 @@
 // Chapter 12: the runtime.
 // uses: steps/ch12_runtime/program.h, steps/ch12_runtime/runtime.cpp, steps/ch12_runtime/images/ch12_runtime.svg, ./build/ch12_runtime
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 12 章 Runtime';
 const DIR = 'steps/ch12_runtime/', SRC = DIR + 'runtime.cpp', OUT = './build/ch12_runtime';

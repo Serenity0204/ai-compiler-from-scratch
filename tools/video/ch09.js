@@ -1,5 +1,6 @@
 // Chapter 09: tiling.
 // uses: steps/ch09_tiling/tiling.cpp, steps/ch09_tiling/images/ch09_halo.svg, ./build/ch09_tiling
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 09 章 切块';
 const DIR = 'steps/ch09_tiling/', SRC = DIR + 'tiling.cpp', OUT = './build/ch09_tiling';

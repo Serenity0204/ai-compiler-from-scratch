@@ -1,10 +1,11 @@
 // Chapter 14: everything together.
 // uses: steps/ch14_compiler/compiler.cpp, steps/ch14_compiler/images/ch14_ablation.svg, ./build/tnc models/cnn.tgraph -o build/cnn.tnpu, ./build/tnrun build/cnn.tnpu --profile, ./build/ch14_compiler
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 14 章 全部串起来';
 const DIR = 'steps/ch14_compiler/', SRC = DIR + 'compiler.cpp', OUT = './build/ch14_compiler', TNC = './build/tnc models/cnn.tgraph -o build/cnn.tnpu', RUN = './build/tnrun build/cnn.tnpu --profile';
 
-opening(14, '全部串起来', '完整的编译器，和你的简历', '大家好，这是第 14 章，也是最后一章。今天我们要把所有的东西串起来，看看每一个优化，到底贡献了多少，还有，怎么把它写进你的简历。');
+opening(14, '全部串起来', '完整的编译器，和你的简历', '大家好，这是第 14 章，也是基础篇的最后一章。今天我们要把所有的东西串起来，看看每一个优化，到底贡献了多少，还有，怎么把它写进你的简历。');
 
 scene('一条命令，走完全程', () => {
   files['两条命令'] = '# 编译：PyTorch 导出的模型 → 加速器程序\n$ ./build/tnc models/cnn.tgraph -o build/cnn.tnpu\n\n# 执行：200 张测试图片\n$ ./build/tnrun build/cnn.tnpu --profile';
@@ -126,10 +127,10 @@ scene('准确率', () => {
 
 scene('诚实地说明限制', () => {
   heading('面试官一定会问：它不能做什么？', { on: true });
-  const l = bullets(['周期数来自我们自己的简化模型，不是真实芯片', '只支持 11 种算子，固定形状，一次一张图片', '比较的对象，是关掉优化的自己，不是其他编译器', '太大的全连接层，会放不下', 'MNIST 很简单，不能代表大模型'], { y: 270, gap: 115, size: 44, color: GRAY });
+  const l = bullets(['周期数来自我们自己的简化模型，不是真实芯片', '基础篇只支持 11 种算子，固定形状，一次一张图片', '比较的对象，是关掉优化的自己，不是其他编译器', '太大的全连接层，会放不下', 'MNIST 很简单，不能代表大模型'], { y: 270, gap: 115, size: 44, color: GRAY });
   say('写进简历之前，先要知道，它不能做什么。面试官，一定会问。');
   say('第一，周期数，来自我们自己写的简化模型，不是真正的芯片。', { '第一': l.on(0) });
-  say('第二，只支持 11 种算子，形状固定，一次只处理一张图片。', { '第二': l.on(1) });
+  say('第二，基础篇只支持 11 种算子，形状固定，一次只处理一张图片。', { '第二': l.on(1) });
   say('第三，我们比较的对象，是关掉优化的自己，不是别人的编译器。', { '第三': l.on(2) });
   say('还有，太大的全连接层会放不下。MNIST 也是很简单的任务，不能代表大模型。', { '太大': l.on(3), 'MNIST': l.on(4) });
   say('主动说出限制，不会扣分。反而让人知道，你真的懂。');
@@ -182,12 +183,12 @@ scene('面试题：你怎么确定它是对的？', () => {
 
 scene('接下来可以做什么？', () => {
   heading('让它更像「你的」项目', { on: true });
-  const l = bullets([['新增一个算子', '例如 LeakyReLU，从 Python 一路做到指令'], ['融合的成本模型', '比较融合和不融合，选比较快的'], ['改硬件参数', 'SPM 大小 × DMA 带宽，找出性价比最高的设计'], ['加入 Attention', '跑一个小小的 Transformer']], { y: 260, gap: 145, size: 44 });
+  const l = bullets([['新增一个算子', '例如 LeakyReLU，从 Python 一路做到指令'], ['融合的成本模型', '比较融合和不融合，选比较快的'], ['改硬件参数', 'SPM 大小 × DMA 带宽，找出性价比最高的设计'], ['加入 Attention', '接着看进阶篇，最后会编译真正的 GPT-2']], { y: 260, gap: 145, size: 44 });
   say('那接下来，可以做什么呢？最好至少完成一个延伸的题目，那才是你自己的贡献。');
   say('比较简单的，是新增一个算子，从 Python 导出，一路做到指令。', { '新增': l.on(0) });
   say('或者，替融合加上成本模型，让它自己比较，融合和不融合，哪一个快。', { '成本模型': l.on(1) });
   say('你也可以改变硬件的参数，找出性价比最高的设计。', { '硬件': l.on(2) });
-  say('想要挑战的话，可以加入 Attention，跑一个小小的 Transformer。', { 'Attention': l.on(3) });
+  say('想要挑战的话，就加入 Attention。进阶篇会一步一步带你做，最后跑起真正的 GPT-2。', { 'Attention': l.on(3) });
 });
 
 scene('全书回顾', () => {
@@ -205,5 +206,5 @@ scene('恭喜你', () => {
   t.show();
   say('从一个空的文件夹开始，你已经从零，写出了一个完整的 AI 编译器，还有 runtime。', { '完整': () => u.show() });
   say('恭喜你！', { '恭喜': () => v.show() });
-  say('所有的文字、代码和练习，都在网页上。谢谢你一路看到这里。祝你面试顺利，我们有机会再见。', { '所有': () => w.show() }, 2);
+  say('所有的文字、代码和练习，都在网页上。谢谢你一路看到这里，祝你面试顺利。想继续往前走的话，我们进阶篇见。', { '所有': () => w.show() }, 2);
 });

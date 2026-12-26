@@ -1,5 +1,6 @@
 // Chapter 07: operator fusion.
 // uses: steps/ch07_fusion/fusion.cpp, steps/ch09_tiling/tiling.cpp, steps/ch14_compiler/compiler.cpp, ./build/ch07_fusion
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 07 章 算子融合';
 

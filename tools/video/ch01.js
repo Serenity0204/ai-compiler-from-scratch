@@ -1,5 +1,6 @@
 // Chapter 01: tensors and the computation graph.
 // uses: steps/ch01_graph/tensor.h, steps/ch01_graph/tensor.cpp, steps/ch01_graph/graph.h, steps/ch01_graph/graph.cpp, steps/ch01_graph/demo.cpp, steps/ch01_graph/images/ch01_layouts.svg, steps/ch01_graph/images/ch01_graph.svg, steps/ch01_graph/images/ch01_ssa.svg, ./build/ch01_graph
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 01 章 Tensor 与计算图';
 const DIR = 'steps/ch01_graph/', IMG = DIR + 'images/';

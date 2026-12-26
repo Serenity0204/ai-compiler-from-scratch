@@ -1,5 +1,6 @@
 // Chapter 04: graph optimizations.
 // uses: steps/ch04_passes/images/ch04_layout.svg, steps/ch04_passes/passes.cpp, ./build/ch04_passes
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 04 章 图优化';
 const DIR = 'steps/ch04_passes/', SRC = DIR + 'passes.cpp';

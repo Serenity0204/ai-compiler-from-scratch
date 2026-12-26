@@ -1,10 +1,11 @@
 // Chapter 06: the accelerator and its simulator.
 // uses: steps/ch06_simulator/images/ch06_chip.svg, steps/ch06_simulator/isa.h, steps/ch06_simulator/simulator.cpp, steps/ch06_simulator/demo.cpp, ./build/ch06_simulator
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 06 章 TinyNPU 与模拟器';
 const DIR = 'steps/ch06_simulator/', OUT = './build/ch06_simulator', CHIP = DIR + 'images/ch06_chip.svg';
 
-opening(6, 'TinyNPU 与模拟器', '看懂一颗 AI 芯片', '大家好，这是第 06 章。今天我们要看懂一颗 AI 芯片，学会它的七条指令，并且亲手写一段程序，给它跑。');
+opening(6, 'TinyNPU 与模拟器', '看懂一颗 AI 芯片', '大家好，这是第 06 章。今天我们要看懂一颗 AI 芯片，学会它的基本指令，并且亲手写一段程序，给它跑。');
 
 scene('为什么先看硬件？', () => {
   heading('从下一章开始，每个决定都取决于硬件', { on: true });
@@ -69,7 +70,7 @@ scene('一个卷积要多久？', () => {
 
 scene('七条指令', () => {
   heading('ISA：软件与硬件之间的合约', { on: true });
-  say('软件要怎么命令芯片？靠指令集，英文是 ISA。它是软件和硬件之间的合约。我们只有七条指令。');
+  say('软件要怎么命令芯片？靠指令集，英文是 ISA。它是软件和硬件之间的合约。基础篇只需要七条指令，以后跑 GPT 的时候，会再加三条。');
   const I = [['DmaLoad', 'DRAM → SPM', DMA], ['DmaStore', 'SPM → DRAM', DMA], ['Conv', '卷积 + bias + 重量化 + 夹住', MXU], ['VecAdd', '两份数据相加', VPU], ['VecRelu', '负数变成 0', VPU], ['VecMaxPool', '最大池化', VPU], ['VecAvgPool', '平均池化', VPU]];
   const r = I.map(([n, d, p], i) => [box(560, 260 + i * 94, 400, 76, n, p, { size: 36, mono: true, solid: true }), text(810, 260 + i * 94, d, { size: 38, anchor: 'start' })]), on = i => () => showAll(r[i]);
   say('搬运工有两条。搬进来，和搬出去。', { '搬进来': on(0), '搬出去': on(1) });
