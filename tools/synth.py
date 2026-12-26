@@ -50,7 +50,7 @@ def synthesize(top, params=(), netlist=None):
         if done.returncode == 0 and netlist:
             shutil.copyfile(os.path.join(work, "netlist.v"), netlist)
     if done.returncode != 0:
-        raise RuntimeError(f"{top}: " + "\n".join((done.stdout + done.stderr).strip().splitlines()[-4:]))
+        raise RuntimeError(f"{top} (exit code {done.returncode}): " + "\n".join((done.stdout + done.stderr).strip().splitlines()[-4:]))
     # The last block of the last `stat` is the whole design, or the only module.
     block = re.split(r"^===.*===$", done.stdout.rsplit("Printing statistics.", 1)[1], flags=re.M)[-1]
     cells = {name: int(n) for n, name in re.findall(r"^\s+(\d+)\s+(\$_\w+_)$", block, flags=re.M)}
@@ -68,6 +68,8 @@ def main():
         sys.exit("Yosys was not found: pip install yowasp-yosys")
     params = [a for a in args if "=" in a]
     names = [a for a in args if "=" not in a] or [os.path.splitext(os.path.basename(s))[0] for s in SOURCES]
+    # The first run after an installation prepares Yosys itself. Do that once, not in several processes at a time.
+    subprocess.run([find_yosys(), "-V"], capture_output=True)
     failed = False
     print(f"{'circuit':18}{'gates':>10}{'register bits':>16}")
     with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
