@@ -119,6 +119,28 @@ static void test_options_help() {
   expect(full < fused * 4 / 5, "pipelining helps");
 }
 
+static void test_published_numbers() {
+  // The README and the lesson videos quote these numbers. A change that moves them is not
+  // necessarily wrong, but it must not happen by accident.
+  struct Expected { const char* model; int64_t cycles[5]; };
+  std::vector<Expected> table = {{"mlp", {15595, 15391, 15391, 15391, 15374}},
+                                 {"cnn", {68265, 44581, 44581, 42949, 31891}}};
+  std::vector<Tensor> images = load_idx_images("models/data/calib-images.idx", 1);
+  for (const Expected& e : table) {
+    for (int step = 0; step < 5; step++) {
+      CompileOptions o;
+      o.fuse = step >= 1;
+      o.memory = step >= 2 ? MemStrategy::GreedyBySize : MemStrategy::Naive;
+      o.sched = step >= 4 ? SchedMode::List : step == 3 ? SchedMode::InOrder : SchedMode::Serial;
+      o.double_buffer = step >= 4;
+      Graph g = load_tgraph(std::string("models/") + e.model + ".tgraph");
+      int64_t cycles = simulate_timing(o.hw, compile_model(g, images, o).program.instrs).total_cycles;
+      expect(cycles == e.cycles[step], std::string(e.model) + " with " + std::to_string(step) + " optimizations takes " +
+                                           std::to_string(cycles) + " cycles, published: " + std::to_string(e.cycles[step]));
+    }
+  }
+}
+
 static void test_mlir_text() {
   Graph g = load_tgraph("models/cnn.tgraph");
   optimize_graph(g);
@@ -139,5 +161,6 @@ int main(int argc, char** argv) {
                     {"program file", test_program_file},
                     {"scratchpad too small", test_too_small_scratchpad},
                     {"optimizations pay off", test_options_help},
+                    {"published cycle counts", test_published_numbers},
                     {"MLIR text", test_mlir_text}});
 }
