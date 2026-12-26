@@ -1,6 +1,6 @@
 # 第 21 章　载入真正的 GPT-2
 
-> **这一章你会得到**：OpenAI 公开的 GPT-2，1.24 亿个参数，在我们自己写的 C++ 程序里写出通顺的英文。还有一个快 11 倍的编译器。  
+> **这一章你会得到**：OpenAI 公开的 GPT-2，1.24 亿个参数，在我们自己写的 C++ 程序里写出通顺的英文。还有一个快 14 倍的编译器。  
 > **对应代码**：[`download.py`](download.py)、[`old_checkpoint.py`](old_checkpoint.py)、[`bpe.cpp`](bpe.cpp)、[`nearest_dependencies.cpp`](nearest_dependencies.cpp)、[`cached_interpreter.h`](cached_interpreter.h)、[`gpt2.h`](gpt2.h)  
 > **Demo**：`./build/ch21_gpt2`（源码 [`demo.cpp`](demo.cpp)）
 
@@ -221,13 +221,13 @@ GPT-2 的 12 层形状完全相同，但我们为每一层都重新搜索最好�
 输出层有 50,257 个特征，光是「一次算几个特征」就有几百种选择。但很多选择一看就知道不行：
 
 ```cpp
-if (int64_t{h} * full.w * c > hw.spm_bytes) continue;
+if (int64_t{h} * full.w * c + weights_per_channel * c > hw.spm_bytes) continue;
 int64_t tiles = int64_t{(full.h + h - 1) / h} * ((full.c + c - 1) / c);
-if (found && tiles * store_startup >= best.estimated_cycles) continue;
+if (found && transfers + tiles * hw.dma_startup >= best.estimated_cycles) continue;
 ```
 
-- 一块的输出就比 SPM 大：放不下。
-- 块数太多，光是 DMA 的启动时间就超过目前最好的方案：不可能赢。
+- 一块的输出加上它的权重，就比 SPM 大：放不下。
+- 权重和结果不管怎么切都要全部搬一次（`transfers`），再加上每一块至少启动一次 DMA。光是这些就超过目前最好的方案：不可能赢。
 
 这叫做**剪枝（pruning）**。它不会改变答案，只是不浪费时间。
 
@@ -245,9 +245,9 @@ A 写、B 读、C 写、D 读，全部是同一块内存。原本 D 会记下「
 
 | | 以前 | 现在 |
 |---|---:|---:|
-| 切块搜索 | 7.0 秒 | 0.5 秒 |
+| 切块搜索 | 7.0 秒 | 0.2 秒 |
 | 指令调度（含依赖分析） | 6.5 秒 | 0.1 秒 |
-| 全部 | **15.3 秒** | **1.3 秒** |
+| 全部 | **15.3 秒** | **1.1 秒** |
 
 最重要的是：**产生的程序和以前完全相同**，一样是 16,604 条指令、2,562,080 个周期。让编译器变快的时候，绝对不能让它变笨。旧的 `build_dependencies` 也还留着，测试会用随机程序确认两种算法代表的顺序完全一样。
 
@@ -310,7 +310,7 @@ bit-exact with the interpreter: 5 of 5 positions
 1. `w e` 出现 2 + 6 = 8 次，`e s` 出现 2 + 6 = 8 次，`s t` 也是 8 次。平手时选先出现的。单词按 low、lowest、newest 的顺序看，`w e` 在 lowest 里最先出现，所以合并 **`w e`**。
 2. 50,257 × 768 × 4 = 154,389,504 字节，大约 **154 MB**，占整个模型的 31%。
 3. 166,040 × 166,039 / 2 ≈ **138 亿次**，是原来的 100 倍。
-4. 它只跳过「一定放不下」或「一定更慢」的选择。DMA 启动时间是周期数的**下限**，如果连下限都不比目前最好的少，真正的周期数更不可能。
+4. 它只跳过「一定放不下」或「一定更慢」的选择。必要的 DMA 时间是周期数的**下限**，如果连下限都不比目前最好的少，真正的周期数更不可能。
 5. 用 demo 的第 5 段看结果。decode 的时间主要花在读权重，权重不管 SPM 多大都要读一遍，所以影响不会太大。
 
 </details>
@@ -323,9 +323,9 @@ bit-exact with the interpreter: 5 of 5 positions
 - BPE 从单字节开始，照编号合并。一个 50,000 行的文件就是整个 tokenizer。
 - 浮点版的分数和 PyTorch 最多差 0.001。
 - 硬件参数集中在 `HwConfig`，换芯片只要改五个数字。
-- 先量测，再用记忆化、剪枝和更好的数据结构，编译快 11 倍，而且程序不变。
+- 先量测，再用记忆化、剪枝和更好的数据结构，编译快 14 倍，而且程序不变。
 - 直接量化 GPT-2，会得到乱码。
 
-> **面试时可以这样说**：「我把真正的 GPT-2 124M 载入自己的编译器，用 C++ 实现 BPE tokenizer，在 60 多万个 token 上和 Hugging Face 完全一致，浮点 logits 和 PyTorch 差距在 0.001 以内。大模型暴露了编译器里平方级的算法，我用 profiling 找出热点，以记忆化、分支剪枝，以及按地址分块、只保留最近依赖的分析，把编译时间从 15 秒降到 1.3 秒，而且生成的程序完全不变。」
+> **面试时可以这样说**：「我把真正的 GPT-2 124M 载入自己的编译器，用 C++ 实现 BPE tokenizer，在 60 多万个 token 上和 Hugging Face 完全一致，浮点 logits 和 PyTorch 差距在 0.001 以内。大模型暴露了编译器里平方级的算法，我用 profiling 找出热点，以记忆化、分支剪枝，以及按地址分块、只保留最近依赖的分析，把编译时间从 15 秒降到 1.1 秒，而且生成的程序完全不变。」
 
 上一章：[第 20 章　KV cache](../ch20_kv_cache/README.md)　｜　下一章：[第 22 章　LLM 量化](../ch22_llm_quant/README.md)

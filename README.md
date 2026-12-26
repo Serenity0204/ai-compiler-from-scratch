@@ -9,7 +9,8 @@ simulated NPU, and runs it. The C++ code has no third-party dependencies.
 The project doubles as a 15-chapter beginner tutorial (in Simplified Chinese) with illustrations,
 hand-worked examples, a runnable demo per chapter, and exercises with answers. Each of them also has
 a narrated video of 10 to 15 minutes on the website (Chinese; the voice is computer-generated).
-An advanced part, from chapter 15 on, teaches the same compiler to compile Transformers.
+An advanced part (chapters 15 to 23, no videos yet) teaches the same compiler to compile
+Transformers, up to the real GPT-2 with 124 million parameters.
 
 ![Compilation pipeline](steps/ch00_overview/images/ch00_journey.svg)
 
@@ -46,14 +47,15 @@ ctest --test-dir build -j4
 | Scheduling | graph order for low peak memory (DP), critical-path list scheduling, minimal waits | `scheduler` | [11](steps/ch11_schedule/README.md) |
 | Runtime | `.tnpu` program format, session API, profiler; independent of the compiler | `program`, `runtime` | [12](steps/ch12_runtime/README.md) |
 | MLIR bridge | export to `linalg` on tensors, lowered to native code with `mlir-opt` (optional) | `mlir_export` | [13](steps/ch13_mlir/README.md) |
+| Reference GPT | GPT-2 architecture in 250 lines of plain C++, scores match PyTorch | `tiny_gpt`, `attention` | [15](steps/ch15_transformer/README.md) |
 | Attention | `scaled_dot_product_attention` decomposed into matrix products and a causal softmax | `attention_kernels` | [16](steps/ch16_attention/README.md) |
 | Matrix products | Run as 1x1 convolutions, also when both operands are computed at run time; transposes removed by swapping operands | `passes`, `quantize` | [17](steps/ch17_matmul/README.md) |
 | Nonlinear ops | Softmax, Gelu and LayerNorm in pure integer arithmetic, as three VPU instructions | `softmax_i8`, `layer_norm_i8` | [18](steps/ch18_nonlinear/README.md) |
 | Complete GPT | Multi-head split / concat as zero-copy views, value bias moved behind the attention, character-level GPT that writes Shakespeare | `views`, `move_value_bias`, `gpt_graph` | [19](steps/ch19_mini_gpt/README.md) |
 | KV cache | Prefill and decode programs that share weights, caches and scales; position register; in-place cache updates | `append`, `cached_gpt` | [20](steps/ch20_kv_cache/README.md) |
-| GPT-2 124M | Official weights, BPE tokenizer in C++, larger chip, compile time from 15 s to 1.3 s | `bpe`, `nearest_dependencies`, `download.py` | [21](steps/ch21_gpt2/README.md) |
+| GPT-2 124M | Official weights, BPE tokenizer in C++, larger chip, compile time from 15 s to 1.1 s | `bpe`, `nearest_dependencies`, `download.py` | [21](steps/ch21_gpt2/README.md) |
 | LLM quantization | One scale per feature, centered output layer, percentile clipping: GPT-2 perplexity 102,752 → 53.6 (float32: 54.1) | `measure_ranges`, `center_head`, `perplexity` | [22](steps/ch22_llm_quant/README.md) |
-| Reference GPT | GPT-2 architecture in 250 lines of plain C++, scores match PyTorch | `tiny_gpt`, `attention` | [15](steps/ch15_transformer/README.md) |
+| Performance analysis | Roofline model, compute-bound prefill and bandwidth-bound decode, chip variations, ablation | `model_shape` | [23](steps/ch23_llm_performance/README.md) |
 
 ## The target
 
@@ -85,6 +87,35 @@ weights that are used once each, which none of these optimizations can avoid.
 | MLP | 97.93% | 97.93% |
 | CNN | 99.14% | 99.15% |
 
+### GPT-2 124M
+
+A larger configuration of the same chip: 64x64 MXU, 64 VPU lanes, 1 MB of scratchpad, 64 bytes of
+DRAM per cycle. The weights are not in this repository:
+
+```bash
+pip install numpy
+python3 steps/ch21_gpt2/download.py       # 548 MB
+./build/ch22_llm_quant                    # perplexity, then GPT-2 writes text on the simulated chip
+```
+
+| Perplexity on 12 x 256 tokens of WikiText-2 (lower is better) | |
+|---|---:|
+| float32 | 54.06 |
+| int8, one scale per value | 102,751.71 |
+| + one scale per feature | 318.46 |
+| + centered output layer | 70.06 |
+| + clipping around Gelu at the 99.99th percentile | 53.56 |
+
+The last value and float32 are equal within the noise of such a short text.
+
+| Speed (simulated; no weights needed: `./build/ch23_llm_performance`) | Cycles | MXU busy | DMA busy |
+|---|---:|---:|---:|
+| prefill, 64 tokens at once | 2,562,960 | 55.1% | 75.8% |
+| decode, one token | 2,168,337 | 7.6% | 99.2% |
+
+Decoding is limited by DRAM bandwidth: four times as many multipliers make it 1.01x as fast, twice
+the bandwidth 1.85x.
+
 ## Testing
 
 - The float interpreter matches PyTorch to about 1e-7 on both models.
@@ -92,7 +123,11 @@ weights that are used once each, which none of these optimizations can avoid.
   combinations of compiler options, and 200 random models with 4 configurations each.
 - 100 random multi-head attention models with 4 configurations each are bit-exact as well, and a trained
   attention layer answers all 4,935 questions of its demo correctly after quantization.
-- The cycle counts published above are pinned by a test.
+- Random GPTs with random compiler options are bit-exact with and without a KV cache, also when a few
+  features are hundreds of times larger than the others.
+- The float GPT-2 matches the scores of PyTorch to 0.001. The tokenizer gives the same ids as Hugging
+  Face `tokenizers` on more than 600,000 tokens.
+- The cycle counts of the MLP and the CNN are pinned by a test.
 - Every pass is followed by the IR verifier, and every program is checked for data races.
 - `cmake -DTNPU_SANITIZE=ON` builds with AddressSanitizer and UndefinedBehaviorSanitizer.
 
@@ -100,7 +135,7 @@ weights that are used once each, which none of these optimizations can avoid.
 
 - Cycle counts come from this project's own simplified model. It is not calibrated against real
   silicon, so the numbers are only meaningful relative to each other.
-- 13 operators, static shapes, batch size 1, one input and one output.
+- Static shapes and batch size 1. A GPT has a fixed maximum length, chosen when it is compiled.
 - The input features of a fully connected layer are not tiled. A layer that is too large for the
   scratchpad is rejected with an error.
 

@@ -66,6 +66,7 @@ add_library(tnpu_compiler
   steps/ch22_llm_quant/center_head.cpp
   steps/ch22_llm_quant/measure_ranges.cpp
   steps/ch22_llm_quant/perplexity.cpp
+  steps/ch23_llm_performance/model_shape.cpp
   steps/common/svg.cpp
 )
 target_link_libraries(tnpu_compiler PUBLIC tnpu_runtime)

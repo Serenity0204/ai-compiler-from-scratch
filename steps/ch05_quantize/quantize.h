@@ -30,6 +30,7 @@ struct QuantOptions {
   double keep = 1.0;         // around a Gelu, this share of all numbers must fit; the rest is cut off
 };
 // Implemented in ch22_llm_quant/measure_ranges.cpp. With the default options: the same as calibrate().
+std::vector<int> values_with_feature_scales(const Graph& g);
 Ranges measure_ranges(const Graph& g, const std::vector<Tensor>& samples, const QuantOptions& options);
 
 // True for ops that can run on the accelerator (once quantized).

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="598" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">屋顶线：速度的天花板</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">绿点是量到的速度。两个轴都是对数，每一格是四倍</text>
+<line x1="201.1111111111111" y1="124" x2="201.1111111111111" y2="500" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="201.1111111111111" y="524" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">1</text>
+<line x1="383.3333333333333" y1="124" x2="383.3333333333333" y2="500" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="383.3333333333333" y="524" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">4</text>
+<line x1="565.5555555555557" y1="124" x2="565.5555555555557" y2="500" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="565.5555555555557" y="524" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">16</text>
+<line x1="747.7777777777778" y1="124" x2="747.7777777777778" y2="500" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="747.7777777777778" y="524" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">64</text>
+<line x1="930.0" y1="124" x2="930.0" y2="500" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="930.0" y="524" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">256</text>
+<line x1="110" y1="453.0" x2="930" y2="453.0" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="98" y="458.0" font-size="15" fill="#5B6B82" text-anchor="end" xml:space="preserve">64</text>
+<line x1="110" y1="359.0" x2="930" y2="359.0" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="98" y="364.0" font-size="15" fill="#5B6B82" text-anchor="end" xml:space="preserve">256</text>
+<line x1="110" y1="265.0" x2="930" y2="265.0" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="98" y="270.0" font-size="15" fill="#5B6B82" text-anchor="end" xml:space="preserve">1,024</text>
+<line x1="110" y1="171.0" x2="930" y2="171.0" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="98" y="176.0" font-size="15" fill="#5B6B82" text-anchor="end" xml:space="preserve">4,096</text>
+<text x="520.0" y="548" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">每搬 1 个字节，可以做几次乘加</text>
+<text x="50" y="112" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">每周期乘加次数</text>
+<line x1="110.0" y1="500.0" x2="747.7777777777778" y2="171.0" stroke="#EA8A0B" stroke-width="4"/>
+<line x1="747.7777777777778" y1="171.0" x2="930.0" y2="171.0" stroke="#7C3AED" stroke-width="4"/>
+<text x="401.70441846212367" y="239.11490108698757" font-size="18" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">被搬运限制</text>
+<text x="859.7368140229581" y="157.0" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">被计算限制</text>
+<circle cx="201.1111111111111" cy="459.6748932290041" r="8" fill="#0E9F6E"/>
+<text x="217.1111111111111" y="475.6748932290041" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">1 个 token</text>
+<circle cx="380.0054201843785" cy="367.45158876648617" r="8" fill="#0E9F6E"/>
+<text x="396.0054201843785" y="383.45158876648617" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">4 个 token</text>
+<circle cx="555.3078580009003" cy="283.02220434238745" r="8" fill="#0E9F6E"/>
+<text x="571.3078580009003" y="299.02220434238745" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">16 个 token</text>
+<circle cx="718.7030305544608" cy="216.8835453949274" r="8" fill="#0E9F6E"/>
+<text x="734.7030305544608" y="232.8835453949274" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">64 个 token</text>
+<circle cx="807.3571439953251" cy="194.01732546778567" r="8" fill="#0E9F6E"/>
+<text x="823.3571439953251" y="210.01732546778567" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">256 个 token</text>
+<rect x="32" y="556" width="936" height="34" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="579.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">同一份权重搬进来以后，给越多 token 用，就越靠近右上角</text>
+</svg>

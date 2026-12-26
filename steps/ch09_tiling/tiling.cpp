@@ -333,15 +333,34 @@ bool choose_tiling(const Graph& g, const Group& group, const HwConfig& hw, bool 
   }
 
   bool found = false;
-  int64_t store_startup = hw.dma_startup + 1;  // every tile has at least one DMA
+  // Whatever the tiles look like, all weights must be loaded and the whole result must be stored.
+  int64_t bytes = int64_t{full.h} * full.w * full.c;
+  int64_t multiplications = 0;      // of the first layer
+  int64_t weights_per_channel = 0;  // of the largest layer whose channels are cut the same way
+  for (int id : group.nodes) {
+    const Node& n = g.nodes[id];
+    if (uses_mxu(n.op) && g.values[n.inputs[1]].is_const) {
+      const Tensor& w = g.values[n.inputs[1]].data;
+      bytes += w.size();
+      if (id == group.nodes[0]) {
+        Hwc out = hwc_of(g.values[n.output].shape);
+        multiplications = w.size() * out.h * out.w;
+      }
+      if (id == group.nodes[0] && w.shape[0] == full.c) weights_per_channel = w.size() / full.c;
+    }
+  }
+  int64_t transfers = bytes / hw.dram_bytes_per_cycle;
+  int64_t products = multiplications / (int64_t{hw.mxu_rows} * hw.mxu_cols);
   for (int c : c_sizes) {
     if (found && c < hw.mxu_cols) break;  // no need for the last resort
     for (int h : h_sizes) {
       // Large models have thousands of candidates (chapter 21). Two cheap tests avoid most of the
-      // work: a result that does not fit, and so many tiles that the DMA alone takes too long.
-      if (int64_t{h} * full.w * c > hw.spm_bytes) continue;
+      // work: weights and results that do not fit, and so many tiles that one engine alone takes too long
+      // (every tile starts the DMA at least once, and the MXU too if there is a matrix product).
+      if (int64_t{h} * full.w * c + weights_per_channel * c > hw.spm_bytes) continue;
       int64_t tiles = int64_t{(full.h + h - 1) / h} * ((full.c + c - 1) / c);
-      if (found && tiles * store_startup >= best.estimated_cycles) continue;
+      if (found && transfers + tiles * hw.dma_startup >= best.estimated_cycles) continue;
+      if (products > 0 && found && products + tiles * hw.mxu_startup >= best.estimated_cycles) continue;
       for (bool channels_outer : {true, false}) {
         TilingPlan plan = build_tiling(g, group, hw, h, c, channels_outer, double_buffer);
         if (plan.spm_bytes > hw.spm_bytes) continue;

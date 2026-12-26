@@ -30,6 +30,14 @@ static bool can_have_feature_scales(const Graph& g, int value) {
   return !users.empty() && std::all_of(users.begin(), users.end(), [&](int u) { return can_read(g, g.nodes[u], value); });
 }
 
+std::vector<int> values_with_feature_scales(const Graph& g) {
+  std::vector<int> ids;
+  for (int id = 0; id < static_cast<int>(g.values.size()); id++) {
+    if (!g.values[id].is_const && can_have_feature_scales(g, id)) ids.push_back(id);
+  }
+  return ids;
+}
+
 // The limit that `keep` of all absolute values do not exceed.
 static float limit_for(const Tensor& x, double keep) {
   std::vector<float> size;
@@ -43,9 +51,7 @@ Ranges measure_ranges(const Graph& g, const std::vector<Tensor>& samples, const 
   check(!samples.empty(), "measure_ranges: need at least one sample");
   Ranges r;
   std::vector<int> wide, cut;
-  for (int id = 0; id < static_cast<int>(g.values.size()); id++) {
-    if (options.per_feature && !g.values[id].is_const && can_have_feature_scales(g, id)) wide.push_back(id);
-  }
+  if (options.per_feature) wide = values_with_feature_scales(g);
   for (const Node& n : g.nodes) {
     if (n.op == OpKind::Gelu && options.keep < 1.0) cut.insert(cut.end(), {n.inputs[0], n.output});
   }

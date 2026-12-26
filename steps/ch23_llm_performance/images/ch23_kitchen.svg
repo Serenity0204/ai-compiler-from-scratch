@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="398" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">厨师很快，菜却送得很慢</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">做 100 道菜要多久？看最慢的那一个</text>
+<rect x="60" y="110" width="250" height="120" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="185.0" y="170.36" font-size="26" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">送菜</text>
+<text x="185.0" y="190.36" font-size="12" fill="white" text-anchor="middle" xml:space="preserve">每小时 10 道的材料</text>
+<rect x="375" y="110" width="250" height="120" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="500.0" y="169.64" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">厨房冰箱</text>
+<text x="500.0" y="189.64" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">只放得下一点点</text>
+<rect x="690" y="110" width="250" height="120" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="815.0" y="170.36" font-size="26" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">厨师</text>
+<text x="815.0" y="190.36" font-size="12" fill="white" text-anchor="middle" xml:space="preserve">每小时能做 100 道</text>
+<path d="M310 170 L371 170" fill="none" stroke="#EA8A0B" stroke-width="3" stroke-linejoin="round" marker-end="url(#mEA8A0B)"/>
+<path d="M625 170 L686 170" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round" marker-end="url(#m7C3AED)"/>
+<text x="185" y="262" font-size="19" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">100 ÷ 10 = 10 小时</text>
+<text x="815" y="262" font-size="19" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">100 ÷ 100 = 1 小时</text>
+<text x="185" y="290" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">DRAM 与 DMA</text>
+<text x="500" y="262" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">SPM</text>
+<text x="815" y="290" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">MXU</text>
+<rect x="32" y="316" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="345.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">总共 10 小时。这时候再请一个更快的厨师，一分钟都不会省下来</text>
+</svg>

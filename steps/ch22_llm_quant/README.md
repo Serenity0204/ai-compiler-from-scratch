@@ -324,4 +324,4 @@ attention: 83% of the numbers become 0 in int8, together they are 6% of the atte
 
 > **面试时可以这样说**：「我把 GPT-2 量化成纯 int8 时，困惑度从 54 爆到十万。我量测每个特征的范围，发现残差路径上有大 466 倍的 outlier。我在编译器里加入 per-channel 激活量化，把 scale 吸收到权重、LayerNorm 参数和加法的倍率表里，再加上输出层居中和 99.99% 截断校准，困惑度回到 53.6，和 float32 量不出差别，而周期只增加 0.14%。编译结果和整数解释器逐位一致。」
 
-上一章：[第 21 章　载入真正的 GPT-2](../ch21_gpt2/README.md)　｜　下一章：第 23 章　性能分析与总结（正在写）
+上一章：[第 21 章　载入真正的 GPT-2](../ch21_gpt2/README.md)　｜　下一章：[第 23 章　性能分析与总结](../ch23_llm_performance/README.md)
