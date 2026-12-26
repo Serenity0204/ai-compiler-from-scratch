@@ -29,4 +29,4 @@ jobs:
       - run: pipx install yowasp-yosys
       - run: cmake -S . -B build -DTNPU_GATES=ON
       - run: cmake --build build -j4 --target rtl_tests
-      - run: ctest --test-dir build --output-on-failure -R "test_rtl|synthesis"
+      - run: ctest --test-dir build --output-on-failure -j4 -R "test_rtl|synthesis"

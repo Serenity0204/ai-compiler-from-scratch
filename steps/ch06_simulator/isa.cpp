@@ -38,7 +38,40 @@ static const int64_t kDivideCycles = 16;      // the VPU's integer divider
 static const int64_t kRootCycles = 16;        // integer square root, one bit per cycle
 static const int64_t kExpTableBytes = 1024;   // 256 x int32
 
+// Chapter 31: formulas for the circuit in steps/ch30_chip, with 4 lanes in its nonlinear unit. They
+// contain what the simple ones below leave out: loading weights and tables, and working in passes.
+static int64_t measured_cycles(const Instr& in) {
+  const int64_t lanes = 4;
+  int64_t vectors = div_ceil(in.out_c, 16), beats = div_ceil(in.out_c, lanes);
+  switch (in.op) {
+    case Opcode::Conv: {
+      int64_t rows = std::min(in.out_h, 128 / in.out_w), cycles = 0, pixels = 0;
+      int64_t passes = int64_t{in.kernel} * in.kernel * div_ceil(in.in_c, 16);
+      for (int c = 0; c < in.out_c; c += 16) {
+        for (int h = 0; h < in.out_h; h += static_cast<int>(rows)) {
+          pixels = std::min<int64_t>(rows, in.out_h - h) * in.out_w;
+          cycles += passes * std::max<int64_t>(pixels, std::min(16, in.out_c - c));  // the next weights take as long
+        }
+      }
+      return 58 + cycles + cycles / 25 + pixels;  // now and then the array waits; the last results are written
+    }
+    case Opcode::VecAdd: {
+      int64_t constants = in.per_channel ? div_ceil(in.out_c, 2) : 0;
+      return 12 + constants + (in.per_channel ? int64_t{in.out_h} * in.out_w * vectors : div_ceil(int64_t{in.out_h} * in.out_w * in.out_c, 16));
+    }
+    case Opcode::VecLookup:
+      return 32 + div_ceil(int64_t{in.out_h} * in.out_w * in.out_c, lanes);
+    case Opcode::VecSoftmax:  // per row: the largest number, the sum, the division, the results
+      return 67 + in.out_h * (vectors + 2 * beats + 43);
+    case Opcode::VecLayerNorm:
+      return 4 + in.out_c + in.out_h * (2 * beats + 63);
+    default:
+      return 0;  // like the simple formula
+  }
+}
+
 int64_t instr_cycles(const HwConfig& hw, const Instr& in) {
+  if (hw.measured && measured_cycles(in) > 0) return measured_cycles(in);
   int64_t out_elements = int64_t{in.out_h} * in.out_w * in.out_c;
   int64_t window = int64_t{in.kernel} * in.kernel;
 

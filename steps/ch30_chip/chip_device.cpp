@@ -99,8 +99,12 @@ SimStats ChipDevice::run(const std::vector<Instr>& program, int position) {
   c.write(Register::Position, static_cast<uint32_t>(position));
   int64_t begin = c.chip.cycle() + 1;
   c.write(Register::Start, 1);
+  size_t finished = 0;
+  int64_t progress = begin;  // when the last instruction finished
   while ((c.read(Register::Status) & 2) == 0) {
-    check(c.chip.cycle() - begin < 100000000, "the chip hangs");
+    size_t now = c.done[DMA].size() + c.done[MXU].size() + c.done[VPU].size();
+    if (now > finished) finished = now, progress = c.chip.cycle();
+    check(c.chip.cycle() - progress < 1000000, "the chip hangs, " + std::to_string(finished) + " instructions are finished");
     for (int i = 0; i < 100; i++) c.cycle();
   }
   check((c.read(Register::Status) & 4) == 0, "the chip used an address that does not exist");

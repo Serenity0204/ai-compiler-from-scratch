@@ -129,6 +129,12 @@ if(verilator_FOUND)
     "ch30_chip fetch"
     "ch30_chip dispatch"
     "ch30_chip tinynpu"
+    "ch31_rtl_gpt divide_root"
+    "ch31_rtl_gpt nonlinear"
+    "ch31_rtl_gpt nonlinear nonlinear_1 LANES=1"
+    "ch31_rtl_gpt nonlinear nonlinear_2 LANES=2"
+    "ch31_rtl_gpt nonlinear nonlinear_8 LANES=8"
+    "ch31_rtl_gpt nonlinear nonlinear_16 LANES=16"
   )
   if(TNPU_GATES)
     execute_process(COMMAND ${synth} --netlists ${CMAKE_BINARY_DIR}/gates ${circuits} RESULT_VARIABLE failed)

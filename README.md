@@ -10,7 +10,8 @@ The project doubles as a 15-chapter beginner tutorial (in Simplified Chinese) wi
 hand-worked examples, a runnable demo per chapter, and exercises with answers. Each of them also has
 a narrated video of 10 to 15 minutes on the website (Chinese; the voice is computer-generated).
 An advanced part (chapters 15 to 23, no videos yet) teaches the same compiler to compile
-Transformers, up to the real GPT-2 with 124 million parameters.
+Transformers, up to the real GPT-2 with 124 million parameters. A hardware part (chapters 24 to 31, no
+videos) replaces the simulator with a synthesizable circuit that runs the same programs, including a GPT.
 
 ![Compilation pipeline](steps/ch00_overview/images/ch00_journey.svg)
 
@@ -32,7 +33,7 @@ ctest --test-dir build -j4
 ./build/tnrun build/cnn.tnpu --profile            # run 200 MNIST images
 ```
 
-The hardware chapters (24 and later, in progress) build the accelerator itself in SystemVerilog. They need
+The hardware chapters (24 to 31) build the accelerator itself in SystemVerilog. They need
 [Verilator](https://verilator.org) (`apt install verilator`) and are left out without it. With
 `pip install yowasp-yosys`, `python tools/synth.py` turns every circuit into logic gates, and
 `cmake -DTNPU_GATES=ON` runs the same tests on those gates.
@@ -71,6 +72,22 @@ software-managed scratchpad memory. The engines run in parallel and synchronize 
 completion counters, so the compiler is responsible for correct synchronization. The simulator
 models function and timing, and a vector-clock race detector checks every compiled program.
 See [chapter 06](steps/ch06_simulator/README.md).
+
+### The circuit
+
+Chapters 24 to 31 implement the same chip in synthesizable SystemVerilog. The runtime talks to both
+through one interface, so compiled programs run on either without a change.
+
+| Block | Design | Chapter |
+|---|---|---|
+| Basics | clock, registers, pipelines, ready/valid; requantization | [24](steps/ch24_rtl_basics/README.md) |
+| Array | 16x16 weight-stationary systolic array with two sets of weights | [25](steps/ch25_systolic/README.md) |
+| Scratchpad | 32 KB in 4 banks, 7 ports, unaligned 16-byte accesses, fair arbiter | [26](steps/ch26_spm/README.md) |
+| Matrix unit | address generation, padding, accumulators, per-channel requantization | [27](steps/ch27_mxu/README.md) |
+| DMA | AXI4 master with bursts and several open requests; DRAM model and protocol checker in C++ | [28](steps/ch28_dma_axi/README.md) |
+| Vector unit | add, relu, max and average pooling, 16 lanes | [29](steps/ch29_vpu/README.md) |
+| Whole chip | AXI4-Lite registers, instruction fetch, three queues, completion counters | [30](steps/ch30_chip/README.md) |
+| Nonlinear unit | softmax, Gelu, LayerNorm; iterative division and square root | [31](steps/ch31_rtl_gpt/README.md) |
 
 ## Results
 
@@ -121,6 +138,16 @@ The last value and float32 are equal within the noise of such a short text.
 Decoding is limited by DRAM bandwidth: four times as many multipliers make it 1.01x as fast, twice
 the bandwidth 1.85x.
 
+### On the circuit
+
+Same programs, same bytes, simulated with Verilator. The chip has about 587,000 logic gates and 52 KB of memory.
+
+| Cycles | Simulator | Circuit | Circuit, compiled with measured costs |
+|---|---:|---:|---:|
+| CNN, one image | 31,891 | 40,074 | 37,380 |
+| mini GPT, prefill 16 tokens | 66,502 | 86,567 | 76,901 |
+| mini GPT, decode one token | 66,167 | 80,268 | 82,692 |
+
 ## Testing
 
 - The float interpreter matches PyTorch to about 1e-7 on both models.
@@ -136,12 +163,16 @@ the bandwidth 1.85x.
 - Every pass is followed by the IR verifier, and every program is checked for data races.
 - The circuits are compared with the C++ functions they replace, with random inputs and random pauses. All of
   them pass lint without a warning and can be synthesized, and the synthesized gates pass the same tests.
+- On the whole chip, random CNNs, random GPTs, the MLP, the CNN and the mini GPT are bit-exact with the simulator.
 - `cmake -DTNPU_SANITIZE=ON` builds with AddressSanitizer and UndefinedBehaviorSanitizer.
 
 ## Limitations
 
-- Cycle counts come from this project's own simplified model. It is not calibrated against real
-  silicon, so the numbers are only meaningful relative to each other.
+- Cycle counts come from this project's own simplified model unless stated otherwise. The circuit needs
+  21% to 33% more cycles; `HwConfig::measured` uses costs measured on the circuit. Nothing is calibrated
+  against real silicon.
+- The circuit is synthesized with Yosys to generic logic gates. There is no layout, no timing analysis and
+  no power estimate. GPT-2 runs only on the simulator, in a larger configuration.
 - Static shapes and batch size 1. A GPT has a fixed maximum length, chosen when it is compiled.
 - The input features of a fully connected layer are not tiled. A layer that is too large for the
   scratchpad is rejected with an error.

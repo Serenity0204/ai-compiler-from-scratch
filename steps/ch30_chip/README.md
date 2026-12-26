@@ -231,8 +231,10 @@ circuit                gates   register bits   memory bytes
 registers                671             229
 fetch                  6,027           2,636
 dispatch               7,375           6,765
-tinynpu              477,240          45,545         49,152
+tinynpu              477,250          45,545         49,152
 ```
+
+（`python tools/synth.py tinynpu NONLINEAR=0`。第 31 章会再加一个单元，这里先不算。）
 
 整颗芯片大约 48 万个逻辑门，加上 48 KB 的内存（SPM 32 KB，累加器 16 KB）。
 
@@ -284,4 +286,4 @@ tinynpu              477,240          45,545         49,152
 
 > **面试时可以这样说**：「我把 DMA、systolic array、vector unit 接成一颗完整的 accelerator：AXI4-Lite 控制寄存器，从 DRAM 取指令，三个独立的 in-order queue，用 completion counter 做引擎之间的同步，依赖关系由编译器静态算好。runtime 透过同一个 Device 接口可以跑在 C++ 模拟器或 Verilated RTL 上，MLP、CNN 和随机生成的模型全部 bit-exact。整合时用二分法找到一个只有在写端口被抢占时才出现的 parameter buffer race，并且改进了单元测试的随机停顿，让它在模块级就能抓到。」
 
-上一章：[第 29 章　VPU](../ch29_vpu/README.md)　｜　下一章：第 31 章　在电路上跑 GPT（制作中）
+上一章：[第 29 章　VPU](../ch29_vpu/README.md)　｜　下一章：[第 31 章　在电路上跑 GPT](../ch31_rtl_gpt/README.md)

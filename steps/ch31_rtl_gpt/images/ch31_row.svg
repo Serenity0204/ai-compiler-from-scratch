@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="438" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一行 softmax，走四步</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">64 个数字，4 条 lane</text>
+<rect x="40" y="130" width="66.63157894736842" height="74" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="73.31578947368422" y="174" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">①</text>
+<rect x="112.63157894736842" y="130" width="248.21052631578948" height="74" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="236.73684210526318" y="174" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">加总</text>
+<rect x="366.8421052631579" y="130" width="224.0" height="74" rx="8" fill="#DC2F45" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="478.8421052631579" y="174" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">除法</text>
+<rect x="596.8421052631579" y="130" width="357.1578947368421" height="74" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="775.421052631579" y="174" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">乘倍率，写回</text>
+<text x="40" y="238" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">① 找最大值。它决定要查表里的哪一格</text>
+<circle cx="56" cy="276" r="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="78" y="282" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">找最大值</text>
+<text x="250" y="282" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">一次看 16 个</text>
+<circle cx="56" cy="306" r="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="78" y="312" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">加总</text>
+<text x="250" y="312" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">每周期 4 个</text>
+<circle cx="56" cy="336" r="8" fill="#DC2F45" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="78" y="342" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">除法</text>
+<text x="250" y="342" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">每周期 2 位</text>
+<circle cx="56" cy="366" r="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="78" y="372" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">乘倍率，写回</text>
+<text x="250" y="372" font-size="16" fill="#5B6B82" text-anchor="start" xml:space="preserve">每周期 4 个</text>
+<text x="500" y="282" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">lane 变多，只有「加总」和「写回」会变快</text>
+<text x="500" y="312" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">除法的时间不变</text>
+<rect x="32" y="388" width="936" height="40" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="414.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">这就是 Amdahl 定律：不能并行的部分，决定了最快能多快</text>
+</svg>

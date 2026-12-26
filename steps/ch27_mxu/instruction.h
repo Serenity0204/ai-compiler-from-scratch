@@ -60,6 +60,8 @@ inline PackedInstr pack(const Instr& in) {
     put_field(p, 14, 16, 16, in.row_bytes, "row_bytes");
   }
   check(in.op != Opcode::VecAvgPool || in.kernel <= 15, "the sum of such a large window does not fit into 16 bits");
+  check(in.op != Opcode::VecLayerNorm || in.out_c <= 256, "the chip has no room for the constants of so many channels");
+  check((in.op != Opcode::VecLayerNorm && in.op != Opcode::VecSoftmax) || in.out_w == 1, "a row must be one pixel");
   if (in.op == Opcode::Conv) {
     // The image is cut into strips of whole rows. The division is done here: the chip has no divider for it.
     check(in.out_w <= kStripPixels, "a row of the result is too wide for the accumulator");

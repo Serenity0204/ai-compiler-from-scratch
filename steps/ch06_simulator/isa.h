@@ -23,6 +23,7 @@ struct HwConfig {
   int dma_startup = 32;        // fixed cost of every DMA transfer
   int mxu_startup = 32;        // filling and draining the systolic array
   int vpu_startup = 8;
+  bool measured = false;       // use the costs that were measured on the circuit, see chapter 31
 };
 
 enum Engine { DMA = 0, MXU = 1, VPU = 2 };

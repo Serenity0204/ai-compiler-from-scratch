@@ -5,7 +5,9 @@
 //                                                             scratchpad
 module tinynpu #(
     parameter int QUEUE = 4,
-    parameter int BANKS = 4
+    parameter int BANKS = 4,
+    parameter bit NONLINEAR = 1,  // chapter 31: lookup, softmax and LayerNorm
+    parameter int LANES = 4       // ... so many numbers per cycle
 ) (
     input  logic        clk,
     input  logic        rst,
@@ -114,11 +116,42 @@ module tinynpu #(
       .req_valid(req_valid[2:0]), .req_ready(req_ready[2:0]), .req_write(req_write[2:0]), .req_addr(req_addr[2:0]),
       .req_len(req_len[2:0]), .req_data(req_data[2:0]), .rsp_valid(rsp_valid[2:0]), .rsp_data(rsp_data[2:0])
   );
+
+  // Two circuits work for the third queue, one at a time. They share its three ports, so an answer
+  // must go only to the one that is working.
+  logic              for_nonlinear, vpu_ready, vpu_done, nonlinear_ready, nonlinear_done;
+  logic [2:0]        v_valid, v_write;
+  logic [2:0][ 15:0] v_addr;
+  logic [2:0][  4:0] v_len;
+  logic [2:0][127:0] v_data;
+  logic [1:0]        n_valid, n_write;
+  logic [1:0][ 15:0] n_addr;
+  logic [1:0][  4:0] n_len;
+  logic [1:0][127:0] n_data;
+  assign for_nonlinear  = go[2][0][7:0] >= 8'd7;  // Opcode in isa.h
+  assign go_ready[2]    = vpu_ready && nonlinear_ready;
+  assign done[2]        = vpu_done || nonlinear_done;
+  assign req_valid[5:3] = v_valid | {n_valid[1], 1'b0, n_valid[0]};
+  assign req_write[5:3] = 3'b100;
+  assign req_addr[5:3]  = nonlinear_ready ? v_addr : {n_addr[1], 16'd0, n_addr[0]};
+  assign req_len[5:3]   = nonlinear_ready ? v_len : {n_len[1], 5'd0, n_len[0]};
+  assign req_data[5:3]  = nonlinear_ready ? v_data : {n_data[1], 256'd0};
+
   vpu vector_unit (
-      .clk, .rst, .in_valid(go_valid[2]), .in_ready(go_ready[2]), .in(go[2]), .done(done[2]),
-      .req_valid(req_valid[5:3]), .req_ready(req_ready[5:3]), .req_write(req_write[5:3]), .req_addr(req_addr[5:3]),
-      .req_len(req_len[5:3]), .req_data(req_data[5:3]), .rsp_valid(rsp_valid[5:3]), .rsp_data(rsp_data[5:3])
+      .clk, .rst, .in_valid(go_valid[2] && nonlinear_ready && !for_nonlinear), .in_ready(vpu_ready), .in(go[2]), .done(vpu_done),
+      .req_valid(v_valid), .req_ready(req_ready[5:3]), .req_write(v_write), .req_addr(v_addr),
+      .req_len(v_len), .req_data(v_data), .rsp_valid(rsp_valid[5:3] & {3{nonlinear_ready}}), .rsp_data(rsp_data[5:3])
   );
+  if (NONLINEAR) begin : g_nonlinear
+    nonlinear #(.LANES(LANES)) nonlinear_unit (
+        .clk, .rst, .in_valid(go_valid[2] && vpu_ready && for_nonlinear), .in_ready(nonlinear_ready), .in(go[2]), .done(nonlinear_done),
+        .req_valid(n_valid), .req_ready({req_ready[5], req_ready[3]}), .req_write(n_write), .req_addr(n_addr),
+        .req_len(n_len), .req_data(n_data), .rsp_valid({1'b0, rsp_valid[3] && !nonlinear_ready}), .rsp_data({128'd0, rsp_data[3]})
+    );
+  end else begin : g_without
+    assign {nonlinear_ready, nonlinear_done} = 2'b10;
+    assign {n_valid, n_write, n_addr, n_len, n_data} = '0;
+  end
 
   logic        dma_ar_valid, dma_ar_ready, dma_r_ready, dma_error;
   logic [31:0] dma_ar_addr;

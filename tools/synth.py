@@ -38,6 +38,7 @@ def synthesize(top, params=(), netlist=None):
         commands.append("chparam " + " ".join("-set " + p.replace("=", " ") for p in params) + " " + top)
     commands += [
         f"hierarchy -check -top {top}",
+        f"rename -top {top}",  # with parameters, the module has a long name now
         "proc",
         "select -assert-none t:$dlatch t:$adlatch t:$dlatchsr",  # a latch is always a mistake here
         f"synth -top {top}",
@@ -45,8 +46,7 @@ def synthesize(top, params=(), netlist=None):
         "stat",
     ]
     if netlist:
-        # The parameters are part of the module's name now; give it back its own name.
-        commands += [f"rename -top {top}", "write_verilog -noattr netlist.v"]
+        commands.append("write_verilog -noattr netlist.v")
     commands += ["flatten", "delete t:$_*", "write_verilog -noattr memories.v"]  # only the memory blocks are left
     # The YoWASP version sees only the current folder, so everything it needs is copied there.
     with tempfile.TemporaryDirectory() as work:

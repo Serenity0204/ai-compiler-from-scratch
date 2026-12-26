@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="418" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">同一块内存，三种用法</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">每条 lane 有 64 行，每行 16 个字节</text>
+<text x="40" y="128" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">lookup（GELU）</text>
+<text x="40" y="154" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">256 个 int8</text>
+<rect x="260" y="106" width="320" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="260" y="106" width="80.0" height="50" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="300.0" y="138" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">16 行</text>
+<text x="604" y="138" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">每行 16 个答案，只用 16 行</text>
+<text x="40" y="212" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">softmax</text>
+<text x="40" y="238" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">256 个 int32</text>
+<rect x="260" y="190" width="320" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="260" y="190" width="320.0" height="50" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="420.0" y="222" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">64 行</text>
+<text x="604" y="222" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">每行 4 个 exp，刚好用满</text>
+<text x="40" y="296" font-size="18" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">LayerNorm</text>
+<text x="40" y="322" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">每个通道 4 个 int32</text>
+<rect x="260" y="274" width="320" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="260" y="274" width="120.0" height="50" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="320.0" y="306" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">24 行</text>
+<text x="604" y="306" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">96 个通道 ÷ 4 条 lane = 24 行</text>
+<rect x="32" y="356" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="385.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">前两种：每条 lane 都放一份完整的表。LayerNorm：每条 lane 放不同的通道</text>
+</svg>
