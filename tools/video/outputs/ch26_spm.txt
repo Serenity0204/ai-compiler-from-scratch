@@ -1,0 +1,33 @@
+== 1. Where is a byte? ==
+  address   line  bank  row  place
+        0      0     0    0      0
+       16      1     1    0      0
+       53      3     3    0      5
+       64      4     0    1      0
+    32767   2047     3  511     15
+
+== 2. Sixteen bytes that start in the middle of a line ==
+  read 16 bytes at 53: 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68
+  read  4 bytes at 53: 53 54 55 56
+  3 cycles for two requests: one each, and the last answer comes one cycle later
+
+== 3. Two streams that want the same bank ==
+  cycle          0     1     2     3     4     5     6
+  A: bank        0     1     2     3     0     1     .
+  B: bank       0!     0     1     2     3     0     1
+  (! = has to wait)
+
+== 4. Everybody wants bank 0: the longest wait of every port ==
+  port                       0     1     2     3     4     5     6
+  port 0 always first        0   100   200   300   400   500   600
+  taking turns               6     6     6     6     6     6     6
+
+== 5. How many banks? ==
+  banks   requests   cycles   requests per cycle
+    2          1792      899               1.99
+    4          1792      455               3.94
+    8          1792      389               4.61
+
+== 6. Random requests, compared with an array in C++ ==
+  214171 requests, 100621 of them across two banks
+  142854 answers, 0 different; the longest wait was 6 cycles

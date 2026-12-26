@@ -1,0 +1,37 @@
+== 1. Wires only: ReLU ==
+  x =    5  ->  y =   5
+  x =   -3  ->  y =   0
+  x =  127  ->  y = 127
+  x = -128  ->  y =   0
+  x =    0  ->  y =   0
+
+== 2. A register: counting ==
+  cycle          0     1     2     3     4     5     6
+  enable         1     1     0     0     1     1     1
+  count          0     1     2     2     2     3     4
+
+== 3. All registers change together: swapping ==
+  cycle          0     1     2     3
+  a              3     7     3     7
+  b              7     3     7     3
+
+== 4. valid and ready: a fast sender, a slow receiver ==
+  cycle          0     1     2     3     4     5     6     7     8
+  in_data        1     2     3     3     4     4     4     5     5
+  in_ready       1     1     0     1     0     0     1     0     0
+  out_data       .     1     1     2     2     2     3     3     3
+  out_ready      0     0     1     0     0     1     0     0     1
+  sent         yes   yes     .   yes     .     .   yes     .     .
+  received       .     .     1     .     .     2     .     .     3
+
+== 5. A pipeline: requantize, by hand ==
+   1000 x 93 =   93000   + 512 =   93512   >> 10 =   91   in [-128, 127]: 91
+   2000 x 93 =  186000   + 512 =  186512   >> 10 =  182   in [-128, 127]: 127
+  -1000 x 93 =  -93000   + 512 =  -92488   >> 10 =  -91   in [0, 127]: 0
+  cycle          0     1     2     3     4     5     6
+  acc         1000  2000 -1000     .     .     .     .
+  out            .     .     .    91   127     0     .
+
+== 6. One million random numbers: the circuit against quant_math.h ==
+  1000000 results, 0 different
+  1000003 clock cycles: one result per cycle, and 3 cycles until the first one

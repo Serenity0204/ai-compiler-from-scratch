@@ -102,8 +102,8 @@ async function main() {
       const browser = w ? await launch() : first;
       const p = w ? (await open(browser, port)).page : page;
       const a = Math.floor(total * w / WORKERS), b = Math.floor(total * (w + 1) / WORKERS);
-      const enc = await run(['-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'fast', '-crf', '21',
-        '-tune', 'animation', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-g', FPS * 4, '-threads', '1', path.join(OUT, `part${w}.mp4`)]);
+      const enc = await run(['-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20',
+        '-tune', 'animation', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-g', FPS * 10, '-threads', '1', path.join(OUT, `part${w}.mp4`)]);
       let shot = null;
       for (let f = a; f < b; f++) {
         if (await p.evaluate(x => seek(x), f / FPS) || !shot) { shot = await p.screenshot({ type: 'jpeg', quality: 95 }); drawn++; }

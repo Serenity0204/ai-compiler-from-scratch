@@ -1,0 +1,36 @@
+== 1. One processing element ==
+  weight 5: sum_out = sum_in + x_in * 5, one cycle later
+  cycle          0     1     2     3
+  x_in           1     3    -2     0
+  sum_in         0    10   100     0
+  x_out          .     1     3    -2
+  sum_out        .     5    25    90
+
+== 2. Four of them, connected by hand ==
+  weights 5 7   vectors [1, 2] and [3, 4]
+          6 8
+  cycle          0     1     2     3     4
+  x in 0,0       1     3     .     .     .
+  x in 0,1       .     1     3     .     .
+  x in 1,0       .     2     4     .     .
+  x in 1,1       .     .     2     4     .
+  out 0          .     .    17    39     .
+  out 1          .     .     .    23    53
+
+== 3. The same with systolic_array.sv, 2x2 ==
+  [1, 2] -> [17, 23]
+  [3, 4] -> [39, 53]
+  7 cycles: 2 for the weights, 2 vectors, 3 through the array
+
+== 4. 16x16: how often do the weights change? ==
+  vectors per     cycles   vectors went in   multiplications
+  set of weights           during            per cycle
+        1           352         5.7%              14.5
+        4           355        22.5%              57.7
+       16           367        87.2%             223.2
+       64          1327        96.5%             246.9
+      196          3967        98.8%             253.0
+  compared with a loop in C++: 89920 sums, 0 different
+
+== 5. How many bits does a sum need? ==
+  16 x (-128) x (-128) = 262144, a 20-bit register holds up to 524287
