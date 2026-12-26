@@ -191,7 +191,7 @@ def main():
                 rows += f'<li><a href="{step}/"><b>{number}</b><span><strong>{html.escape(title)}{length}</strong>{html.escape(got)}</span></a></li>'
         cards.append(f'<section><h2>{part}</h2><ol class="chapters">{rows}</ol></section>')
     home = f"""<div class="home"><h1>从零用 C++ 写一个 AI 编译器</h1>
-<p class="lead">把 PyTorch 模型一步步变成加速器指令，再真正跑起来。只用基础 C++ 语法与 STL，每一步都有讲解影片、插图、手算例子和可以执行的代码。</p>
+<p class="lead">把 PyTorch 模型一步步变成加速器指令，再真正跑起来。只用基础 C++ 语法与 STL，最后用 SystemVerilog 把芯片也做出来。每一步都有插图、手算例子和可以执行的代码，第 00 到 23 章还有讲解影片。</p>
 <p class="actions"><a class="button" href="ch00_overview/">从第 00 章开始</a><a href="{REPO}">GitHub 上的源代码</a></p>
 <a class="figure" href="ch00_overview/images/ch00_journey.svg"><img alt="一个模型从 PyTorch 到芯片的旅程" src="ch00_overview/images/ch00_journey.svg"></a>
 {"".join(cards)}</div>"""

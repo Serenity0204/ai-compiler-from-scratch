@@ -116,6 +116,19 @@ AI 编译器的策略就是：**把所有能提前想好的事，都搬到编译
 | 22 | [LLM 量化](../ch22_llm_quant/README.md) | 大模型的 int8 为什么会坏掉，怎么修好 |
 | 23 | [性能分析与总结](../ch23_llm_performance/README.md) | 速度被什么限制，roofline 怎么看 |
 
+最后是**硬件篇**，用 SystemVerilog 把模拟器里的那颗芯片做成真的可以合成的电路，编译器产生的程序不用改就能在上面跑：
+
+| 章 | 主题 | 学完你能说出 |
+|---|---|---|
+| 24 | [从 C++ 到硬件](../ch24_rtl_basics/README.md) | 时钟、寄存器、流水线、ready／valid |
+| 25 | [Systolic array](../ch25_systolic/README.md) | 数据为什么要斜着送进阵列 |
+| 26 | [SPM](../ch26_spm/README.md) | 很多人同时要用内存时怎么排队 |
+| 27 | [完整的 MXU](../ch27_mxu/README.md) | 七层循环怎么变成电路 |
+| 28 | [DMA 与 AXI4](../ch28_dma_axi/README.md) | 芯片怎么和 DRAM 说话 |
+| 29 | [VPU](../ch29_vpu/README.md) | 四种指令怎么共用一条路 |
+| 30 | [整颗芯片](../ch30_chip/README.md) | 三个引擎怎么一起工作 |
+| 31 | [在电路上跑 GPT](../ch31_rtl_gpt/README.md) | 公式和真的电路差多少 |
+
 每一章都有：概念、插图、代码讲解、一个可以跑的 demo、常见错误、练习与答案。
 
 ---
