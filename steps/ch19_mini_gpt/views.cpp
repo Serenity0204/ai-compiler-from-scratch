@@ -48,8 +48,9 @@ static int64_t row_stride(const Value& v) { return v.view_stride != 0 ? v.view_s
 void assign_views(Graph& g) {
   for (Value& v : g.values) {  // forget the result of an earlier call
     v.view_of = -1;
-    v.view_offset = v.view_stride = 0;
+    v.view_offset = v.view_stride = v.view_step = 0;
   }
+  place_appends(g);  // chapter 20
   // Backwards: the place of a Concat's result must be known before its inputs are placed in it.
   for (size_t i = g.nodes.size(); i-- > 0;) {
     const Node& n = g.nodes[i];
@@ -77,6 +78,7 @@ void assign_views(Graph& g) {
     part.view_of = whole.view_of >= 0 ? whole.view_of : n.inputs[0];
     part.view_offset = whole.view_offset + n.attrs.begin * (n.attrs.axis == 1 ? stride : 1);
     part.view_stride = static_cast<int>(stride);
+    part.view_step = whole.view_step;
   }
 }
 

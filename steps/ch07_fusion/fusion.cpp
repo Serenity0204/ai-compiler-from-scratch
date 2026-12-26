@@ -20,8 +20,10 @@ static bool can_follow(OpKind op) {
          op == OpKind::CausalSoftmax || op == OpKind::Gelu;
 }
 
-// Slice and Concat (chapter 19) only describe where data is: there is nothing to run.
-static bool is_view_op(OpKind op) { return op == OpKind::Slice || op == OpKind::Concat; }
+// Slice, Concat and Append (chapters 19 and 20) only describe where data is: nothing to run.
+static bool is_view_op(OpKind op) {
+  return op == OpKind::Slice || op == OpKind::Concat || op == OpKind::Append;
+}
 
 std::vector<Group> fuse_ops(const Graph& g, bool enable) {
   std::vector<Group> groups;

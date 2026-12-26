@@ -23,7 +23,9 @@ static void test_matmul() {
   expect(y.shape == Shape{1, 2, 2} && y.f32 == std::vector<float>{2, 1, 5, 2.5f}, "alpha * a * b^T");
   int c = g.add_input("c", {1, 2, 4});
   expect_error([&] { g.add_node(OpKind::MatMul, "bad", {a, c}); }, "last dimension differs");
-  expect_error([&] { g.add_node(OpKind::CausalSoftmax, "bad", {a}); }, "square matrix");
+  // More columns than rows is fine since chapter 20 (new tokens x all tokens). The opposite is not.
+  int tall = g.add_input("tall", {1, 3, 2});
+  expect_error([&] { g.add_node(OpKind::CausalSoftmax, "bad", {tall}); }, "rows <= columns");
 }
 
 static void test_integer_softmax() {

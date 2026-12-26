@@ -341,4 +341,4 @@ How well heard to t
 
 > **面试时可以这样说**：「我的编译器可以把一个 GPT-2 架构的模型，从图编译到 int8 指令。多头的 split 和 concat 用零拷贝的 view 实现，内存规划因此要支持多个生产者写入同一块 buffer，量化也要统一它们的 scale。我写了一个 pass，利用 softmax 每行和为 1，把 V 的 bias 移到 attention 之后，再配合 CSE 与转置规则，让所有 Transpose 消失。int8 的 loss 只比 float 高不到 0.01，并且逐位符合参考解释器。」
 
-上一章：[第 18 章　整数的非线性运算](../ch18_nonlinear/README.md)　｜　下一章：第 20 章　KV cache（正在写）
+上一章：[第 18 章　整数的非线性运算](../ch18_nonlinear/README.md)　｜　下一章：[第 20 章　KV cache](../ch20_kv_cache/README.md)

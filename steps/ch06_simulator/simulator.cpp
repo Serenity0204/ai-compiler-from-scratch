@@ -37,8 +37,10 @@ void Simulator::execute(const Instr& in) {
 }
 
 void Simulator::exec_dma(const Instr& in) {
+  int64_t moved = int64_t{position_} * in.dram_step;
+  check(moved <= in.dram_span, "this position does not exist in: " + to_string(in));
   for (int r = 0; r < in.rows; r++) {
-    int64_t dram_at = in.dram + int64_t{r} * in.dram_stride;
+    int64_t dram_at = in.dram + moved + int64_t{r} * in.dram_stride;
     int64_t spm_at = int64_t{r} * in.row_bytes;
     if (in.op == Opcode::DmaLoad) {
       std::memcpy(&spm_[in.dst + spm_at], &dram_[dram_at], in.row_bytes);
@@ -101,9 +103,10 @@ void Simulator::exec_vector(const Instr& in) {
   if (in.op == Opcode::VecSoftmax) {
     int32_t table[kExpTableSize];
     std::memcpy(table, &spm_[in.params], sizeof table);
+    check(in.valid + position_ + in.out_h - 1 <= in.out_c, "softmax: the text is too long");
     for (int row = 0; row < in.out_h; row++) {
       int64_t at = int64_t{row} * in.out_c;
-      softmax_row_i8(a + at, in.out_c, in.valid + row, table, out + at);
+      softmax_row_i8(a + at, in.out_c, in.valid + position_ + row, table, out + at);
     }
     return;
   }
@@ -178,7 +181,9 @@ SimStats simulate_timing(const HwConfig& hw, const std::vector<Instr>& program) 
   return s;
 }
 
-SimStats Simulator::run(const std::vector<Instr>& program) {
+SimStats Simulator::run(const std::vector<Instr>& program, int position) {
+  check(position >= 0, "the position must not be negative");
+  position_ = position;
   for (const Instr& in : program) execute(in);
   return simulate_timing(hw_, program);
 }

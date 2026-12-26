@@ -44,7 +44,9 @@ std::map<int, float> calibrate(const Graph& g, const std::vector<Tensor>& sample
   check(!samples.empty(), "calibrate: need at least one sample");
   std::map<int, float> max_abs;
   for (const Tensor& sample : samples) {
-    std::map<int, Tensor> all = run_graph_all(g, {sample});
+    std::vector<Tensor> inputs = {sample};
+    for (size_t i = 1; i < g.inputs.size(); i++) inputs.push_back(make_tensor(DType::F32, g.values[g.inputs[i]].shape));
+    std::map<int, Tensor> all = run_graph_all(g, inputs);
     for (const auto& entry : all) {
       float& m = max_abs[entry.first];  // starts at 0
       for (float v : entry.second.f32) m = std::max(m, std::fabs(v));
@@ -59,7 +61,8 @@ bool npu_supports(OpKind op) {
   return op == OpKind::Conv2D || op == OpKind::Gemm || op == OpKind::Relu ||
          op == OpKind::MaxPool || op == OpKind::AvgPool || op == OpKind::Add ||
          op == OpKind::MatMul || op == OpKind::CausalSoftmax || op == OpKind::Gelu ||
-         op == OpKind::LayerNorm || op == OpKind::Slice || op == OpKind::Concat;
+         op == OpKind::LayerNorm || op == OpKind::Slice || op == OpKind::Concat ||
+         op == OpKind::Append;
 }
 
 static float scale_for(float max_abs) {
@@ -82,6 +85,8 @@ static std::map<int, float> choose_scales(const Graph& g, const std::map<int, fl
   }
 
   for (const Node& n : g.nodes) {
+    // A cache holds rows of earlier runs and new ones: all of them need the same scale.
+    if (n.op == OpKind::Append) scale[n.inputs[0]] = scale[n.output] = scale[n.inputs[1]];
     // If the only user is a Relu, negative values will be thrown away. Do not spend
     // int8 range on them: adopt the range measured *after* the Relu.
     std::vector<int> users = g.users_of(n.output);
@@ -141,7 +146,16 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
   std::map<int, int> as_f32;  // old value id -> id of its f32 version in q
   std::map<int, int> as_i8;   // old value id -> id of its int8 version in q
 
-  for (int id : g.inputs) as_f32[id] = q.add_input(g.values[id].name, g.values[id].shape);
+  for (int id : g.inputs) {
+    int input = q.add_input(g.values[id].name, g.values[id].shape);
+    if (g.is_cache(id)) {  // stays on the accelerator, so it never becomes f32
+      q.values[input].dtype = DType::I8;
+      q.values[input].scale = scale.at(id);
+      as_i8[id] = input;
+    } else {
+      as_f32[id] = input;
+    }
+  }
 
   // Fetch a value in the wanted type, inserting a conversion the first time it is needed.
   auto get_f32 = [&](int id) {
@@ -216,7 +230,7 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
       table.i32 = make_exp_table(s_in);
       qn.inputs.push_back(q.add_constant(n.name + ".exp_table", table));
     }
-    if (n.op == OpKind::Concat) {
+    if (n.op == OpKind::Concat || n.op == OpKind::Append) {
       for (size_t i = 1; i < n.inputs.size(); i++) qn.inputs[i] = get_i8(n.inputs[i]);
     }
     if (n.op == OpKind::Gelu) {
@@ -253,7 +267,11 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
     q.values[as_i8[n.output]].scale = s_out;
   }
 
-  for (int id : g.outputs) q.outputs.push_back(get_f32(id));
+  for (int id : g.outputs) {
+    int p = g.producer_of(id);
+    bool cache = p >= 0 && g.nodes[p].op == OpKind::Append;
+    q.outputs.push_back(cache ? as_i8.at(id) : get_f32(id));
+  }
   verify(q);
   return q;
 }

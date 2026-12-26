@@ -36,6 +36,10 @@ struct Program {
   int64_t output_addr = 0;     // where the int8 result appears
   Shape output_shape;          // its shape
   std::vector<HostStep> post;  // starts with Dequantize
+
+  // Chapter 20: programs with a KV cache can start at the positions 0..max_position. A program that
+  // only fills the cache has no output: output_shape is empty.
+  int max_position = 0;
 };
 
 // The *.tnpu binary file format.

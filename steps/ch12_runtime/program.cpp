@@ -30,13 +30,13 @@ static std::vector<int*> hw_fields(HwConfig& h) {
 
 static std::vector<int32_t*> instr_fields(Instr& i) {  // everything except the opcode
   return {&i.wait[0], &i.wait[1], &i.wait[2], &i.dram, &i.src, &i.src2, &i.params, &i.dst,
-          &i.rows, &i.row_bytes, &i.dram_stride, &i.in_h, &i.in_w, &i.in_c, &i.out_h, &i.out_w,
+          &i.rows, &i.row_bytes, &i.dram_stride, &i.dram_step, &i.dram_span, &i.in_h, &i.in_w, &i.in_c, &i.out_h, &i.out_w,
           &i.out_c, &i.kernel, &i.stride, &i.pad_top, &i.pad_left, &i.clamp_min, &i.clamp_max,
           &i.mult_a, &i.mult_b, &i.shift, &i.valid, &i.tag};
 }
 
 static const char kMagic[4] = {'T', 'N', 'P', 'U'};
-static const int32_t kVersion = 2;  // 2: the new instructions of chapter 18, and their field `valid`
+static const int32_t kVersion = 3;  // 2: the instructions of chapter 18. 3: the KV cache of chapter 20
 
 // ---------------------------------------------------------------- writing
 
@@ -90,6 +90,7 @@ void save_program(const Program& p, const std::string& path) {
   w.i64(p.output_addr);
   w.ints(p.output_shape);
   w.steps(p.post);
+  w.i32(p.max_position);
   check(w.ok(), "error while writing " + path);
 }
 
@@ -171,6 +172,7 @@ Program load_program(const std::string& path) {
   p.output_addr = r.i64();
   p.output_shape = r.ints();
   p.post = r.steps();
+  p.max_position = r.i32();
   return p;
 }
 

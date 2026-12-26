@@ -29,27 +29,35 @@ static int64_t checked_dram_size(const Program& p) {
   return p.dram_bytes;
 }
 
-Session::Session(const Program& program)
-    : program_(program), device_(program.hw, checked_dram_size(program)) {
-  check_races(program_.instrs);
-  device_.write_dram(0, program_.constants.data(), static_cast<int64_t>(program_.constants.size()));
+Session::Session(const std::vector<Program>& programs)
+    : programs_(programs), device_(programs.at(0).hw, checked_dram_size(programs.at(0))) {
+  const Program& first = programs_[0];
+  for (const Program& p : programs_) {
+    check(p.dram_bytes == first.dram_bytes && (&p == &first || p.constants.empty()),
+          "these programs were not compiled together");
+    check_races(p.instrs);
+  }
+  device_.write_dram(0, first.constants.data(), static_cast<int64_t>(first.constants.size()));
 }
 
-Tensor Session::run(const Tensor& input) {
-  check(input.dtype == DType::F32 && input.shape == program_.input_shape,
-        "expected an f32 input of shape " + shape_str(program_.input_shape) + ", got " +
+Tensor Session::run(int which, const Tensor& input, int position) {
+  const Program& program = programs_.at(static_cast<size_t>(which));
+  check(position >= 0 && position <= program.max_position, "there is no room at position " + std::to_string(position));
+  check(input.dtype == DType::F32 && input.shape == program.input_shape,
+        "expected an f32 input of shape " + shape_str(program.input_shape) + ", got " +
             shape_str(input.shape));
   Tensor x = input;
-  for (const HostStep& s : program_.pre) x = run_host_step(s, x);
+  for (const HostStep& s : program.pre) x = run_host_step(s, x);
   check(x.dtype == DType::I8, "the accelerator input must be int8");
-  device_.write_dram(program_.input_addr, x.i8.data(), x.size());
+  device_.write_dram(program.input_addr, x.i8.data(), x.size());
 
-  stats_ = device_.run(program_.instrs);
+  stats_ = device_.run(program.instrs, position);
+  if (program.output_shape.empty()) return {};  // it only filled the cache
 
-  raw_output_ = make_tensor(DType::I8, program_.output_shape);
-  device_.read_dram(program_.output_addr, raw_output_.i8.data(), raw_output_.size());
+  raw_output_ = make_tensor(DType::I8, program.output_shape);
+  device_.read_dram(program.output_addr, raw_output_.i8.data(), raw_output_.size());
   Tensor y = raw_output_;
-  for (const HostStep& s : program_.post) y = run_host_step(s, y);
+  for (const HostStep& s : program.post) y = run_host_step(s, y);
   return y;
 }
 

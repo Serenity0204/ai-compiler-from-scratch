@@ -41,13 +41,16 @@ static Tensor matmul_i8(const Tensor& a, const Tensor& b, const Tensor* bias, co
   return out;
 }
 
-// Row t may only look at the columns 0..t. Everything after it is the future.
-static Tensor causal_softmax_f32(const Tensor& x) {
+// Row t may only look at the columns 0..t. Everything after it is the future. With a cache
+// (chapter 20) the first row is token number `position` of the text, not token 0.
+static Tensor causal_softmax_f32(const Tensor& x, int position) {
   Tensor out = make_tensor(DType::F32, x.shape);
   int rows = x.shape[1], cols = x.shape[2];
-  for (int t = 0; t < rows; t++) {
-    const float* in = &x.f32[int64_t{t} * cols];
-    float* p = &out.f32[int64_t{t} * cols];
+  check(position + rows <= cols, "CausalSoftmax: the text is too long");
+  for (int row = 0; row < rows; row++) {
+    const float* in = &x.f32[int64_t{row} * cols];
+    float* p = &out.f32[int64_t{row} * cols];
+    int t = position + row;
     float biggest = *std::max_element(in, in + t + 1);
     float sum = 0.0f;
     for (int s = 0; s <= t; s++) {
@@ -59,12 +62,13 @@ static Tensor causal_softmax_f32(const Tensor& x) {
   return out;
 }
 
-static Tensor causal_softmax_i8(const Tensor& x, const Tensor& exp_table) {
+static Tensor causal_softmax_i8(const Tensor& x, const Tensor& exp_table, int position) {
   Tensor out = make_tensor(DType::I8, x.shape);
   int rows = x.shape[1], cols = x.shape[2];
-  for (int t = 0; t < rows; t++) {
-    int64_t at = int64_t{t} * cols;
-    softmax_row_i8(&x.i8[at], cols, t + 1, exp_table.i32.data(), &out.i8[at]);
+  check(position + rows <= cols, "CausalSoftmax: the text is too long");
+  for (int row = 0; row < rows; row++) {
+    int64_t at = int64_t{row} * cols;
+    softmax_row_i8(&x.i8[at], cols, position + row + 1, exp_table.i32.data(), &out.i8[at]);
   }
   return out;
 }
@@ -78,7 +82,7 @@ Tensor eval_attention_node(const Graph& g, const Node& n, const std::vector<cons
                      : matmul_f32(*in[0], *in[1], bias, n.attrs.alpha, out_shape);
   }
   check(n.op == OpKind::CausalSoftmax, std::string("not an attention op: ") + op_name(n.op));
-  return quantized ? causal_softmax_i8(*in[0], *in[1]) : causal_softmax_f32(*in[0]);
+  return quantized ? causal_softmax_i8(*in[0], *in[1], g.position) : causal_softmax_f32(*in[0], g.position);
 }
 
 }  // namespace tnpu

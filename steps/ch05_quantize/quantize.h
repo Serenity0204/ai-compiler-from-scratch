@@ -9,6 +9,7 @@
 namespace tnpu {
 
 // Largest absolute value each activation reaches on the calibration inputs, by value id.
+// A sample is the first graph input. Caches (chapter 20) are empty at the beginning.
 std::map<int, float> calibrate(const Graph& g, const std::vector<Tensor>& samples);
 
 // Returns a new graph in which every op the accelerator supports works on int8.

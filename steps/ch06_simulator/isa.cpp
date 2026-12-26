@@ -114,6 +114,7 @@ std::string to_string(const Instr& in) {
                     in.stride);
   }
   std::string s = buf;
+  if (in.dram_step > 0) s += "  +" + std::to_string(in.dram_step) + "B per position";
   for (int e = 0; e < kNumEngines; e++) {
     if (in.wait[e] > 0) s += std::string("  wait(") + engine_name(e) + ">=" + std::to_string(in.wait[e]) + ")";
   }
@@ -133,7 +134,8 @@ std::vector<MemRange> memory_accesses(const Instr& in) {
     case Opcode::DmaStore: {
       bool load = in.op == Opcode::DmaLoad;
       // For strided copies this is the bounding range: conservative, but always safe.
-      int64_t dram_end = in.dram + int64_t{in.rows - 1} * in.dram_stride + in.row_bytes;
+      // The position is only known at run time: assume that every position is possible.
+      int64_t dram_end = in.dram + int64_t{in.rows - 1} * in.dram_stride + in.row_bytes + in.dram_span;
       r.push_back({false, !load, in.dram, dram_end});
       spm(load, load ? in.dst : in.src, int64_t{in.rows} * in.row_bytes);
       break;

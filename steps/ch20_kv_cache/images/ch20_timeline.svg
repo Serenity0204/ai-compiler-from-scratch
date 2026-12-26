@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="438" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">从提示到回答</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">提示有 40 个 token。前 39 个用 prefill，最后一个交给 decode</text>
+<rect x="40" y="130" width="150" height="78" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="115.0" y="166.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">token 0–15</text>
+<text x="115.0" y="186.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">position ＝ 0</text>
+<rect x="198" y="130" width="150" height="78" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="273.0" y="166.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">token 16–31</text>
+<text x="273.0" y="186.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">position ＝ 16</text>
+<rect x="356" y="130" width="150" height="78" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="431.0" y="166.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">token 32–38</text>
+<text x="431.0" y="186.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">position ＝ 32</text>
+<rect x="428" y="214" width="78" height="8" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="431" y="246" font-size="15" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">9 个空位，补 0</text>
+<rect x="524" y="130" width="104" height="78" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="576.0" y="166.12" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">token 39</text>
+<text x="576.0" y="186.12" font-size="12" fill="white" text-anchor="middle" xml:space="preserve">position ＝ 39</text>
+<path d="M577 208 L577 262" fill="none" stroke="#0E9F6E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="536" y="266" width="82" height="42" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="577.0" y="292.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">第 1 字</text>
+<rect x="636" y="130" width="104" height="78" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="688.0" y="166.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">token 40</text>
+<text x="688.0" y="186.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">position ＝ 40</text>
+<path d="M689 208 L689 262" fill="none" stroke="#0E9F6E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="648" y="266" width="82" height="42" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="689.0" y="292.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">第 2 字</text>
+<rect x="748" y="130" width="104" height="78" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="800.0" y="166.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">token 41</text>
+<text x="800.0" y="186.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">position ＝ 41</text>
+<path d="M801 208 L801 262" fill="none" stroke="#0E9F6E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="760" y="266" width="82" height="42" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="801.0" y="292.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">第 3 字</text>
+<rect x="860" y="130" width="104" height="78" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="912.0" y="166.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">token 42</text>
+<text x="912.0" y="186.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">position ＝ 42</text>
+<path d="M913 208 L913 262" fill="none" stroke="#0E9F6E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="872" y="266" width="82" height="42" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="913.0" y="292.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">第 4 字</text>
+<text x="272" y="116" font-size="18" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">prefill</text>
+<text x="747" y="116" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">decode</text>
+<rect x="32" y="340" width="936" height="74" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="370.5" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">补 0 的地方也会写进 cache（position 39 到 47），但 softmax 不会看到它们</text>
+<text x="500.0" y="395.5" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">之后 decode 会用真正的 K 和 V 盖过去</text>
+</svg>

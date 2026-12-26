@@ -22,7 +22,7 @@ static const OpNameEntry kOpNames[] = {
     {OpKind::Dequantize, "Dequantize"}, {OpKind::MatMul, "MatMul"},
     {OpKind::CausalSoftmax, "CausalSoftmax"}, {OpKind::Gelu, "Gelu"},
     {OpKind::LayerNorm, "LayerNorm"}, {OpKind::Slice, "Slice"},
-    {OpKind::Concat, "Concat"}};
+    {OpKind::Concat, "Concat"}, {OpKind::Append, "Append"}};
 
 const char* op_name(OpKind op) {
   for (const OpNameEntry& e : kOpNames) {
@@ -102,6 +102,14 @@ std::vector<int> Graph::users_of(int value) const {
 
 bool Graph::is_output(int value) const {
   return std::find(outputs.begin(), outputs.end(), value) != outputs.end();
+}
+
+bool Graph::is_cache(int value) const {
+  if (std::find(inputs.begin(), inputs.end(), value) == inputs.end()) return false;
+  for (const Node& n : nodes) {
+    if (n.op == OpKind::Append && n.inputs[0] == value) return true;
+  }
+  return false;
 }
 
 bool Graph::has_single_use(int value) const {
@@ -212,7 +220,7 @@ Shape infer_shape(const Graph& g, OpKind op, const std::vector<int>& inputs, con
     case OpKind::CausalSoftmax:
       // The int8 version has a second input: the table of exp() values.
       check(inputs.size() == 1 || inputs.size() == 2, where + "expects one input");
-      check(x.size() == 3 && x[0] == 1 && x[1] == x[2], where + "expects a square matrix [1, T, T]");
+      check(x.size() == 3 && x[0] == 1 && x[1] <= x[2], where + "expects [1, rows, columns], with rows <= columns");
       return x;
     case OpKind::Gelu:
       // The int8 version has a second input: the table with all 256 answers.
@@ -245,6 +253,15 @@ Shape infer_shape(const Graph& g, OpKind op, const std::vector<int>& inputs, con
         out[2] += s[2];
       }
       return out;
+    }
+    case OpKind::Append: {
+      check(inputs.size() == 2 && x.size() == 3 && x[0] == 1, where + "expects a cache and a new part");
+      check(a.axis == 1 || a.axis == 2, where + "axis must be 1 or 2");
+      Shape part = g.values[inputs[1]].shape;
+      check(part.size() == 3 && part[a.axis] <= x[a.axis], where + "the new part is too large: " + shape_str(part));
+      part[a.axis] = x[a.axis];
+      check(part == x, where + "does not match the new part " + shape_str(g.values[inputs[1]].shape));
+      return x;
     }
     case OpKind::Relu:
     case OpKind::Softmax:
@@ -312,6 +329,7 @@ std::string to_string(const Graph& g) {
       os << (n.attrs.axis == 1 ? " rows " : " features ") << n.attrs.begin << ".."
          << n.attrs.begin + n.attrs.length - 1;
     }
+    if (n.op == OpKind::Append) os << (n.attrs.axis == 1 ? " as rows" : " as columns");
     if (n.op == OpKind::MatMul && n.attrs.alpha != 1.0f) os << " alpha=" << n.attrs.alpha;
     os << " : " << dtype_name(out.dtype) << shape_str(out.shape);
     if (out.scale > 0) os << " scale=" << out.scale;

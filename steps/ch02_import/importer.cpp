@@ -141,6 +141,7 @@ void save_tgraph(const Graph& g, const std::string& path) {
     if (n.op == OpKind::BatchNorm || n.op == OpKind::LayerNorm) text << " eps=" << n.attrs.eps;
     if (n.op == OpKind::Transpose) text << " perm=" << join_ints(n.attrs.perm);
     if (n.op == OpKind::MatMul) text << " alpha=" << n.attrs.alpha;
+    if (n.op == OpKind::Append) text << " axis=" << n.attrs.axis;
     if (n.op == OpKind::Slice) {
       text << " axis=" << n.attrs.axis << " begin=" << n.attrs.begin << " length=" << n.attrs.length;
     }

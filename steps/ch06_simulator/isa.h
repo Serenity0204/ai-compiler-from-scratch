@@ -66,6 +66,10 @@ struct Instr {
   int32_t rows = 0;
   int32_t row_bytes = 0;
   int32_t dram_stride = 0;
+  // Chapter 20: the chip has a register `position`, set before every run. The DRAM address moves
+  // by position * dram_step, but never by more than dram_span.
+  int32_t dram_step = 0;
+  int32_t dram_span = 0;
 
   // Compute: tile shapes, always height x width x channels.
   int32_t in_h = 0, in_w = 0, in_c = 0;
@@ -77,7 +81,7 @@ struct Instr {
   int32_t clamp_min = -128, clamp_max = 127;  // clamp_min = 0 is a free Relu
   int32_t mult_a = 0, mult_b = 0, shift = 0;  // VecAdd, VecAvgPool (mult_a only)
 
-  // VecSoftmax: the first row uses `valid` inputs, and each following row uses one more.
+  // VecSoftmax: the first row uses `valid` inputs (+ position), and each following row one more.
   int32_t valid = 0;
 
   // Debug information, ignored by the hardware: which group the instruction came from.

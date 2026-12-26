@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">两个程序，共用一块 DRAM</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">prefill 负责读，decode 负责写</text>
+<rect x="32" y="92" width="330" height="190" rx="14" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="197" y="126" font-size="22" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">prefill</text>
+<text x="197" y="164" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">一次读 16 个 token</text>
+<text x="197" y="196" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">只把 cache 填满，不算分数</text>
+<text x="197" y="228" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">平均一个 token：4,156 周期</text>
+<rect x="32" y="306" width="330" height="190" rx="14" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="197" y="340" font-size="22" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">decode</text>
+<text x="197" y="378" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">一次一个 token</text>
+<text x="197" y="410" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">输出下一个字的分数</text>
+<text x="197" y="442" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">一个 token：66,167 周期</text>
+<rect x="560" y="92" width="408" height="404" rx="14" fill="white" stroke="#64748B" stroke-width="1.6"/>
+<text x="764" y="124" font-size="19" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">DRAM</text>
+<rect x="584" y="142" width="360" height="116" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="764.0" y="197.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">权重与表格</text>
+<text x="764.0" y="217.48" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">403,664 字节，只存一份</text>
+<rect x="584" y="270" width="360" height="104" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="764.0" y="319.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">KV cache</text>
+<text x="764.0" y="339.48" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">36,864 字节，每次执行之后都留着</text>
+<rect x="584" y="386" width="360" height="92" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="764.0" y="429.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">中间结果</text>
+<text x="764.0" y="449.48" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">9,216 字节，用完就可以盖掉</text>
+<path d="M560 190 L366 190" fill="none" stroke="#64748B" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m64748B)"/>
+<text x="462" y="180" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">读权重</text>
+<path d="M362 250 L440 250 L440 310 L580 310" fill="none" stroke="#B7860B" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#mB7860B)"/>
+<text x="505" y="300" font-size="15" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">写 K、V</text>
+<path d="M584 346 L470 346 L470 380 L366 380" fill="none" stroke="#B7860B" stroke-width="2.8" stroke-linejoin="round" marker-start="url(#mB7860B)" marker-end="url(#mB7860B)"/>
+<text x="462" y="404" font-size="15" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">读全部</text>
+<text x="462" y="426" font-size="15" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">写一格</text>
+<text x="500" y="532" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">权重存两份会多 40 万字节。编译器一起编译这两张图，相同的内容只放一次</text>
+</svg>

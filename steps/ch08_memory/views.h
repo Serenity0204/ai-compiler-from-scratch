@@ -13,4 +13,11 @@ void assign_views(Graph& g);
 // The value whose memory `value` lives in: itself, unless it is a view.
 int owner_of(const Graph& g, int value);
 
+// Chapter 20, implemented in ch20_kv_cache/append.cpp: the new part of every Append is computed
+// directly into the cache, at a place that depends on the position. Called by assign_views().
+void place_appends(Graph& g);
+
+// The largest position at which the new tokens still fit into the caches. 0 without caches.
+int max_position(const Graph& g);
+
 }  // namespace tnpu

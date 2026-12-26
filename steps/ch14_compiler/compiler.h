@@ -31,10 +31,15 @@ struct CompileResult {
   std::vector<MemBlock> blocks;      // activations in DRAM, offsets relative to the arena
   int64_t arena_bytes = 0;           // size of the activation arena
   int64_t arena_lower_bound = 0;
+  int64_t cache_bytes = 0;           // memory that survives from one run to the next (chapter 20)
 };
 
 // Back end: int8 graph -> program.
 CompileResult compile_int8_graph(const Graph& int8_graph, const CompileOptions& options);
+
+// Several graphs that work together, see chapter 20. Their programs share one DRAM: constants are
+// stored once, and caches with the same name are the same memory.
+std::vector<CompileResult> compile_int8_graphs(const std::vector<Graph>& graphs, const CompileOptions& options);
 
 // Everything: optimize, quantize, compile. `log` receives the optimization log if not null.
 CompileResult compile_model(Graph f32_graph, const std::vector<Tensor>& calibration,

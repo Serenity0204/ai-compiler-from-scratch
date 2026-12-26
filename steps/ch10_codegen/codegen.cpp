@@ -6,45 +6,51 @@
 
 namespace tnpu {
 
-std::vector<int8_t> layout_constants(const Graph& g, const std::vector<Group>& groups,
-                                     DramLayout& layout) {
-  std::vector<int8_t> bytes;
-  auto align = [&] { bytes.resize((bytes.size() + 15) / 16 * 16, 0); };
+int64_t ConstantPool::add(const void* data, int64_t size) {
+  const int8_t* begin = static_cast<const int8_t*>(data);
+  uint64_t hash = 14695981039346656037ull;  // FNV-1a
+  for (int64_t i = 0; i < size; i++) hash = (hash ^ static_cast<uint8_t>(begin[i])) * 1099511628211ull;
+  auto same_hash = by_hash_.equal_range(hash);
+  for (auto it = same_hash.first; it != same_hash.second; ++it) {
+    const Block& b = it->second;
+    if (b.size == size && std::memcmp(&bytes_[static_cast<size_t>(b.address)], data, static_cast<size_t>(size)) == 0) {
+      return b.address;
+    }
+  }
+  int64_t address = static_cast<int64_t>(bytes_.size());  // always a multiple of 16
+  bytes_.insert(bytes_.end(), begin, begin + size);
+  bytes_.resize((bytes_.size() + 15) / 16 * 16, 0);
+  by_hash_.insert({hash, {address, size}});
+  return address;
+}
 
+void layout_constants(const Graph& g, const std::vector<Group>& groups, DramLayout& layout, ConstantPool& pool) {
   for (const Group& group : groups) {
     for (int id : group.nodes) {
       const Node& n = g.nodes[id];
       if (n.op == OpKind::CausalSoftmax || n.op == OpKind::Gelu || n.op == OpKind::LayerNorm) {
         // Its parameters are a table that quantization has prepared.
         const Tensor& table = g.values[n.inputs[1]].data;
-        layout.params[id] = static_cast<int64_t>(bytes.size());
-        bytes.resize(bytes.size() + table.bytes());
         const void* data = table.dtype == DType::I8 ? static_cast<const void*>(table.i8.data()) : table.i32.data();
-        std::memcpy(&bytes[layout.params[id]], data, table.bytes());
-        align();
+        layout.params[id] = pool.add(data, table.bytes());
       }
       if (n.op != OpKind::Conv2D && n.op != OpKind::Gemm && n.op != OpKind::MatMul) continue;
       // Weights: [out_channels, ...], so one output channel is one contiguous piece.
       for (int input : {n.inputs[0], n.inputs[1]}) {
         if (!g.values[input].is_const || layout.value.count(input) > 0) continue;
         const Tensor& w = g.values[input].data;
-        layout.value[input] = static_cast<int64_t>(bytes.size());
-        bytes.insert(bytes.end(), w.i8.begin(), w.i8.end());
-        align();
+        layout.value[input] = pool.add(w.i8.data(), w.bytes());
       }
       // Table with 12 bytes per output channel.
-      layout.params[id] = static_cast<int64_t>(bytes.size());
+      std::vector<int32_t> table;
       for (size_t c = 0; c < n.attrs.mult.size(); c++) {
-        int32_t bias = n.inputs.size() > 2 ? g.values[n.inputs[2]].data.i32[c] : 0;
-        int32_t entry[3] = {bias, n.attrs.mult[c], n.attrs.shift[c]};
-        int8_t raw[12];
-        std::memcpy(raw, entry, 12);
-        bytes.insert(bytes.end(), raw, raw + 12);
+        table.push_back(n.inputs.size() > 2 ? g.values[n.inputs[2]].data.i32[c] : 0);
+        table.push_back(n.attrs.mult[c]);
+        table.push_back(n.attrs.shift[c]);
       }
-      align();
+      layout.params[id] = pool.add(table.data(), static_cast<int64_t>(table.size()) * 4);
     }
   }
-  return bytes;
 }
 
 std::vector<Instr> generate_group(const Graph& g, const Group& group, const TilingPlan& plan,
@@ -62,6 +68,12 @@ std::vector<Instr> generate_group(const Graph& g, const Group& group, const Tili
     const Value& v = g.values[value];
     int64_t row = v.view_stride != 0 ? v.view_stride : int64_t{full.w} * full.c;
     return static_cast<int32_t>(layout.value.at(owner_of(g, value)) + v.view_offset + r.h0 * row + r.c0);
+  };
+
+  // Chapter 20: new tokens go behind the ones that are already in the cache.
+  auto follow_position = [&](Instr& in, int value) {
+    in.dram_step = g.values[value].view_step;
+    in.dram_span = in.dram_step * max_position(g);
   };
 
   auto emit_load = [&](int buffer) {
@@ -83,6 +95,7 @@ std::vector<Instr> generate_group(const Graph& g, const Group& group, const Tili
       Hwc full = flat ? Hwc{1, 1, b.region.c1} : hwc_of(g.values[b.value].shape);
       in = dma_shape(true, full, b.region, g.values[b.value].view_stride);
       in.dram = dram_addr(b.value, full, b.region);
+      follow_position(in, b.value);
     }
     in.dst = spm_addr(buffer);
     code.push_back(in);
@@ -138,6 +151,7 @@ std::vector<Instr> generate_group(const Graph& g, const Group& group, const Tili
     Instr store = dma_shape(false, out_full, region, g.values[out_value].view_stride);
     store.src = spm_addr(chain_buffer);
     store.dram = dram_addr(out_value, out_full, region);
+    follow_position(store, out_value);
     code.push_back(store);
   }
   return code;

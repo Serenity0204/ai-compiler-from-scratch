@@ -35,7 +35,8 @@ class Simulator {
 
   // Executes the program and returns timing. Instructions take effect in program order,
   // which equals the parallel hardware's behaviour as long as check_races() passes.
-  SimStats run(const std::vector<Instr>& program);
+  // `position` is the value of the position register (chapter 20).
+  SimStats run(const std::vector<Instr>& program, int position = 0);
 
  private:
   void execute(const Instr& in);
@@ -44,6 +45,7 @@ class Simulator {
   void exec_vector(const Instr& in);
 
   HwConfig hw_;
+  int position_ = 0;
   std::vector<int8_t> dram_;
   std::vector<int8_t> spm_;
 };

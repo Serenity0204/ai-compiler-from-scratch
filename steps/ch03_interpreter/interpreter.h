@@ -41,4 +41,7 @@ Tensor eval_nonlinear_node(const Graph& g, const Node& node, const std::vector<c
 // Slice and Concat for any dtype, implemented in views.cpp (chapter 19).
 Tensor eval_view_node(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
 
+// Append for any dtype, implemented in append.cpp (chapter 20).
+Tensor eval_append_node(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
+
 }  // namespace tnpu

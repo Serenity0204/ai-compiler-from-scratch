@@ -33,8 +33,9 @@ int main() {
   // Two tiles without double buffering, to keep the listing short.
   TilingPlan plan = build_tiling(g, groups[0], hw, 14, 16, true, false);
   DramLayout layout;
-  std::vector<int8_t> constants = layout_constants(g, groups, layout);
-  int64_t next = static_cast<int64_t>(constants.size());
+  ConstantPool constants;
+  layout_constants(g, groups, layout, constants);
+  int64_t next = static_cast<int64_t>(constants.bytes().size());
   for (int v : {group_inputs(g, groups[0])[0], group_output(g, groups[0])}) {
     layout.value[v] = next;
     next += num_elements(g.values[v].shape);
