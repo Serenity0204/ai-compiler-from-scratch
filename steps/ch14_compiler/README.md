@@ -256,7 +256,7 @@ RAW 是真的数据流。WAR 和 WAW 只是重复使用了地址，给它们不�
 3. **融合的成本模型**：比较融合与不融合，选较快的。
 4. **更好的内存规划**：用 simulated annealing 或分支定界，和下界比较。
 5. **改硬件参数**：做一张「SPM 大小 × DMA 带宽」的热力图，找出性价比最高的设计。
-6. **Attention**：加入矩阵乘法（两边都不是常量）与 int8 softmax。[第 15 章](../ch15_attention/README.md)会带你做。
+6. **Attention**：加入矩阵乘法（两边都不是常量）与 int8 softmax。进阶篇会带你做，从[第 15 章](../ch15_transformer/README.md)开始。
 7. **自己的 MLIR dialect**：把后端改写成 `tnpu` dialect 与 conversion pass。
 8. **真实硬件**：把 ISA 换成 Gemmini 的 RoCC 指令，或自己写 RTL。
 
@@ -279,4 +279,4 @@ RAW 是真的数据流。WAR 和 WAW 只是重复使用了地址，给它们不�
 
 基础篇到这里结束。想继续的话，进阶篇会让这个编译器学会编译 GPT。
 
-上一章：[第 13 章](../ch13_mlir/README.md)　｜　下一章：[第 15 章　Attention](../ch15_attention/README.md)
+上一章：[第 13 章](../ch13_mlir/README.md)　｜　下一章：[第 15 章　Transformer 全景](../ch15_transformer/README.md)

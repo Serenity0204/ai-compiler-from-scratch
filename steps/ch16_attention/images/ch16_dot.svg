@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="438" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">点积：两个向量有多合得来？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">对应的数字相乘，再加起来。D? 的 Query 是 [0, 2]</text>
+<rect x="32" y="92" width="300" height="262" rx="14" fill="white" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="182" y="122" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">K(D7) = [0, 2]</text>
+<line x1="92" y1="212" x2="272" y2="212" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="182" y1="138" x2="182" y2="286" stroke="#CBD5E1" stroke-width="1.5"/>
+<path d="M177 212 L177 148" fill="none" stroke="#0284C7" stroke-width="4" stroke-linejoin="round" marker-end="url(#m0284C7)"/>
+<text x="157" y="166" font-size="17" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">Q</text>
+<path d="M187 212 L187 148" fill="none" stroke="#0E9F6E" stroke-width="4" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<text x="204" y="171.92000000000002" font-size="17" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">K</text>
+<text x="182" y="314" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">0×0 ＋ 2×2 ＝ 4</text>
+<text x="182" y="340" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">方向一样：分数高</text>
+<rect x="350" y="92" width="300" height="262" rx="14" fill="white" stroke="#64748B" stroke-width="1.6"/>
+<text x="500" y="122" font-size="16" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">K(A3) = [2, 0]</text>
+<line x1="410" y1="212" x2="590" y2="212" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="500" y1="138" x2="500" y2="286" stroke="#CBD5E1" stroke-width="1.5"/>
+<path d="M500 212 L500 148" fill="none" stroke="#0284C7" stroke-width="4" stroke-linejoin="round" marker-end="url(#m0284C7)"/>
+<text x="480" y="166" font-size="17" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">Q</text>
+<path d="M500 212 L564 212" fill="none" stroke="#64748B" stroke-width="4" stroke-linejoin="round" marker-end="url(#m64748B)"/>
+<text x="578" y="200.0" font-size="17" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">K</text>
+<text x="500" y="314" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">0×2 ＋ 2×0 ＝ 0</text>
+<text x="500" y="340" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">互相垂直：没有关系</text>
+<rect x="668" y="92" width="300" height="262" rx="14" fill="white" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="818" y="122" font-size="16" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">假如 K = [0, -2]</text>
+<line x1="728" y1="212" x2="908" y2="212" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="818" y1="138" x2="818" y2="286" stroke="#CBD5E1" stroke-width="1.5"/>
+<path d="M818 212 L818 148" fill="none" stroke="#0284C7" stroke-width="4" stroke-linejoin="round" marker-end="url(#m0284C7)"/>
+<text x="798" y="166" font-size="17" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">Q</text>
+<path d="M818 212 L818 276" fill="none" stroke="#DC2F45" stroke-width="4" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<text x="840" y="264.08" font-size="17" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">K</text>
+<text x="818" y="314" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">0×0 ＋ 2×(-2) ＝ -4</text>
+<text x="818" y="340" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">方向相反：分数是负的</text>
+<rect x="32" y="372" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="401.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">真正的向量有几十个数字，画不出来，但是算法完全一样</text>
+</svg>

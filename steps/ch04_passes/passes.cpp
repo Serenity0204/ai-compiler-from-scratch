@@ -229,7 +229,7 @@ static bool simplify_transposes_once(Graph& g) {
         changed = true;
         continue;
       }
-      // Rule 4 (chapter 15): MatMul computes a * b^T, and (a * b^T)^T = b * a^T. So a
+      // Rule 4 (chapter 17): MatMul computes a * b^T, and (a * b^T)^T = b * a^T. So a
       // transposed product is the same product with its two inputs swapped.
       int m = g.producer_of(n.inputs[0]);
       bool swappable = m >= 0 && g.nodes[m].op == OpKind::MatMul && g.nodes[m].inputs.size() == 2 &&

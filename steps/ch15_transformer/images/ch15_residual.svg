@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="478" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">两个让模型能叠很深的零件</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">残差：保留原来的内容。LayerNorm：把数字整理到固定的范围</text>
+<rect x="32" y="92" width="456" height="300" rx="14" fill="white" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="260" y="122" font-size="17" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">残差：答案 ＝ 原来的 ＋ 新学到的</text>
+<rect x="60" y="226" width="104" height="52" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="112.0" y="258.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[1, 5]</text>
+<text x="112" y="214" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">原来的</text>
+<path d="M164 252 L206 252" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="212" y="222" width="104" height="60" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="264.0" y="248.76" font-size="16" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">某一层</text>
+<text x="264.0" y="268.76" font-size="12" fill="white" text-anchor="middle" xml:space="preserve">[0.2, -1]</text>
+<path d="M316 252 L356 252" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<circle cx="374" cy="252" r="16" fill="white" stroke="#1E293B" stroke-width="2"/>
+<text x="374" y="259" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">+</text>
+<path d="M182 252 L182 170 L374 170 L374 230" fill="none" stroke="#DC2F45" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<text x="278" y="160" font-size="15" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">原封不动地走捷径</text>
+<text x="436" y="238" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[1.2, 4]</text>
+<path d="M390 252 L468 252" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<text x="260" y="330" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">就算这一层什么都没学到（输出 0），</text>
+<text x="260" y="355" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">原来的内容也不会丢</text>
+<rect x="512" y="92" width="456" height="300" rx="14" fill="white" stroke="#64748B" stroke-width="1.6"/>
+<text x="740" y="122" font-size="17" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">LayerNorm：平均变 0，大小变 1</text>
+<rect x="536" y="158" width="46" height="40" rx="3" fill="#D3EEFC" stroke="white" stroke-width="2"/>
+<text x="559.0" y="183.0" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="582" y="158" width="46" height="40" rx="3" fill="#D3EEFC" stroke="white" stroke-width="2"/>
+<text x="605.0" y="183.0" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="628" y="158" width="46" height="40" rx="3" fill="#D3EEFC" stroke="white" stroke-width="2"/>
+<text x="651.0" y="183.0" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="674" y="158" width="46" height="40" rx="3" fill="#D3EEFC" stroke="white" stroke-width="2"/>
+<text x="697.0" y="183.0" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<path d="M724 178 L756 178" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="764" y="158" width="46" height="40" rx="3" fill="#CFF3E3" stroke="white" stroke-width="2"/>
+<text x="787.0" y="183.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-1</text>
+<rect x="810" y="158" width="46" height="40" rx="3" fill="#CFF3E3" stroke="white" stroke-width="2"/>
+<text x="833.0" y="183.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-1</text>
+<rect x="856" y="158" width="46" height="40" rx="3" fill="#CFF3E3" stroke="white" stroke-width="2"/>
+<text x="879.0" y="183.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="902" y="158" width="46" height="40" rx="3" fill="#CFF3E3" stroke="white" stroke-width="2"/>
+<text x="925.0" y="183.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<text x="628" y="220" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">平均 2，离平均 1</text>
+<rect x="536" y="242" width="46" height="40" rx="3" fill="#D3EEFC" stroke="white" stroke-width="2"/>
+<text x="559.0" y="267.0" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">100</text>
+<rect x="582" y="242" width="46" height="40" rx="3" fill="#D3EEFC" stroke="white" stroke-width="2"/>
+<text x="605.0" y="267.0" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">100</text>
+<rect x="628" y="242" width="46" height="40" rx="3" fill="#D3EEFC" stroke="white" stroke-width="2"/>
+<text x="651.0" y="267.0" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">300</text>
+<rect x="674" y="242" width="46" height="40" rx="3" fill="#D3EEFC" stroke="white" stroke-width="2"/>
+<text x="697.0" y="267.0" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">300</text>
+<path d="M724 262 L756 262" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="764" y="242" width="46" height="40" rx="3" fill="#CFF3E3" stroke="white" stroke-width="2"/>
+<text x="787.0" y="267.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-1</text>
+<rect x="810" y="242" width="46" height="40" rx="3" fill="#CFF3E3" stroke="white" stroke-width="2"/>
+<text x="833.0" y="267.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-1</text>
+<rect x="856" y="242" width="46" height="40" rx="3" fill="#CFF3E3" stroke="white" stroke-width="2"/>
+<text x="879.0" y="267.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="902" y="242" width="46" height="40" rx="3" fill="#CFF3E3" stroke="white" stroke-width="2"/>
+<text x="925.0" y="267.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<text x="628" y="304" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">平均 200，离平均 100</text>
+<text x="740" y="352" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">放大 100 倍，结果还是一样</text>
+<rect x="32" y="410" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="439.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">几十层叠起来，数字很容易越滚越大。有了 LayerNorm，每一层收到的数字都差不多大</text>
+</svg>

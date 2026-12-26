@@ -163,7 +163,7 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
     Node qn = n;
     float s_out = scale.at(n.output);
     float s_in = 0.0f;
-    if (g.values[n.inputs[0]].is_const) {  // only MatMul(weight, x), see chapter 15
+    if (g.values[n.inputs[0]].is_const) {  // only MatMul(weight, x), see chapter 17
       qn.inputs[0] = quantize_constant(q, g.values[n.inputs[0]], s_in);
     } else {
       s_in = scale.at(n.inputs[0]);

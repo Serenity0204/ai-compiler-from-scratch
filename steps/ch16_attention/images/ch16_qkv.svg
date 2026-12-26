@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="538" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">Q、K、V 从哪里来？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">同一个 x，乘上三个不同的矩阵。矩阵里的数字是训练出来的</text>
+<text x="78" y="264.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">A3</text>
+<rect x="90" y="236" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="115.0" y="264.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="140" y="236" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="165.0" y="264.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="190" y="236" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="215.0" y="264.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="240" y="236" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="265.0" y="264.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="78" y="308.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D7</text>
+<rect x="90" y="280" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="115.0" y="308.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="140" y="280" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="165.0" y="308.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="190" y="280" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="215.0" y="308.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<rect x="240" y="280" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="265.0" y="308.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="78" y="352.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D?</text>
+<rect x="90" y="324" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="115.0" y="352.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="140" y="324" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="165.0" y="352.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="190" y="324" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="215.0" y="352.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="240" y="324" width="50" height="44" rx="4" fill="#E2E8F0" stroke="white" stroke-width="3"/>
+<text x="265.0" y="352.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<text x="115.0" y="222" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">A吗</text>
+<text x="165.0" y="222" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">D吗</text>
+<text x="215.0" y="222" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">数字</text>
+<text x="265.0" y="222" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">问吗</text>
+<text x="190" y="194" font-size="20" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">x</text>
+<path d="M296 302 L330 302 L330 152 L366 152" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0284C7)"/>
+<rect x="372" y="128" width="84" height="48" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="414.0" y="158.12" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">× Wq</text>
+<path d="M456 152 L520 152" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0284C7)"/>
+<text x="568" y="122.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">A3</text>
+<rect x="580" y="98" width="54" height="36" rx="4" fill="#D3EEFC" stroke="white" stroke-width="3"/>
+<text x="607.0" y="122.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<rect x="634" y="98" width="54" height="36" rx="4" fill="#D3EEFC" stroke="white" stroke-width="3"/>
+<text x="661.0" y="122.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="568" y="158.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D7</text>
+<rect x="580" y="134" width="54" height="36" rx="4" fill="#D3EEFC" stroke="white" stroke-width="3"/>
+<text x="607.0" y="158.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="634" y="134" width="54" height="36" rx="4" fill="#D3EEFC" stroke="white" stroke-width="3"/>
+<text x="661.0" y="158.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<text x="568" y="194.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D?</text>
+<rect x="580" y="170" width="54" height="36" rx="4" fill="#D3EEFC" stroke="white" stroke-width="3"/>
+<text x="607.0" y="194.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="634" y="170" width="54" height="36" rx="4" fill="#D3EEFC" stroke="white" stroke-width="3"/>
+<text x="661.0" y="194.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<text x="712" y="144" font-size="26" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">Q</text>
+<text x="744" y="142" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">我想找哪个字母？</text>
+<path d="M296 302 L330 302 L330 280 L366 280" fill="none" stroke="#0E9F6E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="372" y="256" width="84" height="48" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="414.0" y="286.12" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">× Wk</text>
+<path d="M456 280 L520 280" fill="none" stroke="#0E9F6E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<text x="568" y="250.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">A3</text>
+<rect x="580" y="226" width="54" height="36" rx="4" fill="#CFF3E3" stroke="white" stroke-width="3"/>
+<text x="607.0" y="250.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<rect x="634" y="226" width="54" height="36" rx="4" fill="#CFF3E3" stroke="white" stroke-width="3"/>
+<text x="661.0" y="250.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="568" y="286.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D7</text>
+<rect x="580" y="262" width="54" height="36" rx="4" fill="#CFF3E3" stroke="white" stroke-width="3"/>
+<text x="607.0" y="286.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="634" y="262" width="54" height="36" rx="4" fill="#CFF3E3" stroke="white" stroke-width="3"/>
+<text x="661.0" y="286.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<text x="568" y="322.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D?</text>
+<rect x="580" y="298" width="54" height="36" rx="4" fill="#CFF3E3" stroke="white" stroke-width="3"/>
+<text x="607.0" y="322.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-2</text>
+<rect x="634" y="298" width="54" height="36" rx="4" fill="#CFF3E3" stroke="white" stroke-width="3"/>
+<text x="661.0" y="322.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="712" y="272" font-size="26" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">K</text>
+<text x="744" y="270" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">我能告诉你哪个字母？</text>
+<path d="M296 302 L330 302 L330 408 L366 408" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m7C3AED)"/>
+<rect x="372" y="384" width="84" height="48" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="414.0" y="414.12" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">× Wv</text>
+<path d="M456 408 L520 408" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m7C3AED)"/>
+<text x="568" y="378.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">A3</text>
+<rect x="580" y="354" width="54" height="36" rx="4" fill="#E9DDFE" stroke="white" stroke-width="3"/>
+<text x="607.0" y="378.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="634" y="354" width="54" height="36" rx="4" fill="#E9DDFE" stroke="white" stroke-width="3"/>
+<text x="661.0" y="378.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="568" y="414.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D7</text>
+<rect x="580" y="390" width="54" height="36" rx="4" fill="#E9DDFE" stroke="white" stroke-width="3"/>
+<text x="607.0" y="414.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<rect x="634" y="390" width="54" height="36" rx="4" fill="#E9DDFE" stroke="white" stroke-width="3"/>
+<text x="661.0" y="414.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="568" y="450.0" font-size="16" fill="#1E293B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D?</text>
+<rect x="580" y="426" width="54" height="36" rx="4" fill="#E9DDFE" stroke="white" stroke-width="3"/>
+<text x="607.0" y="450.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="634" y="426" width="54" height="36" rx="4" fill="#E9DDFE" stroke="white" stroke-width="3"/>
+<text x="661.0" y="450.0" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<text x="712" y="400" font-size="26" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">V</text>
+<text x="744" y="398" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">我的内容：数字、是不是问题</text>
+<rect x="32" y="478" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="507.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">D? 的 K 是 [-2, 0]：它自己也在问，没有答案可以给别人，所以要避开 D 的方向</text>
+</svg>

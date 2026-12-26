@@ -46,7 +46,8 @@ ctest --test-dir build -j4
 | Scheduling | graph order for low peak memory (DP), critical-path list scheduling, minimal waits | `scheduler` | [11](steps/ch11_schedule/README.md) |
 | Runtime | `.tnpu` program format, session API, profiler; independent of the compiler | `program`, `runtime` | [12](steps/ch12_runtime/README.md) |
 | MLIR bridge | export to `linalg` on tensors, lowered to native code with `mlir-opt` (optional) | `mlir_export` | [13](steps/ch13_mlir/README.md) |
-| Attention | `scaled_dot_product_attention` decomposed into matrix products (run as 1x1 convolutions) and an integer causal softmax; transposes removed by swapping operands | `attention_kernels`, `softmax_i8` | [15](steps/ch15_attention/README.md) |
+| Attention | `scaled_dot_product_attention` decomposed into matrix products (run as 1x1 convolutions) and an integer causal softmax; transposes removed by swapping operands | `attention_kernels`, `softmax_i8` | [16](steps/ch16_attention/README.md) |
+| Reference GPT | GPT-2 architecture in 250 lines of plain C++, scores match PyTorch | `tiny_gpt`, `attention` | [15](steps/ch15_transformer/README.md) |
 
 ## The target
 

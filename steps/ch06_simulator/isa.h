@@ -37,7 +37,7 @@ enum class Opcode {
   VecRelu,     // VPU: max(a, 0)
   VecMaxPool,  // VPU
   VecAvgPool,  // VPU
-  VecSoftmax   // VPU: softmax of every row (added in chapter 15)
+  VecSoftmax   // VPU: softmax of every row (added in chapter 18)
 };
 const char* opcode_name(Opcode op);
 Engine engine_of(Opcode op);

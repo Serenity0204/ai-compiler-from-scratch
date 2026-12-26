@@ -36,7 +36,7 @@ static std::vector<int32_t*> instr_fields(Instr& i) {  // everything except the 
 }
 
 static const char kMagic[4] = {'T', 'N', 'P', 'U'};
-static const int32_t kVersion = 2;  // 2: instructions have the field `valid` (chapter 15)
+static const int32_t kVersion = 2;  // 2: instructions have the field `valid` (chapter 18)
 
 // ---------------------------------------------------------------- writing
 

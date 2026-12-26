@@ -32,7 +32,7 @@ Tensor run_graph(const Graph& g, const std::vector<Tensor>& inputs);
 // int8 kernels, implemented in interpreter_int8.cpp (chapter 5).
 Tensor eval_node_int8(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
 
-// MatMul and CausalSoftmax, f32 and int8, implemented in attention_kernels.cpp (chapter 15).
+// MatMul and CausalSoftmax, f32 and int8, implemented in attention_kernels.cpp (chapter 16).
 Tensor eval_attention_node(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
 
 }  // namespace tnpu

@@ -1,6 +1,6 @@
 """Trains one attention layer to look things up, and exports it for the C++ side.
 
-Usage: python steps/ch15_attention/train.py [--steps 500] [--out models]
+Usage: python steps/ch16_attention/train.py [--steps 500] [--out models]
 The repository already ships the results, so running this is optional.
 
 The task. Every token either defines a letter ("A3") or asks for one ("A?"):

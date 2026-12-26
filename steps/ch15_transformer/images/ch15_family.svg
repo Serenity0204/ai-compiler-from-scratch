@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">三个家族，差别在「谁看得到谁」</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">深色表示看得到。每一行是一个词，每一列是被看的词</text>
+<rect x="32" y="92" width="300" height="380" rx="14" fill="white" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="182" y="126" font-size="19" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">只有编码器</text>
+<text x="182" y="152" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">BERT</text>
+<text x="182" y="418" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">每个词都看得到前后</text>
+<text x="182" y="446" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">适合：分类、搜索</text>
+<rect x="350" y="92" width="300" height="380" rx="14" fill="white" stroke="#0284C7" stroke-width="1.6"/>
+<text x="500" y="126" font-size="19" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">编码器＋解码器</text>
+<text x="500" y="152" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">T5、最早的 Transformer</text>
+<text x="500" y="418" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">左边读原文，右边写译文</text>
+<text x="500" y="446" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">适合：翻译、摘要</text>
+<rect x="668" y="92" width="300" height="380" rx="14" fill="white" stroke="#7C3AED" stroke-width="2.6"/>
+<text x="818" y="126" font-size="19" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">只有解码器</text>
+<text x="818" y="152" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">GPT、LLaMA</text>
+<text x="818" y="418" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">只看得到自己和前面</text>
+<text x="818" y="446" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">适合：生成文字</text>
+<rect x="87" y="190" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="125" y="190" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="163" y="190" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="201" y="190" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="239" y="190" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="87" y="228" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="125" y="228" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="163" y="228" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="201" y="228" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="239" y="228" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="87" y="266" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="125" y="266" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="163" y="266" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="201" y="266" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="239" y="266" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="87" y="304" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="125" y="304" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="163" y="304" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="201" y="304" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="239" y="304" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="87" y="342" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="125" y="342" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="163" y="342" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="201" y="342" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="239" y="342" width="38" height="38" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="364" y="218" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="394" y="218" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="424" y="218" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="454" y="218" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="364" y="248" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="394" y="248" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="424" y="248" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="454" y="248" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="364" y="278" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="394" y="278" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="424" y="278" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="454" y="278" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="364" y="308" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="394" y="308" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="424" y="308" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="454" y="308" width="30" height="30" rx="4" fill="#0E9F6E" stroke="white" stroke-width="3"/>
+<rect x="500" y="218" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<rect x="530" y="218" width="30" height="30" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="560" y="218" width="30" height="30" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="590" y="218" width="30" height="30" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="500" y="248" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<rect x="530" y="248" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<rect x="560" y="248" width="30" height="30" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="590" y="248" width="30" height="30" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="500" y="278" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<rect x="530" y="278" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<rect x="560" y="278" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<rect x="590" y="278" width="30" height="30" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="500" y="308" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<rect x="530" y="308" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<rect x="560" y="308" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<rect x="590" y="308" width="30" height="30" rx="4" fill="#0284C7" stroke="white" stroke-width="3"/>
+<text x="424" y="206" font-size="15" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">原文</text>
+<text x="560" y="206" font-size="15" fill="#0284C7" text-anchor="middle" xml:space="preserve">译文</text>
+<path d="M424 342 L424 370 L560 370 L560 344" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<text x="492" y="392" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">译文也会去看原文</text>
+<rect x="723" y="190" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="761" y="190" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="799" y="190" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="837" y="190" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="875" y="190" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="723" y="228" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="761" y="228" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="799" y="228" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="837" y="228" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="875" y="228" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="723" y="266" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="761" y="266" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="799" y="266" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="837" y="266" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="875" y="266" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="723" y="304" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="761" y="304" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="799" y="304" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="837" y="304" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="875" y="304" width="38" height="38" rx="4" fill="#E5E9EF" stroke="white" stroke-width="3"/>
+<rect x="723" y="342" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="761" y="342" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="799" y="342" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="837" y="342" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="875" y="342" width="38" height="38" rx="4" fill="#7C3AED" stroke="white" stroke-width="3"/>
+<rect x="32" y="490" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="519.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">GPT 一次写一个词，后面的词还不存在，所以右上角必须遮住。我们要编译的是这一种</text>
+</svg>

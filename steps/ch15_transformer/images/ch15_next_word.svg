@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="518" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">GPT 只会做一件事：猜下一个词</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">猜完，把它接到后面，再猜下一个。下面是本章模型的真实输出</text>
+<rect x="32" y="100" width="936" height="152" rx="12" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="56" y="154" width="64" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="88.0" y="182.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">今天</text>
+<rect x="127" y="154" width="64" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="159.0" y="182.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">天气</text>
+<rect x="198" y="154" width="45" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="220.5" y="182.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">很</text>
+<path d="M254 176 L424 176" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="430" y="144" width="96" height="64" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="478.0" y="183.2" font-size="20" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">GPT</text>
+<path d="M526 176 L566 176" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<text x="590" y="143" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">好</text>
+<rect x="612" y="126" width="100.3" height="24" rx="3" fill="#B7860B"/>
+<text x="722.3" y="144" font-size="15" fill="#B7860B" text-anchor="start" font-weight="700" xml:space="preserve">59.0%</text>
+<text x="590" y="181" font-size="18" fill="#1E293B" text-anchor="middle" xml:space="preserve">热</text>
+<rect x="612" y="164" width="35.529999999999994" height="24" rx="3" fill="#CBD5E1"/>
+<text x="657.53" y="182" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">20.9%</text>
+<text x="590" y="219" font-size="18" fill="#1E293B" text-anchor="middle" xml:space="preserve">冷</text>
+<rect x="612" y="202" width="33.15" height="24" rx="3" fill="#CBD5E1"/>
+<text x="655.15" y="220" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">19.5%</text>
+<rect x="872" y="154" width="62" height="44" rx="8" fill="#B7860B" stroke="#B7860B" stroke-width="1.6"/>
+<text x="903.0" y="183.2" font-size="20" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">好</text>
+<text x="903" y="138" font-size="15" fill="#B7860B" text-anchor="middle" xml:space="preserve">选中</text>
+<rect x="32" y="272" width="936" height="152" rx="12" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="56" y="326" width="64" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="88.0" y="354.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">今天</text>
+<rect x="127" y="326" width="64" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="159.0" y="354.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">下雨</text>
+<rect x="198" y="326" width="45" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="220.5" y="354.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">，</text>
+<rect x="250" y="326" width="64" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="282.0" y="354.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">天气</text>
+<rect x="321" y="326" width="45" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="343.5" y="354.48" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">很</text>
+<path d="M377 348 L424 348" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="430" y="316" width="96" height="64" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="478.0" y="355.2" font-size="20" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">GPT</text>
+<path d="M526 348 L566 348" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<text x="590" y="315" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">冷</text>
+<rect x="612" y="298" width="169.49" height="24" rx="3" fill="#B7860B"/>
+<text x="791.49" y="316" font-size="15" fill="#B7860B" text-anchor="start" font-weight="700" xml:space="preserve">99.7%</text>
+<text x="590" y="353" font-size="18" fill="#1E293B" text-anchor="middle" xml:space="preserve">好</text>
+<rect x="612" y="336" width="2" height="24" rx="3" fill="#CBD5E1"/>
+<text x="622.17" y="354" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">0.1%</text>
+<text x="590" y="391" font-size="18" fill="#1E293B" text-anchor="middle" xml:space="preserve">热</text>
+<rect x="612" y="374" width="2" height="24" rx="3" fill="#CBD5E1"/>
+<text x="622.0" y="392" font-size="15" fill="#5B6B82" text-anchor="start" xml:space="preserve">0.0%</text>
+<rect x="872" y="326" width="62" height="44" rx="8" fill="#B7860B" stroke="#B7860B" stroke-width="1.6"/>
+<text x="903.0" y="355.2" font-size="20" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">冷</text>
+<text x="903" y="310" font-size="15" fill="#B7860B" text-anchor="middle" xml:space="preserve">选中</text>
+<rect x="32" y="452" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="481.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">两句话的最后一个词都是「很」。答案不同，是因为 GPT 会回头看前面写了什么</text>
+</svg>

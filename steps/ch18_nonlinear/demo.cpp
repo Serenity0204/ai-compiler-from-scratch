@@ -1,4 +1,4 @@
-// Chapter 15 demo: attention, from one matrix product to a model that answers questions.
+// Chapter 18 demo: integer softmax, and the first attention model that runs on the chip.
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -6,51 +6,13 @@
 #include "ch03_interpreter/interpreter.h"
 #include "ch05_quantize/quant_math.h"
 #include "ch12_runtime/runtime.h"
-#include "ch15_attention/lookup.h"
+#include "ch16_attention/lookup.h"
 #include "common/demo_util.h"
 
 using namespace tnpu;
 
-// Two tokens with three features each, times a 3 -> 2 weight matrix, on the convolution engine.
-static void matrix_product_on_the_mxu() {
-  std::printf("== 1. A matrix product is a 1x1 convolution ==\n");
-  std::vector<int8_t> x = {1, 2, 3, 4, 5, 6}, w = {1, 0, 1, 0, 1, 0};
-  int32_t params[6] = {0, 2, 1, 0, 2, 1};  // per output: bias 0, multiplier 2 / 2^1 = 1
-  HwConfig hw;
-  Simulator npu(hw, 256);
-  npu.write_dram(0, x.data(), 6);
-  npu.write_dram(16, w.data(), 6);
-  npu.write_dram(32, params, 24);
-
-  auto dma = [](Opcode op, int dram, int spm, int bytes) {
-    Instr i;
-    i.op = op;
-    i.dram = dram;
-    i.src = i.dst = spm;
-    i.rows = 1;
-    i.row_bytes = i.dram_stride = bytes;
-    return i;
-  };
-  Instr conv;
-  conv.op = Opcode::Conv;
-  conv.src2 = 16;
-  conv.params = 32;
-  conv.dst = 64;
-  conv.in_h = conv.out_h = 2;  // tokens
-  conv.in_w = conv.out_w = 1;
-  conv.in_c = 3;               // input features
-  conv.out_c = 2;              // output features
-  std::vector<Instr> program = {dma(Opcode::DmaLoad, 0, 0, 6), dma(Opcode::DmaLoad, 16, 16, 6),
-                                dma(Opcode::DmaLoad, 32, 32, 24), conv, dma(Opcode::DmaStore, 64, 64, 4)};
-  npu.run(program);
-  int8_t y[4];
-  npu.read_dram(64, y, 4);
-  std::printf("  %s\n", to_string(conv).c_str());
-  std::printf("  token 0: %d %d\n  token 1: %d %d\n\n", y[0], y[1], y[2], y[3]);
-}
-
 static void integer_softmax() {
-  std::printf("== 2. Softmax without floating point ==\n");
+  std::printf("== 1. Softmax without floating point ==\n");
   const float scale = 0.05f;
   std::vector<int8_t> scores = {40, 60, 20, 90};
   std::vector<int32_t> table = make_exp_table(scale);
@@ -92,23 +54,17 @@ static void ask(Session& session, const Graph& q, const std::vector<std::string>
 }
 
 int main() {
-  matrix_product_on_the_mxu();
   integer_softmax();
 
-  std::printf("== 3. The graph, before and after optimization ==\n");
   Graph g = load_tgraph("models/lookup.tgraph");
-  std::printf("%s", to_string(g).c_str());
-  std::vector<std::string> log = optimize_graph(g);
-  for (const std::string& line : log) std::printf("  %s\n", line.c_str());
-  std::printf("%s\n", to_string(g).c_str());
-
+  optimize_graph(g);
   std::mt19937 rng(1);
   std::vector<Tensor> samples;
   for (int i = 0; i < 32; i++) samples.push_back(random_lookup(rng).input);
   Graph q = quantize_graph(g, calibrate(g, samples));
   CompileResult r = compile_int8_graph(q, CompileOptions());
 
-  std::printf("== 4. The compiled program ==\n");
+  std::printf("== 2. The compiled program ==\n");
   for (size_t i = 0; i < r.groups.size(); i++) {
     std::printf("  %-36s", group_name(q, r.groups[i]).c_str());
     for (size_t k = 0; k < r.program.instrs.size(); k++) {
@@ -119,7 +75,7 @@ int main() {
   }
   Session session(r.program);
 
-  std::printf("\n== 5. Where does each question look? ==\n");
+  std::printf("\n== 3. Where does each question look? ==\n");
   ask(session, q, {"A3", "D7", "B?", "B1", "D?", "A?", "B?"});
 
   const int kSequences = 200;
@@ -136,6 +92,6 @@ int main() {
   }
   std::printf("  %d new sequences: %d of %d questions right, %d of %d bit-exact\n\n", kSequences, right, questions,
               exact, kSequences);
-  std::printf("== 6. Profile ==\n%s", format_stats(session.stats()).c_str());
+  std::printf("== 4. Profile ==\n%s", format_stats(session.stats()).c_str());
   return 0;
 }

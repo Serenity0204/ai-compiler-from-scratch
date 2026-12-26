@@ -1,4 +1,4 @@
-// Chapter 15: matrix products of two activations, integer softmax, and whole attention layers.
+// Chapters 16 to 18: matrix products of two activations, integer softmax, and whole attention layers.
 #include <cmath>
 #include <cstdio>
 
@@ -8,7 +8,7 @@
 #include "ch03_interpreter/interpreter.h"
 #include "ch05_quantize/quant_math.h"
 #include "ch12_runtime/runtime.h"
-#include "ch15_attention/lookup.h"
+#include "ch16_attention/lookup.h"
 #include "common/demo_util.h"
 
 using namespace tnpu;

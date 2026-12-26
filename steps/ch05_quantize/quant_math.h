@@ -28,7 +28,7 @@ void to_fixed_point(double real, int32_t& mult, int32_t& shift);
 // Same, but for two numbers that must share one shift (needed by quantized Add).
 void to_fixed_point_pair(double a, double b, int32_t& mult_a, int32_t& mult_b, int32_t& shift);
 
-// Integer softmax of one row, implemented in softmax_i8.cpp (chapter 15).
+// Integer softmax of one row, implemented in softmax_i8.cpp (chapter 18).
 // exp_table[d] = exp(-scale * d) for the 256 possible differences d between two int8 numbers.
 // Only the first `valid` inputs count, the other outputs are 0. The output scale is 1/127.
 const int kExpTableSize = 256;

@@ -49,7 +49,7 @@ def export_tgraph(model, name, input_shape, path):
             nodes.append(f"output {args[0]}")
         elif node.op == "call_function" and node.target in (operator.add, torch.add):
             add_node("Add", node, args)
-        elif node.op == "call_function" and node.target is F.scaled_dot_product_attention:  # chapter 15
+        elif node.op == "call_function" and node.target is F.scaled_dot_product_attention:  # chapter 16
             # One PyTorch function becomes four simple operators. Our MatMul(a, b) computes a * b^T.
             assert node.kwargs == {"is_causal": True}, f"unsupported attention settings: {node.kwargs}"
             q, k, v = args

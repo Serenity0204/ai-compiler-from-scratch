@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="498" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">Temperature：要保守，还是要大胆？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">三个词的分数是 2、1、0。同样的分数，除以不同的温度，再做 softmax</text>
+<rect x="32" y="92" width="300" height="300" rx="14" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="182" y="124" font-size="19" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">温度 0.5</text>
+<text x="182" y="150" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">分数差距变大，更保守</text>
+<rect x="74" y="193.4" width="60" height="156.6" rx="4" fill="#B7860B"/>
+<text x="104" y="183.4" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">87%</text>
+<text x="104" y="376" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">词 A</text>
+<rect x="152" y="328.4" width="60" height="21.6" rx="4" fill="#D9B95B"/>
+<text x="182" y="318.4" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">12%</text>
+<text x="182" y="376" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">词 B</text>
+<rect x="230" y="346.4" width="60" height="3.6" rx="4" fill="#EBDCA8"/>
+<text x="260" y="336.4" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">2%</text>
+<text x="260" y="376" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">词 C</text>
+<rect x="350" y="92" width="300" height="300" rx="14" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="500" y="124" font-size="19" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">温度 1</text>
+<text x="500" y="150" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">照原来的分数</text>
+<rect x="392" y="229.39999999999998" width="60" height="120.60000000000001" rx="4" fill="#B7860B"/>
+<text x="422" y="219.39999999999998" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">67%</text>
+<text x="422" y="376" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">词 A</text>
+<rect x="470" y="306.8" width="60" height="43.2" rx="4" fill="#D9B95B"/>
+<text x="500" y="296.8" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">24%</text>
+<text x="500" y="376" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">词 B</text>
+<rect x="548" y="333.8" width="60" height="16.2" rx="4" fill="#EBDCA8"/>
+<text x="578" y="323.8" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">9%</text>
+<text x="578" y="376" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">词 C</text>
+<rect x="668" y="92" width="300" height="300" rx="14" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="818" y="124" font-size="19" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">温度 2</text>
+<text x="818" y="150" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">差距变小，更大胆</text>
+<rect x="710" y="258.2" width="60" height="91.8" rx="4" fill="#B7860B"/>
+<text x="740" y="248.2" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">51%</text>
+<text x="740" y="376" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">词 A</text>
+<rect x="788" y="294.2" width="60" height="55.800000000000004" rx="4" fill="#D9B95B"/>
+<text x="818" y="284.2" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">31%</text>
+<text x="818" y="376" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">词 B</text>
+<rect x="866" y="315.8" width="60" height="34.2" rx="4" fill="#EBDCA8"/>
+<text x="896" y="305.8" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">19%</text>
+<text x="896" y="376" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">词 C</text>
+<rect x="32" y="412" width="936" height="72" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="441.5" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">Top-k：只留下概率最高的 k 个词来抽签，避免偶尔抽到很离谱的词</text>
+<text x="500.0" y="466.5" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">温度是 0 的时候不抽签，永远选第一名</text>
+</svg>

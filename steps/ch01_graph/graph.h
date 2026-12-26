@@ -29,7 +29,7 @@ enum class OpKind {
   Identity,   // e.g. Dropout in inference mode
   Quantize,   // f32 -> i8
   Dequantize, // i8 -> f32
-  // Added in chapter 15, for Transformers:
+  // Added in chapters 16 to 18, for Transformers:
   MatMul,        // inputs: a [T, D], b [S, D], optional bias [S]. Result [1, T, S] = alpha * a * b^T + bias
   CausalSoftmax  // softmax of every row, where row t only sees the columns 0..t
 };

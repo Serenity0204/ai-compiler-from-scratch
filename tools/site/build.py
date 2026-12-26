@@ -28,7 +28,7 @@ VIDEOS = json.load(open(os.path.join(ROOT, "tools", "video", "videos.json"), enc
 
 PARTS = [("开始", ["ch00", "ch01", "ch02", "ch03"]), ("让模型变小", ["ch04", "ch05"]),
          ("认识硬件", ["ch06"]), ("为硬件编译", ["ch07", "ch08", "ch09", "ch10", "ch11"]),
-         ("跑起来", ["ch12", "ch13", "ch14"]), ("进阶篇：编译 GPT", ["ch15"])]
+         ("跑起来", ["ch12", "ch13", "ch14"]), ("进阶篇：编译 GPT", ["ch15", "ch16"])]
 
 
 def read(*path):
@@ -154,7 +154,9 @@ def write(path, text):
 
 
 def main():
-    steps = sorted(d for d in os.listdir(STEPS) if d.startswith("ch"))
+    # A chapter appears on the site as soon as it has a text.
+    steps = sorted(d for d in os.listdir(STEPS)
+                   if d.startswith("ch") and os.path.exists(os.path.join(STEPS, d, "README.md")))
     shutil.rmtree(OUT, ignore_errors=True)
 
     for i, step in enumerate(steps):

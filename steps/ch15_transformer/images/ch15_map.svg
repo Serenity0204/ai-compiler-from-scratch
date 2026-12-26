@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 960" width="1000" height="960" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="958" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">GPT 的完整地图</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">从下往上看。每一层的形状都写在右边，T 是词的数量</text>
+<text x="730" y="112" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">形状（本章 / GPT-2）</text>
+<rect x="245.0" y="132" width="330" height="54" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="410.0" y="156.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">Softmax</text>
+<text x="410.0" y="176.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">分数 → 概率</text>
+<text x="730" y="165.0" font-size="16" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">16 / 50257</text>
+<rect x="245.0" y="212" width="330" height="54" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="410.0" y="236.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">输出层</text>
+<text x="410.0" y="256.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">和词汇表里的每个词比对</text>
+<text x="730" y="245.0" font-size="16" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">16 / 50257</text>
+<rect x="245.0" y="292" width="330" height="54" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="410.0" y="316.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">LayerNorm</text>
+<text x="410.0" y="336.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">把数字整理到固定范围</text>
+<text x="730" y="325.0" font-size="16" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">T×8 / T×768</text>
+<rect x="150" y="376" width="540" height="372" rx="16" fill="#FBFAFF" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="170" y="404" font-size="17" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">一个 Block</text>
+<text x="170" y="428" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">重复 2 次 / 12 次</text>
+<circle cx="410" cy="410" r="15" fill="white" stroke="#1E293B" stroke-width="2"/>
+<text x="410" y="417" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">+</text>
+<circle cx="410" cy="574" r="15" fill="white" stroke="#1E293B" stroke-width="2"/>
+<text x="410" y="581" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">+</text>
+<rect x="245.0" y="446" width="330" height="50" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="410.0" y="468.12" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">FFN</text>
+<text x="410.0" y="488.12" font-size="12" fill="white" text-anchor="middle" xml:space="preserve">每个词自己思考</text>
+<text x="730" y="477.0" font-size="16" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">T×8 / T×768</text>
+<rect x="245.0" y="510" width="330" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="410.0" y="533.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">LayerNorm</text>
+<rect x="245.0" y="608" width="330" height="50" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="410.0" y="630.12" font-size="17" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">Attention</text>
+<text x="410.0" y="650.12" font-size="12" fill="white" text-anchor="middle" xml:space="preserve">词和词交换信息</text>
+<text x="730" y="639.0" font-size="16" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">T×8 / T×768</text>
+<rect x="245.0" y="674" width="330" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="410.0" y="697.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">LayerNorm</text>
+<rect x="245.0" y="784" width="330" height="54" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="410.0" y="808.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">Embedding ＋ 位置</text>
+<text x="410.0" y="828.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">编号 → 向量</text>
+<text x="730" y="817.0" font-size="16" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">T×8 / T×768</text>
+<rect x="245.0" y="868" width="330" height="54" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="410.0" y="892.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">Tokenizer</text>
+<text x="410.0" y="912.12" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">文字 → 编号</text>
+<text x="730" y="901.0" font-size="16" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">T</text>
+<path d="M410 868 L410 842" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 784 L410 712" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 674 L410 661" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 608 L410 592" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 559 L410 547" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 510 L410 499" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 446 L410 428" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 395 L410 350" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 292 L410 270" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 212 L410 190" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<path d="M410 735 L620 735 L620 574 L430 574" fill="none" stroke="#DC2F45" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<path d="M410 554 L620 554 L620 410 L430 410" fill="none" stroke="#DC2F45" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#mDC2F45)"/>
+<text x="632" y="650" font-size="15" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">残差</text>
+<text x="632" y="490" font-size="15" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">残差</text>
+</svg>
