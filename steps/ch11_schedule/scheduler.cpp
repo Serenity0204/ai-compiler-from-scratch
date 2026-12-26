@@ -33,15 +33,30 @@ static int64_t alive_after(const std::vector<OrderTask>& tasks, const std::map<i
   int64_t total = 0;
   for (const auto& entry : size) {
     int value = entry.first;
-    bool exists = true;   // graph inputs exist from the start
+    // Graph inputs exist from the start, other values from their first producer on. (The heads
+    // of an attention layer all write into the same value, see chapter 19.)
+    bool produced = false, exists = false;
     bool needed = contains(keep, value);
     for (size_t t = 0; t < tasks.size(); t++) {
-      if (tasks[t].output == value && !done[t]) exists = false;
+      if (tasks[t].output == value) {
+        produced = true;
+        if (done[t]) exists = true;
+        else needed = true;  // more is still to come
+      }
       if (contains(tasks[t].inputs, value) && !done[t]) needed = true;
     }
-    if (exists && needed) total += entry.second;
+    if ((exists || !produced) && needed) total += entry.second;
   }
   return total;
+}
+
+// Memory that has to be added for the output of task t.
+static int64_t new_bytes(const std::vector<OrderTask>& tasks, const std::map<int, int64_t>& size,
+                         const TaskSet& done, int t) {
+  for (size_t p = 0; p < tasks.size(); p++) {
+    if (done[p] && tasks[p].output == tasks[t].output) return 0;  // another producer was faster
+  }
+  return size.at(tasks[t].output);
 }
 
 int64_t peak_memory(const std::vector<OrderTask>& tasks, const std::map<int, int64_t>& size,
@@ -51,7 +66,7 @@ int64_t peak_memory(const std::vector<OrderTask>& tasks, const std::map<int, int
   for (int t : order) {
     check(is_ready(tasks, done, t), "peak_memory: order violates a dependency");
     // While t runs, everything alive before it and its output exist at the same time.
-    peak = std::max(peak, alive_after(tasks, size, keep, done) + size.at(tasks[t].output));
+    peak = std::max(peak, alive_after(tasks, size, keep, done) + new_bytes(tasks, size, done, t));
     done[t] = true;
   }
   return peak;
@@ -101,7 +116,7 @@ static std::vector<int> optimal_order(const std::vector<OrderTask>& tasks,
     int64_t alive = alive_after(tasks, size, keep, done);
     for (int t = 0; t < n; t++) {
       if (done[t] || !is_ready(tasks, done, t)) continue;
-      int64_t peak = std::max(best[s], alive + size.at(tasks[t].output));
+      int64_t peak = std::max(best[s], alive + new_bytes(tasks, size, done, t));
       size_t next = s | (size_t{1} << t);
       if (peak < best[next]) {
         best[next] = peak;
@@ -122,7 +137,15 @@ std::vector<int> order_for_memory(const std::vector<OrderTask>& tasks,
                                   const std::map<int, int64_t>& size,
                                   const std::vector<int>& keep) {
   if (tasks.size() <= 16) return optimal_order(tasks, size, keep);
-  return greedy_order(tasks, size, keep);
+  // Greedy can be fooled. Keep the order of the program unless greedy is really better.
+  std::vector<int> greedy = greedy_order(tasks, size, keep), as_written;
+  TaskSet done(tasks.size(), false);
+  for (size_t t = 0; t < tasks.size(); t++) {
+    if (!is_ready(tasks, done, static_cast<int>(t))) return greedy;
+    done[t] = true;
+    as_written.push_back(static_cast<int>(t));
+  }
+  return peak_memory(tasks, size, keep, greedy) < peak_memory(tasks, size, keep, as_written) ? greedy : as_written;
 }
 
 // ================================================================ instruction level

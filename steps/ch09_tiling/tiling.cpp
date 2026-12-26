@@ -85,19 +85,36 @@ static std::vector<NodeTile> propagate_back(const Graph& g, const Group& group, 
 
 // ---------------------------------------------------------------- instruction shapes
 
-Instr dma_shape(bool load, const Hwc& full, const Region& r) {
+Instr dma_shape(bool load, const Hwc& full, const Region& r, int stride) {
   Instr in;
   in.op = load ? Opcode::DmaLoad : Opcode::DmaStore;
   int rows = r.h1 - r.h0, channels = r.c1 - r.c0;
-  if (channels == full.c) {  // full rows are contiguous in DRAM: one big block
+  if (stride == 0) stride = full.w * full.c;
+  check(full.w == 1 || stride == full.w * full.c, "views of images are not supported");
+  if (channels * full.w == stride || (rows == 1 && channels == full.c)) {  // full rows are contiguous in DRAM: one big block
     in.rows = 1;
     in.row_bytes = rows * full.w * full.c;
     in.dram_stride = in.row_bytes;
   } else {  // a slice of the channels: one small piece per pixel
     in.rows = rows * full.w;
     in.row_bytes = channels;
-    in.dram_stride = full.c;
+    in.dram_stride = full.w == 1 ? stride : full.c;
   }
+  return in;
+}
+
+Instr weight_shape(const Graph& g, const SpmBuffer& b) {
+  Instr in;
+  in.op = Opcode::DmaLoad;
+  in.rows = 1;
+  in.row_bytes = static_cast<int32_t>(b.bytes);
+  int stride = b.value >= 0 ? g.values[b.value].view_stride : 0;
+  int count = b.region.c1 - b.region.c0;
+  if (stride != 0 && stride != b.bytes / count) {  // one head of a wider matrix
+    in.rows = count;
+    in.row_bytes = static_cast<int32_t>(b.bytes / count);
+  }
+  in.dram_stride = in.rows == 1 ? in.row_bytes : stride;
   return in;
 }
 
@@ -247,22 +264,21 @@ TilingPlan build_tiling(const Graph& g, const Group& group, const HwConfig& hw, 
 
   // Step 4: estimate the cost by adding up the work of each engine.
   int64_t work[kNumEngines] = {0, 0, 0};
+  int out_stride = g.values[group_output(g, group)].view_stride;
   for (const SpmBuffer& b : plan.buffers) {
     if (b.kind == BufferKind::Temp) continue;
     Instr dma;
     if (b.kind == BufferKind::Weight || b.kind == BufferKind::Params) {
-      dma.op = Opcode::DmaLoad;
-      dma.rows = 1;
-      dma.row_bytes = static_cast<int32_t>(b.bytes);
+      dma = weight_shape(g, b);
     } else {
       bool flat = g.nodes[group.nodes[0]].op == OpKind::Gemm && b.kind == BufferKind::Input;
       Hwc shape = flat ? Hwc{1, 1, b.region.c1} : hwc_of(g.values[b.value].shape);
-      dma = dma_shape(true, shape, b.region);
+      dma = dma_shape(true, shape, b.region, g.values[b.value].view_stride);
     }
     work[DMA] += instr_cycles(hw, dma);
   }
   for (size_t i = 0; i < plan.tiles.size(); i++) {
-    work[DMA] += instr_cycles(hw, dma_shape(false, full, regions[i]));
+    work[DMA] += instr_cycles(hw, dma_shape(false, full, regions[i], out_stride));
     for (size_t k = 0; k < group.nodes.size(); k++) {
       if (is_fused_relu(g, group, k)) continue;
       Instr in = compute_shape(g, group, k, plan.tiles[i].nodes[k]);

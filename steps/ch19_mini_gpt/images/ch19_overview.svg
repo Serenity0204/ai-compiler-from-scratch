@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一个字是怎么写出来的</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">CPU 做查表和抽签，芯片做中间所有的矩阵计算</text>
+<rect x="32" y="92" width="936" height="104" rx="14" fill="white" stroke="#64748B" stroke-width="1.6"/>
+<text x="56" y="122" font-size="18" fill="#64748B" text-anchor="start" font-weight="700" xml:space="preserve">CPU</text>
+<rect x="32" y="270" width="936" height="206" rx="14" fill="white" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="56" y="300" font-size="18" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">芯片</text>
+<rect x="120" y="114" width="150" height="60" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="195.0" y="140.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">文字 → 编号</text>
+<text x="195.0" y="160.76" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">R O M → 30 27 25</text>
+<path d="M270 144 L306 144" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="312" y="114" width="170" height="60" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="397.0" y="140.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">查 embedding 表</text>
+<text x="397.0" y="160.76" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">加上位置</text>
+<rect x="720" y="114" width="220" height="60" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+<text x="830.0" y="140.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">抽下一个字</text>
+<text x="830.0" y="160.76" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">temperature、top-k</text>
+<path d="M397 174 L397 230 L148 230 L148 320" fill="none" stroke="#EA8A0B" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#mEA8A0B)"/>
+<text x="272" y="222" font-size="15" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">int8，64 × 96</text>
+<rect x="80" y="326" width="200" height="126" rx="10" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="180" y="352" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">第 0 层</text>
+<rect x="92" y="366" width="176" height="34" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="180.0" y="388.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">norm → 4 个头 → 加</text>
+<rect x="92" y="408" width="176" height="34" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="180.0" y="430.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">norm → FFN → 加</text>
+<path d="M280 389 L298 389" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="300" y="326" width="200" height="126" rx="10" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="400" y="352" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">第 1 层</text>
+<rect x="312" y="366" width="176" height="34" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="400.0" y="388.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">norm → 4 个头 → 加</text>
+<rect x="312" y="408" width="176" height="34" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="400.0" y="430.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">norm → FFN → 加</text>
+<path d="M500 389 L518 389" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="520" y="326" width="200" height="126" rx="10" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="620" y="352" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">第 2 层</text>
+<rect x="532" y="366" width="176" height="34" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="620.0" y="388.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">norm → 4 个头 → 加</text>
+<rect x="532" y="408" width="176" height="34" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="620.0" y="430.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">norm → FFN → 加</text>
+<path d="M720 389 L738 389" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="742" y="340" width="90" height="98" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="787.0" y="394.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">norm</text>
+<path d="M832 389 L848 389" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<rect x="852" y="340" width="96" height="98" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="900.0" y="394.76" font-size="16" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">输出层</text>
+<path d="M900 340 L900 180" fill="none" stroke="#EA8A0B" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#mEA8A0B)"/>
+<text x="812" y="236" font-size="15" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">65 个字的分数</text>
+<path d="M720 134 L640 134 L640 100 L195 100 L195 112" fill="none" stroke="#0E9F6E" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#m0E9F6E)"/>
+<text x="600" y="162" font-size="15" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">接上新的字，再来一次</text>
+<rect x="32" y="494" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="523.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">整个中间都留在芯片上，每个字只和 CPU 交接一次</text>
+</svg>

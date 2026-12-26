@@ -21,7 +21,8 @@ static const OpNameEntry kOpNames[] = {
     {OpKind::Identity, "Identity"},   {OpKind::Quantize, "Quantize"},
     {OpKind::Dequantize, "Dequantize"}, {OpKind::MatMul, "MatMul"},
     {OpKind::CausalSoftmax, "CausalSoftmax"}, {OpKind::Gelu, "Gelu"},
-    {OpKind::LayerNorm, "LayerNorm"}};
+    {OpKind::LayerNorm, "LayerNorm"}, {OpKind::Slice, "Slice"},
+    {OpKind::Concat, "Concat"}};
 
 const char* op_name(OpKind op) {
   for (const OpNameEntry& e : kOpNames) {
@@ -227,6 +228,24 @@ Shape infer_shape(const Graph& g, OpKind op, const std::vector<int>& inputs, con
               where + "gain and shift must be [features]");
       }
       return x;
+    case OpKind::Slice: {
+      check(inputs.size() == 1 && x.size() == 3 && x[0] == 1, where + "expects one sequence");
+      check(a.axis == 1 || a.axis == 2, where + "axis must be 1 or 2");
+      check(a.begin >= 0 && a.length >= 1 && a.begin + a.length <= x[a.axis], where + "slice out of range");
+      Shape out = x;
+      out[a.axis] = a.length;
+      return out;
+    }
+    case OpKind::Concat: {
+      check(x.size() == 3 && x[0] == 1, where + "expects sequences");
+      Shape out = {1, x[1], 0};
+      for (int id : inputs) {
+        const Shape& s = g.values[id].shape;
+        check(s.size() == 3 && s[0] == 1 && s[1] == x[1], where + "different number of tokens: " + shape_str(s));
+        out[2] += s[2];
+      }
+      return out;
+    }
     case OpKind::Relu:
     case OpKind::Softmax:
     case OpKind::Identity:
@@ -289,6 +308,10 @@ std::string to_string(const Graph& g) {
          << (n.attrs.layout == Layout::NHWC ? " NHWC" : " NCHW");
     }
     if (n.op == OpKind::Transpose) os << " perm=" << shape_str(n.attrs.perm);
+    if (n.op == OpKind::Slice) {
+      os << (n.attrs.axis == 1 ? " rows " : " features ") << n.attrs.begin << ".."
+         << n.attrs.begin + n.attrs.length - 1;
+    }
     if (n.op == OpKind::MatMul && n.attrs.alpha != 1.0f) os << " alpha=" << n.attrs.alpha;
     os << " : " << dtype_name(out.dtype) << shape_str(out.shape);
     if (out.scale > 0) os << " scale=" << out.scale;

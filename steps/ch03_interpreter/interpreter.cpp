@@ -114,6 +114,7 @@ Tensor eval_node(const Graph& g, const Node& n, const std::vector<const Tensor*>
   if (n.op == OpKind::Identity) return *in[0];
   if (n.op == OpKind::Flatten) return reshape(*in[0], out_shape);
   if (n.op == OpKind::Transpose) return transpose(*in[0], n.attrs.perm);
+  if (n.op == OpKind::Slice || n.op == OpKind::Concat) return eval_view_node(g, n, in);
 
   if (n.op == OpKind::MatMul || n.op == OpKind::CausalSoftmax) return eval_attention_node(g, n, in);
   if (n.op == OpKind::Gelu || n.op == OpKind::LayerNorm) return eval_nonlinear_node(g, n, in);

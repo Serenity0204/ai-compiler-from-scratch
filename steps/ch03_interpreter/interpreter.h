@@ -38,4 +38,7 @@ Tensor eval_attention_node(const Graph& g, const Node& node, const std::vector<c
 // Gelu and LayerNorm, f32 and int8, implemented in nonlinear_kernels.cpp (chapter 18).
 Tensor eval_nonlinear_node(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
 
+// Slice and Concat for any dtype, implemented in views.cpp (chapter 19).
+Tensor eval_view_node(const Graph& g, const Node& node, const std::vector<const Tensor*>& inputs);
+
 }  // namespace tnpu

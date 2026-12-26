@@ -79,7 +79,10 @@ bool choose_tiling(const Graph& g, const Group& group, const HwConfig& hw, bool 
 bool is_fused_relu(const Graph& g, const Group& group, size_t k);
 
 // Instructions with all shapes filled in, but without addresses. Shared with codegen.
-Instr dma_shape(bool load, const Hwc& full, const Region& region);
+// `stride`: bytes from one row to the next in DRAM, 0 if rows are contiguous (views, chapter 19).
+Instr dma_shape(bool load, const Hwc& full, const Region& region, int stride = 0);
+// The rows [c0, c1) of a weight matrix or, in MatMul, of the second operand.
+Instr weight_shape(const Graph& g, const SpmBuffer& b);
 Instr compute_shape(const Graph& g, const Group& group, size_t k, const NodeTile& t);
 
 }  // namespace tnpu

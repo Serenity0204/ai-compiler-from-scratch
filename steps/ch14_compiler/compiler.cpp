@@ -6,6 +6,7 @@
 #include "ch04_passes/passes.h"
 #include "ch05_quantize/quantize.h"
 #include "ch06_simulator/simulator.h"
+#include "ch08_memory/views.h"
 
 namespace tnpu {
 
@@ -65,15 +66,23 @@ static void split_host_steps(const Graph& g, Program& p, int& npu_input, int& np
 
 // ---------------------------------------------------------------- back end
 
-CompileResult compile_int8_graph(const Graph& g, const CompileOptions& opt) {
-  verify(g);
+static std::vector<int> owners(const Graph& g, std::vector<int> values) {
+  for (int& v : values) v = owner_of(g, v);
+  return values;
+}
+
+CompileResult compile_int8_graph(const Graph& int8_graph, const CompileOptions& opt) {
+  verify(int8_graph);
   CompileResult r;
-  r.graph = g;
+  r.graph = int8_graph;
+  assign_views(r.graph);
+  const Graph& g = r.graph;
   Program& p = r.program;
   p.name = g.name;
   p.hw = opt.hw;
   int npu_input = -1, npu_output = -1;
   split_host_steps(g, p, npu_input, npu_output);
+  check(owner_of(g, npu_output) == npu_output, "the result of the int8 region must not be a view");
 
   // 1. Fusion and tiling. If a fused chain cannot fit into the scratchpad, shorten it.
   std::vector<Group> groups = fuse_ops(g, opt.fuse);
@@ -93,8 +102,8 @@ CompileResult compile_int8_graph(const Graph& g, const CompileOptions& opt) {
   std::map<int, int64_t> size;
   size[npu_input] = num_elements(g.values[npu_input].shape);
   for (const Group& group : groups) {
-    int out = group_output(g, group);
-    tasks.push_back({group_inputs(g, group), out});
+    int out = owner_of(g, group_output(g, group));
+    tasks.push_back({owners(g, group_inputs(g, group)), out});
     size[out] = num_elements(g.values[out].shape);
   }
   for (int i : order_for_memory(tasks, size, {npu_output})) {
@@ -109,9 +118,14 @@ CompileResult compile_int8_graph(const Graph& g, const CompileOptions& opt) {
     MemBlock b;
     b.name = g.values[entry.first].name;
     b.size = entry.second;
+    bool written = false;
     for (int s = 0; s < steps; s++) {
-      if (group_output(g, r.groups[s]) == entry.first) b.first = b.last = s;
-      std::vector<int> in = group_inputs(g, r.groups[s]);
+      if (owner_of(g, group_output(g, r.groups[s])) == entry.first) {
+        if (!written) b.first = s;  // the first of its producers
+        written = true;
+        b.last = s;
+      }
+      std::vector<int> in = owners(g, group_inputs(g, r.groups[s]));
       if (std::find(in.begin(), in.end(), entry.first) != in.end()) b.last = std::max(b.last, s);
     }
     if (entry.first == npu_output) b.last = steps;  // the host still has to read it

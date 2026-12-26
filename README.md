@@ -49,6 +49,7 @@ ctest --test-dir build -j4
 | Attention | `scaled_dot_product_attention` decomposed into matrix products and a causal softmax | `attention_kernels` | [16](steps/ch16_attention/README.md) |
 | Matrix products | Run as 1x1 convolutions, also when both operands are computed at run time; transposes removed by swapping operands | `passes`, `quantize` | [17](steps/ch17_matmul/README.md) |
 | Nonlinear ops | Softmax, Gelu and LayerNorm in pure integer arithmetic, as three VPU instructions | `softmax_i8`, `layer_norm_i8` | [18](steps/ch18_nonlinear/README.md) |
+| Complete GPT | Multi-head split / concat as zero-copy views, value bias moved behind the attention, character-level GPT that writes Shakespeare | `views`, `move_value_bias`, `gpt_graph` | [19](steps/ch19_mini_gpt/README.md) |
 | Reference GPT | GPT-2 architecture in 250 lines of plain C++, scores match PyTorch | `tiny_gpt`, `attention` | [15](steps/ch15_transformer/README.md) |
 
 ## The target

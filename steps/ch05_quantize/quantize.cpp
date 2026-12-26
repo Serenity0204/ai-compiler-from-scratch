@@ -59,7 +59,7 @@ bool npu_supports(OpKind op) {
   return op == OpKind::Conv2D || op == OpKind::Gemm || op == OpKind::Relu ||
          op == OpKind::MaxPool || op == OpKind::AvgPool || op == OpKind::Add ||
          op == OpKind::MatMul || op == OpKind::CausalSoftmax || op == OpKind::Gelu ||
-         op == OpKind::LayerNorm;
+         op == OpKind::LayerNorm || op == OpKind::Slice || op == OpKind::Concat;
 }
 
 static float scale_for(float max_abs) {
@@ -67,11 +67,19 @@ static float scale_for(float max_abs) {
 }
 
 // Ops whose int8 kernel does not rescale: the output must use the input's scale.
-static bool keeps_scale(OpKind op) { return op == OpKind::Relu || op == OpKind::MaxPool; }
+static bool keeps_scale(OpKind op) {
+  return op == OpKind::Relu || op == OpKind::MaxPool || op == OpKind::Slice;
+}
 
 static std::map<int, float> choose_scales(const Graph& g, const std::map<int, float>& max_abs) {
   std::map<int, float> scale;
   for (const auto& entry : max_abs) scale[entry.first] = scale_for(entry.second);
+
+  // The inputs of a Concat will share one piece of memory, so they must share one scale.
+  for (const Node& n : g.nodes) {
+    if (n.op != OpKind::Concat) continue;
+    for (int in : n.inputs) scale[in] = scale[n.output];
+  }
 
   for (const Node& n : g.nodes) {
     // If the only user is a Relu, negative values will be thrown away. Do not spend
@@ -187,10 +195,18 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
         Tensor bias = n.inputs.size() > 2 ? g.values[n.inputs[2]].data : make_tensor(DType::F32, {columns});
         quantize_weights(q, qn, b.data, bias, s_scaled, s_out);
       } else {  // both inputs are only known at run time: one multiplier for everything
-        check(n.inputs.size() == 2, n.name + ": a bias needs constant weights");
         qn.inputs[1] = get_i8(n.inputs[1]);
+        double s_product = s_scaled * scale.at(n.inputs[1]);
         int32_t mult = 0, shift = 0;
-        to_fixed_point(s_scaled * scale.at(n.inputs[1]) / s_out, mult, shift);
+        to_fixed_point(s_product / s_out, mult, shift);
+        if (n.inputs.size() > 2) {
+          Tensor bias = make_tensor(DType::I32, {columns});
+          for (int c = 0; c < columns; c++) {
+            double v = std::round(g.values[n.inputs[2]].data.f32[c] / s_product);
+            bias.i32[c] = static_cast<int32_t>(std::min(1e9, std::max(-1e9, v)));
+          }
+          qn.inputs[2] = q.add_constant(n.name + ".qbias", bias);
+        }
         qn.attrs.mult.assign(columns, mult);
         qn.attrs.shift.assign(columns, shift);
       }
@@ -199,6 +215,9 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
       Tensor table = make_tensor(DType::I32, {kExpTableSize});
       table.i32 = make_exp_table(s_in);
       qn.inputs.push_back(q.add_constant(n.name + ".exp_table", table));
+    }
+    if (n.op == OpKind::Concat) {
+      for (size_t i = 1; i < n.inputs.size(); i++) qn.inputs[i] = get_i8(n.inputs[i]);
     }
     if (n.op == OpKind::Gelu) {
       // An int8 input has only 256 possible values: compute all the answers now.

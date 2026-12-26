@@ -20,6 +20,7 @@ bool fold_conv_batchnorm(Graph& g);       // BatchNorm(Conv(x)) -> Conv'(x)
 bool convert_layout_to_nhwc(Graph& g);    // wrap 4-D ops in Transposes, switch them to NHWC
 bool simplify_transposes(Graph& g);       // cancel, merge and absorb Transposes
 bool absorb_flatten_into_gemm(Graph& g);  // Gemm(Flatten(x)) -> Gemm(x)
+bool move_value_bias(Graph& g);           // A * (V + b) -> A * V + b, see chapter 19
 
 struct Pass {
   std::string name;

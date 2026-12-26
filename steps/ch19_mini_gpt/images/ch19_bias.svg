@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="428" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">A · (V ＋ b) ＝ A · V ＋ b</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">每一行的比例加起来是 1，所以 b 先加、后加都一样</text>
+<rect x="32" y="92" width="462" height="250" rx="14" fill="white" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="263" y="124" font-size="17" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">先加：每个 token 的 V 都加上 10</text>
+<rect x="72" y="148" width="110" height="42" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="127.0" y="175.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">25%</text>
+<text x="208" y="175" font-size="18" fill="#5B6B82" text-anchor="middle" xml:space="preserve">×</text>
+<rect x="232" y="148" width="222" height="42" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="343.0" y="175.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">2 ＋ 10 ＝ 12</text>
+<rect x="72" y="202" width="110" height="42" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="127.0" y="229.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">75%</text>
+<text x="208" y="229" font-size="18" fill="#5B6B82" text-anchor="middle" xml:space="preserve">×</text>
+<rect x="232" y="202" width="222" height="42" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="343.0" y="229.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">6 ＋ 10 ＝ 16</text>
+<text x="263" y="288" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">0.25 × 12 ＋ 0.75 × 16</text>
+<text x="263" y="318" font-size="18" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">＝ 3 ＋ 12 ＝ 15</text>
+<rect x="506" y="92" width="462" height="250" rx="14" fill="white" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="737" y="124" font-size="17" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">后加：混合完再加上 10</text>
+<rect x="546" y="148" width="110" height="42" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="601.0" y="175.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">25%</text>
+<text x="682" y="175" font-size="18" fill="#5B6B82" text-anchor="middle" xml:space="preserve">×</text>
+<rect x="706" y="148" width="222" height="42" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="817.0" y="175.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<rect x="546" y="202" width="110" height="42" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="601.0" y="229.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">75%</text>
+<text x="682" y="229" font-size="18" fill="#5B6B82" text-anchor="middle" xml:space="preserve">×</text>
+<rect x="706" y="202" width="222" height="42" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.6"/>
+<text x="817.0" y="229.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">6</text>
+<text x="737" y="288" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">0.25 × 2 ＋ 0.75 × 6 ＋ 10</text>
+<text x="737" y="318" font-size="18" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">＝ 0.5 ＋ 4.5 ＋ 10 ＝ 15</text>
+<rect x="32" y="362" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="391.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">b 总共被加了 25% ＋ 75% ＝ 100%，刚好是完整的一个 b</text>
+</svg>

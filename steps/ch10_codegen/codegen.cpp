@@ -2,6 +2,8 @@
 
 #include <cstring>
 
+#include "ch08_memory/views.h"
+
 namespace tnpu {
 
 std::vector<int8_t> layout_constants(const Graph& g, const std::vector<Group>& groups,
@@ -57,24 +59,29 @@ std::vector<Instr> generate_group(const Graph& g, const Group& group, const Tili
 
   // DRAM address of the first byte of a region.
   auto dram_addr = [&](int value, const Hwc& full, const Region& r) {
-    return static_cast<int32_t>(layout.value.at(value) + int64_t{r.h0} * full.w * full.c + r.c0);
+    const Value& v = g.values[value];
+    int64_t row = v.view_stride != 0 ? v.view_stride : int64_t{full.w} * full.c;
+    return static_cast<int32_t>(layout.value.at(owner_of(g, value)) + v.view_offset + r.h0 * row + r.c0);
   };
 
   auto emit_load = [&](int buffer) {
     const SpmBuffer& b = plan.buffers[buffer];
     Instr in;
     if (b.kind == BufferKind::Weight || b.kind == BufferKind::Params) {
-      int64_t per_channel = b.bytes / (b.region.c1 - b.region.c0);
-      int64_t base = b.kind == BufferKind::Weight ? layout.value.at(b.value) : layout.params.at(b.node);
-      in.op = Opcode::DmaLoad;
-      in.rows = 1;
-      in.row_bytes = static_cast<int32_t>(b.bytes);
-      in.dram_stride = in.row_bytes;
+      in = weight_shape(g, b);
+      int64_t base = 0, per_channel = b.bytes / (b.region.c1 - b.region.c0);
+      if (b.kind == BufferKind::Weight) {
+        const Value& v = g.values[b.value];
+        base = layout.value.at(owner_of(g, b.value)) + v.view_offset;
+        if (v.view_stride != 0) per_channel = v.view_stride;
+      } else {
+        base = layout.params.at(b.node);
+      }
       in.dram = static_cast<int32_t>(base + b.region.c0 * per_channel);
     } else {
       bool flat = b.kind == BufferKind::Input && g.nodes[group.nodes[0]].op == OpKind::Gemm;
       Hwc full = flat ? Hwc{1, 1, b.region.c1} : hwc_of(g.values[b.value].shape);
-      in = dma_shape(true, full, b.region);
+      in = dma_shape(true, full, b.region, g.values[b.value].view_stride);
       in.dram = dram_addr(b.value, full, b.region);
     }
     in.dst = spm_addr(buffer);
@@ -128,7 +135,7 @@ std::vector<Instr> generate_group(const Graph& g, const Group& group, const Tili
 
     // 3. Store the final result.
     const Region& region = tile.nodes.back().out;
-    Instr store = dma_shape(false, out_full, region);
+    Instr store = dma_shape(false, out_full, region, g.values[out_value].view_stride);
     store.src = spm_addr(chain_buffer);
     store.dram = dram_addr(out_value, out_full, region);
     code.push_back(store);

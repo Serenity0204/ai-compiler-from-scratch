@@ -33,7 +33,10 @@ enum class OpKind {
   MatMul,        // inputs: a [T, D], b [S, D], optional bias [S]. Result [1, T, S] = alpha * a * b^T + bias
   CausalSoftmax, // softmax of every row, where row t only sees the columns 0..t
   Gelu,          // element-wise, a smooth Relu
-  LayerNorm      // inputs: x, gain [D], shift [D]. Every row gets mean 0 and variance 1 first
+  LayerNorm,     // inputs: x, gain [D], shift [D]. Every row gets mean 0 and variance 1 first
+  // Added in chapter 19. They only describe where data is, nothing is computed:
+  Slice,         // `length` rows (axis 1) or features (axis 2) of a sequence, starting at `begin`
+  Concat         // several sequences side by side, along the features
 };
 
 const char* op_name(OpKind op);
@@ -54,6 +57,7 @@ struct Attrs {
   std::vector<int> perm;                // Transpose
   float alpha = 1.0f;                   // MatMul
   bool approximate = false;             // Gelu: use the tanh formula, like GPT-2
+  int axis = 0, begin = 0, length = 0;  // Slice
   // Filled in by quantization (chapter 5): real multiplier = mult * 2^-shift.
   // Conv2D/Gemm/MatMul: one entry per output channel. AvgPool: one. Add: one per input.
   std::vector<int32_t> mult;
@@ -67,6 +71,10 @@ struct Value {
   bool is_const = false;
   Tensor data;         // only valid when is_const
   float scale = 0.0f;  // quantization scale (real = scale * int8); 0 means "not quantized"
+  // Chapter 19: a view has no memory of its own, it is a window into another value.
+  int view_of = -1;         // the value that owns the memory, -1: this one does
+  int64_t view_offset = 0;  // bytes from the start of the owner
+  int view_stride = 0;      // bytes from one row to the next, 0: rows are contiguous
 };
 
 struct Node {

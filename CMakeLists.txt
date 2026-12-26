@@ -52,6 +52,11 @@ add_library(tnpu_compiler
   steps/ch16_attention/attention.cpp
   steps/ch16_attention/attention_kernels.cpp
   steps/ch18_nonlinear/nonlinear_kernels.cpp
+  steps/ch19_mini_gpt/gpt_graph.cpp
+  steps/ch19_mini_gpt/gpt_weights.cpp
+  steps/ch19_mini_gpt/move_value_bias.cpp
+  steps/ch19_mini_gpt/text_generator.cpp
+  steps/ch19_mini_gpt/views.cpp
   steps/common/svg.cpp
 )
 target_link_libraries(tnpu_compiler PUBLIC tnpu_runtime)

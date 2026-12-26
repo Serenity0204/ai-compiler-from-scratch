@@ -97,6 +97,9 @@ Graph load_tgraph(const std::string& path) {
         else if (key == "perm") attrs.perm = parse_ints(value);
         else if (key == "alpha") attrs.alpha = std::stof(value);
         else if (key == "approximate") attrs.approximate = std::stoi(value) != 0;
+        else if (key == "axis") attrs.axis = std::stoi(value);
+        else if (key == "begin") attrs.begin = std::stoi(value);
+        else if (key == "length") attrs.length = std::stoi(value);
         else check(false, where + "unknown attribute " + key);
       }
       symbols[name] = g.add_node(op, name, inputs, attrs);
@@ -138,6 +141,9 @@ void save_tgraph(const Graph& g, const std::string& path) {
     if (n.op == OpKind::BatchNorm || n.op == OpKind::LayerNorm) text << " eps=" << n.attrs.eps;
     if (n.op == OpKind::Transpose) text << " perm=" << join_ints(n.attrs.perm);
     if (n.op == OpKind::MatMul) text << " alpha=" << n.attrs.alpha;
+    if (n.op == OpKind::Slice) {
+      text << " axis=" << n.attrs.axis << " begin=" << n.attrs.begin << " length=" << n.attrs.length;
+    }
     if (n.op == OpKind::Gelu && n.attrs.approximate) text << " approximate=1";
     text << "\n";
   }

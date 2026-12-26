@@ -66,6 +66,7 @@ static std::string cse_key(const Node& n) {
   os << "|" << n.attrs.kernel << "," << n.attrs.stride << "," << n.attrs.pad << ","
      << n.attrs.eps << "," << n.attrs.alpha << "," << n.attrs.approximate << "," << static_cast<int>(n.attrs.layout) << "|";
   for (int p : n.attrs.perm) os << p << ",";
+  os << "|" << n.attrs.axis << "," << n.attrs.begin << "," << n.attrs.length;
   return os.str();
 }
 
@@ -229,6 +230,20 @@ static bool simplify_transposes_once(Graph& g) {
         changed = true;
         continue;
       }
+      // Rule 5 (chapter 19): Transpose(Slice(x)) -> Slice(Transpose(x)). All heads then transpose
+      // the same x, and common_subexpression() leaves only one of these Transposes.
+      int s = g.producer_of(n.inputs[0]);
+      if (s >= 0 && g.nodes[s].op == OpKind::Slice && n.attrs.perm == std::vector<int>{0, 2, 1}) {
+        Attrs cut = g.nodes[s].attrs, swap = n.attrs;
+        cut.axis = 3 - cut.axis;  // rows become features, features become rows
+        std::string name = g.values[g.nodes[s].inputs[0]].name + ".t";
+        int t = insert_node(g, static_cast<int>(i), OpKind::Transpose, name, {g.nodes[s].inputs[0]}, swap);
+        Node& moved = g.nodes[i + 1];
+        moved.op = OpKind::Slice;
+        moved.inputs = {t};
+        moved.attrs = cut;
+        return true;
+      }
       // Rule 4 (chapter 17): MatMul computes a * b^T, and (a * b^T)^T = b * a^T. So a
       // transposed product is the same product with its two inputs swapped.
       int m = g.producer_of(n.inputs[0]);
@@ -320,6 +335,7 @@ std::vector<std::string> optimize_graph(Graph& g) {
   pm.add("eliminate-identity", eliminate_identity);
   pm.add("fold-conv-batchnorm", fold_conv_batchnorm);
   pm.add("convert-layout-nhwc", convert_layout_to_nhwc);
+  pm.add("move-value-bias", move_value_bias);
   pm.add("simplify-transposes", simplify_transposes);
   pm.add("absorb-flatten", absorb_flatten_into_gemm);
   pm.add("constant-fold", constant_fold);
