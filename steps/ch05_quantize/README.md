@@ -48,7 +48,9 @@ x     ≈ q × scale             整数 → 小数
 
 ```cpp
 for (const Tensor& sample : samples) {
-  std::map<int, Tensor> all = run_graph_all(g, {sample});
+  std::vector<Tensor> inputs = {sample};
+  for (size_t i = 1; i < g.inputs.size(); i++) inputs.push_back(make_tensor(DType::F32, g.values[g.inputs[i]].shape));
+  std::map<int, Tensor> all = run_graph_all(g, inputs);
   for (const auto& entry : all) {
     float& m = max_abs[entry.first];  // starts at 0
     for (float v : entry.second.f32) m = std::max(m, std::fabs(v));
@@ -56,7 +58,7 @@ for (const Tensor& sample : samples) {
 }
 ```
 
-> **源码现在多了几行**：第 20 章的模型不只一个输入，所以 `calibrate` 会先准备好其他输入。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch05_quantize/quantize.cpp)，道理一样。
+`inputs` 那两行是给第 20 章的：那里的模型不只一个输入，多出来的先填 0。这里的模型只有一个输入，循环一次都不会执行。
 
 这叫**校准（calibration）**。我们用 64 张训练图片，不需要标签，也不需要重新训练，所以这种方法叫 **post-training quantization（训练后量化）**。
 
@@ -121,13 +123,13 @@ inline int64_t requantize(int32_t acc, int32_t mult, int shift) {
 for (int c = 0; c < channels; c++) {
   ...
   double s_w = scale_for(biggest);
-  double s_bias = static_cast<double>(s_in) * s_w;  // scale of the int32 accumulator
+  double s_bias = s_in * s_w;  // scale of the int32 accumulator
   ...
-  to_fixed_point(s_bias / s_out, n.attrs.mult[c], n.attrs.shift[c]);
+  to_fixed_point(s_bias / s_out[s_out.size() == 1 ? 0 : c], n.attrs.mult[c], n.attrs.shift[c]);
 }
 ```
 
-> **源码现在多了几行**：第 22 章让输出也可以每个特征有自己的 scale，所以 `s_out` 变成一张表。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch05_quantize/quantize.cpp)，道理一样。
+`s_out` 是输出的 scale。它是一个 `vector`，但整层通常只有一个，所以取第 0 个；到了第 22 章，输出的每个特征才会有自己的 scale。
 
 ---
 

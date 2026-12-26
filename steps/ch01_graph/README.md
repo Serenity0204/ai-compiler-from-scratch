@@ -170,6 +170,7 @@ struct Value {
   bool is_const = false;
   Tensor data;         // 只有常量才有数据
   float scale = 0.0f;  // 第 05 章量化才会用到
+  ...                  // 第 19、20、22 章为了 GPT 再加的字段，现在都是默认值
 };
 
 struct Node {

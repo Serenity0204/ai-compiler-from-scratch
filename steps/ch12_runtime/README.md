@@ -39,6 +39,8 @@ struct Program {
   int64_t output_addr = 0;     // where the int8 result appears
   Shape output_shape;          // its shape
   std::vector<HostStep> post;  // starts with Dequantize
+  ...
+  int max_position = 0;        // 第 20 章的 GPT 才会用到，这里永远是 0
 };
 ```
 
@@ -51,28 +53,40 @@ struct Program {
 ## 3. Session：准备一次，执行很多次
 
 ```cpp
-Session::Session(const Program& program)
-    : program_(program), device_(program.hw, checked_dram_size(program)) {
-  check_races(program_.instrs);
-  device_.write_dram(0, program_.constants.data(), static_cast<int64_t>(program_.constants.size()));
+Session::Session(const std::vector<Program>& programs, const DeviceFactory& make)
+    : programs_(programs), device_(make(programs.at(0).hw, checked_dram_size(programs.at(0)))) {
+  const Program& first = programs_[0];
+  for (const Program& p : programs_) {
+    check(p.dram_bytes == first.dram_bytes && (&p == &first || p.constants.empty()),
+          "these programs were not compiled together");
+    check_races(p.instrs);
+  }
+  device_->write_dram(0, first.constants.data(), static_cast<int64_t>(first.constants.size()));
 }
 ```
 
-构造时做**只需要做一次**的事：分配 DRAM、检查程序、把权重复制进去。之后每次执行只要五步：
+构造时做**只需要做一次**的事：分配 DRAM、检查程序、把权重复制进去。
+
+比你想的多了两样东西，都是为后面准备的：
+
+- `programs` 可以有**好几个** `Program`，共用同一块 DRAM。第 20 章的 GPT 需要两个；这里只有一个，写 `Session session(program);` 就好，循环只跑一次。
+- `make` 负责**做出设备**，默认是第 06 章的模拟器。`Session` 只知道它会读写 DRAM、会执行指令，所以[第 30 章](../ch30_chip/README.md)可以直接换成真正的电路。
+
+之后每次执行只要五步：
 
 ```cpp
-for (const HostStep& s : program_.pre) x = run_host_step(s, x);
+for (const HostStep& s : program.pre) x = run_host_step(s, x);
 ...
-device_.write_dram(program_.input_addr, x.i8.data(), x.size());
+device_->write_dram(program.input_addr, x.i8.data(), x.size());
 
-stats_ = device_.run(program_.instrs);
+stats_ = device_->run(program.instrs, position);
 ...
-device_.read_dram(program_.output_addr, raw_output_.i8.data(), raw_output_.size());
+device_->read_dram(program.output_addr, raw_output_.i8.data(), raw_output_.size());
 Tensor y = raw_output_;
-for (const HostStep& s : program_.post) y = run_host_step(s, y);
+for (const HostStep& s : program.post) y = run_host_step(s, y);
 ```
 
-> **源码现在多了几行**：第 20 章的 GPT 需要两个程序共用同一块 DRAM，所以 `Session` 可以收下好几个 `Program`，`run` 也多了「现在写到第几个字」。五个步骤没有变，这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch12_runtime/runtime.cpp)。
+`position` 是「缓存里已经有几个词」，第 20 章的 GPT 才用得到，这里永远是 0。
 
 「先建立 session，再反复 run」是 ONNX Runtime、TensorRT 等业界 runtime 共同的使用方式。
 

@@ -42,7 +42,7 @@ n 个任务最多有 n! 种顺序，10 个就有 360 万种。但有个关键观
 集合用一个整数表示：第 t 个 bit 是 1，代表任务 t 完成了。
 
 ```cpp
-int64_t peak = std::max(best[s], alive + size.at(tasks[t].output));
+int64_t peak = std::max(best[s], alive + new_bytes(tasks, size, done, t));
 size_t next = s | (size_t{1} << t);
 if (peak < best[next]) {
   best[next] = peak;
@@ -50,7 +50,7 @@ if (peak < best[next]) {
 }
 ```
 
-> **源码现在多了几行**：第 19 章以后，有些输出不占新的内存（只是别人的一部分），所以源码改用 `new_bytes(...)` 计算「多用了几个字节」。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch11_schedule/scheduler.cpp)，道理一样。
+`new_bytes` 是「做 t 要多占几个字节」，通常就是 t 的输出大小 `size.at(tasks[t].output)`。只有一种例外：那块内存早就有了，就是 0。第 19 章的多头 attention，好几个 head 会一起写进同一块，才会碰到。
 
 意思是「从状态 s 再做 t，峰值是『以前的峰值』与『现在活着的 + t 的输出』两者较大的那个」。`last` 记录怎么走到这里，最后倒着走回去，就得到整个顺序。
 
@@ -132,13 +132,15 @@ for (int i = n - 1; i >= 0; i--) {
 
 ```cpp
 int64_t start = std::max(ready_at[i], engine_free[engine_of(program[i].op)]);
-if (best < 0 || start < best_start || (start == best_start && priority[i] > priority[best])) {
-  best = i;
+bool better = start < best_start || (start == best_start && (priority[i] > priority[best] ||
+                                                             (priority[i] == priority[best] && i < best)));
+if (r == 0 || better) {
+  pick = r;
   best_start = start;
 }
 ```
 
-> **源码现在不太一样**：第 21 章的 GPT-2 有上万条指令，所以改成只看「已经准备好」的那几条（`ready`），不用每次全部看一遍。选择的规则没有变，这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch11_schedule/scheduler.cpp)。
+`i` 是现在看的指令，`best` 是目前最好的那一条，两个都来自「已经准备好」的名单 `ready`，`r` 是名单里的位置。三层规则：先比开始时间，一样早就比优先级，再一样就照原本的顺序，所以每次编译的结果都相同。为什么要特别留一份名单？第 21 章的 GPT-2 有上万条指令，每次都从头看一遍会太慢。
 
 ### 手算一次
 

@@ -1,6 +1,5 @@
 // Chapter 08: memory planning.
 // uses: steps/ch08_memory/memory_planner.h, steps/ch08_memory/memory_planner.cpp, steps/ch08_memory/images/ch08_cnn_plans.svg, ./build/ch08_memory
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 08 章 内存规划';
 const DIR = 'steps/ch08_memory/', SRC = DIR + 'memory_planner.cpp', OUT = './build/ch08_memory';

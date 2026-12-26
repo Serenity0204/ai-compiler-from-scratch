@@ -30,17 +30,13 @@ function serve() {
 }
 
 // Files named in the chapter script by a comment such as "// uses: steps/a.cpp, ./build/ch07_fusion".
-// With "// code of: <commit>" the source files are taken from that commit: chapters 0 to 14 explain the
-// code as it was when the basic part was finished, before later chapters added to it.
 function inputs() {
   const script = fs.readFileSync(path.join(__dirname, name + '.js'), 'utf8');
-  const list = script.match(/^\/\/ uses: (.*)$/m), commit = script.match(/^\/\/ code of: (\w+)$/m);
-  const source = f => commit && /\.(cpp|h|py)$/.test(f) ? execFileSync('git', ['show', `${commit[1]}:${f}`], { cwd: ROOT, encoding: 'utf8' })
-    : fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const list = script.match(/^\/\/ uses: (.*)$/m);
   const files = {};
   for (const f of list ? list[1].split(', ') : []) {
     const [cmd, ...args] = f.split(' ');
-    files[f] = f.startsWith('./build/') ? execFileSync(path.join(ROOT, cmd), args, { cwd: ROOT, encoding: 'utf8' }) : source(f);
+    files[f] = f.startsWith('./build/') ? execFileSync(path.join(ROOT, cmd), args, { cwd: ROOT, encoding: 'utf8' }) : fs.readFileSync(path.join(ROOT, f), 'utf8');
   }
   const timing = path.join(OUT, 'timing.json');
   return { files, timing: mode !== 'lines' && fs.existsSync(timing) ? JSON.parse(fs.readFileSync(timing)) : null };

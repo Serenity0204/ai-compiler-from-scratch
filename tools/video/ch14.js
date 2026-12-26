@@ -1,6 +1,5 @@
 // Chapter 14: everything together.
 // uses: steps/ch14_compiler/compiler.cpp, steps/ch14_compiler/images/ch14_ablation.svg, ./build/tnc models/cnn.tgraph -o build/cnn.tnpu, ./build/tnrun build/cnn.tnpu --profile, ./build/ch14_compiler
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 14 章 全部串起来';
 const DIR = 'steps/ch14_compiler/', SRC = DIR + 'compiler.cpp', OUT = './build/ch14_compiler', TNC = './build/tnc models/cnn.tgraph -o build/cnn.tnpu', RUN = './build/tnrun build/cnn.tnpu --profile';

@@ -1,6 +1,5 @@
 // Chapter 10: code generation.
 // uses: steps/ch10_codegen/images/ch10_codegen.svg, steps/ch10_codegen/codegen.cpp, steps/ch10_codegen/dependencies.cpp, ./build/ch10_codegen
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 10 章 代码生成';
 const DIR = 'steps/ch10_codegen/', SRC = DIR + 'codegen.cpp', OUT = './build/ch10_codegen';

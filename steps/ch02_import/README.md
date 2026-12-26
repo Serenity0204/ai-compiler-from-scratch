@@ -72,12 +72,16 @@ traced = fx.symbolic_trace(model)
 for node in traced.graph.nodes:
     ...
     elif isinstance(m, nn.Linear):
-        w = add_const(f"{t}.weight", m.weight)
-        b = add_const(f"{t}.bias", m.bias)
-        add_node("Gemm", node, args + [w, b])
+        params = [add_const(f"{t}.weight", m.weight)]
+        if m.bias is not None:
+            params.append(add_const(f"{t}.bias", m.bias))
+        # A sequence [1, tokens, features] stays a matrix: the layer is applied to every token.
+        is_sequence = len(node.meta["tensor_meta"].shape) == 3
+        assert is_sequence or m.bias is not None
+        add_node("MatMul" if is_sequence else "Gemm", node, args + params)
 ```
 
-> **源码现在多了几行**：进阶篇的模型有「没有 bias 的全连接层」和「一整句话的输入」，所以 `export.py` 多了两个判断。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch02_import/export.py)，道理一样。
+先存权重，有 bias 的话也存起来，再写一个节点。现在只要看 `"Gemm"` 就好：`is_sequence` 是给进阶篇的，GPT 的输入是一整句话（每个词一行），这时改写成 `MatMul`（第 17 章）。
 
 `add_const` 做两件事：把数字接到 `.bin` 的尾巴，并把当时的长度写进文本当作偏移。
 

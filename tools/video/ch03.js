@@ -1,6 +1,5 @@
 // Chapter 03: the reference interpreter.
 // uses: steps/ch03_interpreter/images/ch03_oracle.svg, steps/ch03_interpreter/interpreter.cpp, steps/ch03_interpreter/interpreter.h, ./build/ch03_interpreter
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 03 章 参考解释器';
 const DIR = 'steps/ch03_interpreter/', SRC = DIR + 'interpreter.cpp';

@@ -1,6 +1,5 @@
 // Chapter 13: MLIR.
 // uses: steps/ch13_mlir/images/ch13_lowering.svg, steps/ch13_mlir/images/ch13_anatomy.svg, steps/ch13_mlir/mlir_export.cpp, ./build/ch13_mlir
-// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 13 章 连接 MLIR';
 const DIR = 'steps/ch13_mlir/', SRC = DIR + 'mlir_export.cpp', OUT = './build/ch13_mlir';

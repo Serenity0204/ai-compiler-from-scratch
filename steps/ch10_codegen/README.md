@@ -33,13 +33,16 @@ DRAM 分成两大区：
 **参数表**是第 05 章 requantize 需要的东西，每个输出通道 12 字节：
 
 ```cpp
-int32_t entry[3] = {bias.i32[c], n.attrs.mult[c], n.attrs.shift[c]};
-int8_t raw[12];
-std::memcpy(raw, entry, 12);
-bytes.insert(bytes.end(), raw, raw + 12);
+std::vector<int32_t> table;
+for (size_t c = 0; c < n.attrs.mult.size(); c++) {
+  table.push_back(n.inputs.size() > 2 ? g.values[n.inputs[2]].data.i32[c] : 0);
+  table.push_back(n.attrs.mult[c]);
+  table.push_back(n.attrs.shift[c]);
+}
+layout.params[id] = pool.add(table.data(), static_cast<int64_t>(table.size()) * 4);
 ```
 
-> **源码现在不太一样**：内容还是每个通道这三个数，只是先收集进一个 `table`，再一次放进常量区。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch10_codegen/codegen.cpp)。
+全部通道都放进 `table` 之后，再一次放进常量区（`pool`），`layout.params` 记下它的位置。没有 bias 就放 0，那是进阶篇才有的情况。
 
 权重的顺序是 `[输出通道, 高, 宽, 输入通道]`，所以**同一个输出通道的权重连续放在一起**。第 09 章切通道时，只要一次连续搬运就能拿到需要的部分，这是布局选择的回报。
 
@@ -76,10 +79,12 @@ in.dst = spm_addr(tile.output[k]);
 DRAM 地址的计算又是第 01 章的公式。NHWC 布局里，第 h 行从这里开始：
 
 ```cpp
-return static_cast<int32_t>(layout.value.at(value) + int64_t{r.h0} * full.w * full.c + r.c0);
+const Value& v = g.values[value];
+int64_t row = v.view_stride != 0 ? v.view_stride : int64_t{full.w} * full.c;
+return static_cast<int32_t>(layout.value.at(owner_of(g, value)) + v.view_offset + r.h0 * row + r.c0);
 ```
 
-> **源码现在多了几行**：第 19 章的多头 attention 会「只看别人的一部分」，所以还要加上那一部分的起点（`view_offset`）。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch10_codegen/codegen.cpp)，道理一样。
+`row` 是一行有几个字节，也就是 stride：平常就是 `full.w * full.c`。名字里有 `view` 的，还有 `owner_of`，是给第 19 章的：多头 attention 会「只看别人的一部分」，所以要从主人的地址，再加上那一部分的起点。这里的 CNN 没有这种情况，`view_offset` 是 0，`owner_of` 就是自己。
 
 ---
 
