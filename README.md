@@ -7,10 +7,10 @@ It takes a PyTorch model, optimizes and quantizes it, compiles it to instruction
 simulated NPU, and runs it. The C++ code has no third-party dependencies.
 
 The project doubles as a 15-chapter beginner tutorial (in Simplified Chinese) with illustrations,
-hand-worked examples, a runnable demo per chapter, and exercises with answers. Each of them also has
-a narrated video of 10 to 15 minutes on the website (Chinese; the voice is computer-generated).
-An advanced part (chapters 15 to 23; the last videos are being added) teaches the same compiler to compile
-Transformers, up to the real GPT-2 with 124 million parameters.
+hand-worked examples, a runnable demo per chapter, and exercises with answers.
+An advanced part (chapters 15 to 23) teaches the same compiler to compile Transformers, up to the real
+GPT-2 with 124 million parameters. Every chapter also has a narrated video of 10 to 15 minutes on the
+website (Chinese; the voice is computer-generated).
 
 ![Compilation pipeline](steps/ch00_overview/images/ch00_journey.svg)
 
