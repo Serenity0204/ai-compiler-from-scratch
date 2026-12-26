@@ -156,7 +156,9 @@ if(verilator_FOUND)
     add_test(NAME lint_${name} COMMAND ${VERILATOR_BIN} --lint-only ${options} --top-module ${module} ${source})
     if(TNPU_GATES)
       set(source ${CMAKE_BINARY_DIR}/gates/${name}.v)
-      set(options -Wno-fatal -Wno-lint -Wno-style ${search} --trace-depth 1)  # record only the outside
+      # --trace-depth: record only the outside. The last option switches off a simplification of long
+      # and/or/not formulas that is wrong in Verilator 5.020: `index + 4 >= n` became true too early.
+      set(options -Wno-fatal -Wno-lint -Wno-style ${search} --trace-depth 1 -fno-const-bit-op-tree)
     endif()
     verilate(tnpu_rtl SOURCES ${source} TOP_MODULE ${module} PREFIX V${name} TRACE VERILATOR_ARGS --assert ${options})
   endforeach()

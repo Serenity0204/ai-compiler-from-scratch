@@ -38,7 +38,7 @@ def synthesize(top, params=(), netlist=None):
         commands.append("chparam " + " ".join("-set " + p.replace("=", " ") for p in params) + " " + top)
     commands += [
         f"hierarchy -check -top {top}",
-        f"rename -top {top}",  # with parameters, the module has a long name now
+        *([f"rename -top {top}"] if params else []),  # with parameters, the module has a long name now
         "proc",
         "select -assert-none t:$dlatch t:$adlatch t:$dlatchsr",  # a latch is always a mistake here
         f"synth -top {top}",
