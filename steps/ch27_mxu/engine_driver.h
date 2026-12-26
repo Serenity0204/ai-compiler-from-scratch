@@ -62,6 +62,9 @@ class EngineDriver {
     return engine.cycle() - start_;
   }
 
+  // Called in every cycle, before and after the outputs of the engine settle. The DMA needs them.
+  std::function<void()> before = [] {}, after = [] {};
+
   Clocked<Engine> engine;
   std::vector<uint8_t> memory;
   std::vector<PortUse> use;  // of the last instruction
@@ -77,7 +80,9 @@ class EngineDriver {
       for (int i = 0; i < 16; i++) set_bits(engine->rsp_data, p * 128 + i * 8, 8, a.valid ? a.data[i] : 0xEE);
       set_bits(engine->req_ready, p, 1, !wait(p));
     }
+    before();
     engine.settle();
+    after();
     for (int p = 0; p < ports; p++) {
       Answer& a = answers_[static_cast<size_t>(p)];
       a.valid = false;

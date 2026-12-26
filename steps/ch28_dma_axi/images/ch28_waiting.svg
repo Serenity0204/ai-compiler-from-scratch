@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="538" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">先送出好几个要求，再慢慢等</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">读 3 行，每行 3 拍。DRAM 要想一下才能回答</text>
+<text x="32" y="112" font-size="17" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">一次只问一个</text>
+<rect x="60" y="126" width="22" height="36" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="71.0" y="149.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="84" y="126" width="158" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="164.0" y="150" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">等待</text>
+<rect x="244" y="126" width="27" height="36" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="257.5" y="149.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="273" y="126" width="27" height="36" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="286.5" y="149.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="302" y="126" width="27" height="36" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="315.5" y="149.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="336" y="170" width="22" height="36" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="347.0" y="193.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="360" y="170" width="158" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="440.0" y="194" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">等待</text>
+<rect x="520" y="170" width="27" height="36" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="533.5" y="193.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="549" y="170" width="27" height="36" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="562.5" y="193.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="578" y="170" width="27" height="36" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="591.5" y="193.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="612" y="214" width="22" height="36" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="623.0" y="237.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="636" y="214" width="158" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="716.0" y="238" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">等待</text>
+<rect x="796" y="214" width="27" height="36" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="809.5" y="237.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="825" y="214" width="27" height="36" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="838.5" y="237.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="854" y="214" width="27" height="36" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="867.5" y="237.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<line x1="884" y1="118" x2="884" y2="264" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="874" y="110" font-size="15" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">完成</text>
+<text x="32" y="308" font-size="17" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">一次问三个</text>
+<rect x="60" y="322" width="22" height="36" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="71.0" y="345.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="84" y="322" width="158" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="164.0" y="346" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">等待</text>
+<rect x="244" y="322" width="27" height="36" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="257.5" y="345.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="273" y="322" width="27" height="36" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="286.5" y="345.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="302" y="322" width="27" height="36" rx="8" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="315.5" y="345.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="84" y="366" width="22" height="36" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="95.0" y="389.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="108" y="366" width="222" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="220.0" y="390" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">等待</text>
+<rect x="332" y="366" width="27" height="36" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="345.5" y="389.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="361" y="366" width="27" height="36" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="374.5" y="389.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="390" y="366" width="27" height="36" rx="8" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text x="403.5" y="389.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="108" y="410" width="22" height="36" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="119.0" y="433.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="132" y="410" width="286" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="276.0" y="434" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">等待</text>
+<rect x="420" y="410" width="27" height="36" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="433.5" y="433.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="449" y="410" width="27" height="36" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="462.5" y="433.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<rect x="478" y="410" width="27" height="36" rx="8" fill="#EA8A0B" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="491.5" y="433.4" font-size="15" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve"></text>
+<line x1="508" y1="314" x2="508" y2="460" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="520" y="306" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">完成</text>
+<path d="M60 474 L940 474" fill="none" stroke="#5B6B82" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m5B6B82)"/>
+<text x="930" y="462" font-size="14" fill="#5B6B82" text-anchor="end" xml:space="preserve">时间</text>
+<rect x="32" y="484" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="513.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">等待的时间重叠在一起。64 行、每行 24 字节：1,733 个周期 → 242 个周期</text>
+</svg>

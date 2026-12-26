@@ -121,6 +121,8 @@ if(verilator_FOUND)
     "ch26_spm spm spm_no_turns TURNS=0"
     "ch27_mxu loop_nest"
     "ch27_mxu mxu"
+    "ch28_dma_axi cutter"
+    "ch28_dma_axi dma"
   )
   if(TNPU_GATES)
     execute_process(COMMAND ${synth} --netlists ${CMAKE_BINARY_DIR}/gates ${circuits} RESULT_VARIABLE failed)

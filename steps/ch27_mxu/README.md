@@ -325,4 +325,4 @@ MXU 有 32 万个逻辑门：阵列占一半，16 个 `requantize` 占四成。�
 
 > **面试时可以这样说**：「我把 Conv 指令做成五级并行的硬件：权重预取、输入读取、systolic array、双半区累加器和 16 路 requantize，各级之间只用 valid/ready 和少量计数信号同步。地址由参数化的多层循环产生器计算，只用加法器。我用随机指令加随机停顿，和 C++ 模拟器逐字节比较整个 scratchpad。实测还发现周期模型的漏洞：它忽略了权重加载带宽，全连接层因此低估了 10 倍。」
 
-上一章：[第 26 章　SPM](../ch26_spm/README.md)　｜　下一章：第 28 章　DMA 与 AXI4（制作中）
+上一章：[第 26 章　SPM](../ch26_spm/README.md)　｜　下一章：[第 28 章　DMA 与 AXI4](../ch28_dma_axi/README.md)
