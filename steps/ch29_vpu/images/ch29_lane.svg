@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="518" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一条 lane，四种用法</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">同一个电路，只是常数不同</text>
+<text x="500.0" y="112" font-size="21" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">结果 = 夹住 ( ( a × mult_a + b × mult_b ) ÷ 2^shift )</text>
+<text x="56" y="160" font-size="15" fill="#5B6B82" text-anchor="start" font-weight="700" xml:space="preserve">指令</text>
+<text x="226" y="160" font-size="15" fill="#5B6B82" text-anchor="start" font-weight="700" xml:space="preserve">a</text>
+<text x="376" y="160" font-size="15" fill="#5B6B82" text-anchor="start" font-weight="700" xml:space="preserve">mult_a</text>
+<text x="526" y="160" font-size="15" fill="#5B6B82" text-anchor="start" font-weight="700" xml:space="preserve">mult_b</text>
+<text x="656" y="160" font-size="15" fill="#5B6B82" text-anchor="start" font-weight="700" xml:space="preserve">shift</text>
+<text x="776" y="160" font-size="15" fill="#5B6B82" text-anchor="start" font-weight="700" xml:space="preserve">夹在</text>
+<rect x="32" y="176" width="936" height="54" rx="10" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="56" y="210" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">加法</text>
+<text x="226" y="210" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">int8</text>
+<text x="376" y="210" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">倍率 a</text>
+<text x="526" y="210" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">倍率 b</text>
+<text x="656" y="210" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">31 左右</text>
+<text x="776" y="210" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">−128 ～ 127</text>
+<rect x="32" y="238" width="936" height="54" rx="10" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="56" y="272" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">ReLU</text>
+<text x="226" y="272" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">int8</text>
+<text x="376" y="272" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">2</text>
+<text x="526" y="272" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">0</text>
+<text x="656" y="272" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">1</text>
+<text x="776" y="272" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">0 ～ 127</text>
+<rect x="32" y="300" width="936" height="54" rx="10" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="56" y="334" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">最大池化</text>
+<text x="226" y="334" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">窗口的最大值</text>
+<text x="376" y="334" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">2</text>
+<text x="526" y="334" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">0</text>
+<text x="656" y="334" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">1</text>
+<text x="776" y="334" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">−128 ～ 127</text>
+<rect x="32" y="362" width="936" height="54" rx="10" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="56" y="396" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">平均池化</text>
+<text x="226" y="396" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">窗口的总和</text>
+<text x="376" y="396" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">倍率</text>
+<text x="526" y="396" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">0</text>
+<text x="656" y="396" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">31 左右</text>
+<text x="776" y="396" font-size="16" fill="#1E293B" text-anchor="start" xml:space="preserve">−128 ～ 127</text>
+<rect x="32" y="442" width="936" height="52" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="474.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">ReLU 不需要新的电路：a × 2 ÷ 2 = a，再把负数夹成 0</text>
+</svg>

@@ -279,4 +279,4 @@ dma                    2,915             819
 
 > **面试时可以这样说**：「我写了一个 AXI4 master 的 DMA：支持任意字节对齐、2D stride 搬运、INCR burst 自动避开 4 KB 边界、多个 outstanding 读请求，以及用 credit 控制的写数据通道。DRAM 端是带可调延迟和随机反压的 C++ 模型，协议用 SVA 检查。64 行的小块搬运，outstanding 从 1 提高到 8，时间从 1,733 降到 242 个周期。」
 
-上一章：[第 27 章　完整的 MXU](../ch27_mxu/README.md)　｜　下一章：第 29 章　VPU（制作中）
+上一章：[第 27 章　完整的 MXU](../ch27_mxu/README.md)　｜　下一章：[第 29 章　VPU](../ch29_vpu/README.md)

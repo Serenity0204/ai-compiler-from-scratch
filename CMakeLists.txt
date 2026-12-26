@@ -123,6 +123,8 @@ if(verilator_FOUND)
     "ch27_mxu mxu"
     "ch28_dma_axi cutter"
     "ch28_dma_axi dma"
+    "ch29_vpu vpu_lane"
+    "ch29_vpu vpu"
   )
   if(TNPU_GATES)
     execute_process(COMMAND ${synth} --netlists ${CMAKE_BINARY_DIR}/gates ${circuits} RESULT_VARIABLE failed)
@@ -177,6 +179,7 @@ endforeach()
 
 # One test program per module.
 file(GLOB tests CONFIGURE_DEPENDS tests/test_*.cpp)
+add_custom_target(rtl_tests)  # builds all tests of the hardware part
 foreach(path ${tests})
   get_filename_component(t ${path} NAME_WE)
   set(library tnpu_compiler)
@@ -189,6 +192,9 @@ foreach(path ${tests})
   add_executable(${t} ${path})
   target_link_libraries(${t} ${library})
   add_test(NAME ${t} COMMAND ${t} WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+  if(t MATCHES "^test_rtl")
+    add_dependencies(rtl_tests ${t})
+  endif()
 endforeach()
 
 # Random models, in shards that ctest can run in parallel.
