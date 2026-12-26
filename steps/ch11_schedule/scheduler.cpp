@@ -59,15 +59,81 @@ static int64_t new_bytes(const std::vector<OrderTask>& tasks, const std::map<int
   return size.at(tasks[t].output);
 }
 
+// The same bookkeeping for large graphs (chapter 21). Instead of looking at every value again
+// after every step, it only updates the few values that the step has touched.
+class LiveValues {
+ public:
+  LiveValues(const std::vector<OrderTask>& tasks, const std::map<int, int64_t>& size, const std::vector<int>& keep)
+      : tasks_(tasks) {
+    for (const auto& entry : size) state_[entry.first].size = entry.second;
+    for (int v : keep) state_[v].keep = true;
+    for (const OrderTask& t : tasks) {
+      state_[t.output].writes_left++;
+      state_[t.output].exists = false;  // not before its first producer has run
+      for (int v : distinct(t.inputs)) state_[v].reads_left++;
+    }
+    for (const auto& entry : state_) alive_ += bytes(entry.second);
+  }
+
+  int64_t alive() const { return alive_; }
+  bool is_ready(int t) const {
+    for (int v : tasks_[t].inputs) {
+      if (state_.at(v).writes_left > 0) return false;
+    }
+    return true;
+  }
+  int64_t new_bytes(int t) const {
+    const State& out = state_.at(tasks_[t].output);
+    return out.exists ? 0 : out.size;
+  }
+  // Marks task t as done, or takes that back.
+  void run(int t) { update(t, -1); }
+  void undo(int t) { update(t, +1); }
+
+ private:
+  struct State {
+    int64_t size = 0;
+    int reads_left = 0, writes_left = 0, writes_done = 0;
+    bool exists = true, keep = false;
+  };
+  static int64_t bytes(const State& s) {
+    bool needed = s.keep || s.reads_left > 0 || s.writes_left > 0;
+    return s.exists && needed ? s.size : 0;
+  }
+  static std::vector<int> distinct(std::vector<int> v) {
+    std::sort(v.begin(), v.end());
+    v.erase(std::unique(v.begin(), v.end()), v.end());
+    return v;
+  }
+  void update(int t, int step) {
+    for (int v : distinct(tasks_[t].inputs)) {
+      State& s = state_.at(v);
+      alive_ -= bytes(s);
+      s.reads_left += step;
+      alive_ += bytes(s);
+    }
+    State& out = state_.at(tasks_[t].output);
+    alive_ -= bytes(out);
+    out.writes_left += step;
+    out.writes_done -= step;
+    out.exists = out.writes_done > 0;
+    alive_ += bytes(out);
+  }
+
+  const std::vector<OrderTask>& tasks_;
+  std::map<int, State> state_;
+  int64_t alive_ = 0;
+};
+
 int64_t peak_memory(const std::vector<OrderTask>& tasks, const std::map<int, int64_t>& size,
                     const std::vector<int>& keep, const std::vector<int>& order) {
-  TaskSet done(tasks.size(), false);
+  LiveValues live(tasks, size, keep);
   int64_t peak = 0;
   for (int t : order) {
-    check(is_ready(tasks, done, t), "peak_memory: order violates a dependency");
+    check(live.is_ready(t), "peak_memory: order violates a dependency");
     // While t runs, everything alive before it and its output exist at the same time.
-    peak = std::max(peak, alive_after(tasks, size, keep, done) + new_bytes(tasks, size, done, t));
-    done[t] = true;
+    peak = std::max(peak, live.alive() + live.new_bytes(t));
+    live.run(t);
   }
   return peak;
 }
@@ -77,14 +143,15 @@ static std::vector<int> greedy_order(const std::vector<OrderTask>& tasks,
                                      const std::vector<int>& keep) {
   std::vector<int> order;
   TaskSet done(tasks.size(), false);
+  LiveValues live(tasks, size, keep);
   while (order.size() < tasks.size()) {
     int best = -1;
     int64_t best_alive = 0;
     for (size_t t = 0; t < tasks.size(); t++) {
-      if (done[t] || !is_ready(tasks, done, static_cast<int>(t))) continue;
-      done[t] = true;  // pretend
-      int64_t alive = alive_after(tasks, size, keep, done);
-      done[t] = false;
+      if (done[t] || !live.is_ready(static_cast<int>(t))) continue;
+      live.run(static_cast<int>(t));  // pretend
+      int64_t alive = live.alive();
+      live.undo(static_cast<int>(t));
       if (best < 0 || alive < best_alive) {
         best = static_cast<int>(t);
         best_alive = alive;
@@ -92,6 +159,7 @@ static std::vector<int> greedy_order(const std::vector<OrderTask>& tasks,
     }
     check(best >= 0, "order_for_memory: cyclic dependency");
     done[best] = true;
+    live.run(best);
     order.push_back(best);
   }
   return order;
@@ -159,12 +227,12 @@ const char* sched_mode_name(SchedMode m) {
   return "?";
 }
 
-std::pair<int, int> insert_waits(std::vector<Instr>& program) {
-  std::vector<std::vector<int>> deps = build_dependencies(program);
+int insert_waits(std::vector<Instr>& program) {
+  std::vector<std::vector<int>> deps = nearest_dependencies(program);
   std::vector<int> position(program.size());  // rank of an instruction within its engine
   std::vector<VectorClock> clocks(program.size());
   std::vector<int> per_engine[kNumEngines];
-  int naive = 0, emitted = 0;
+  int emitted = 0;
 
   for (size_t j = 0; j < program.size(); j++) {
     int e = engine_of(program[j].op);
@@ -176,7 +244,6 @@ std::pair<int, int> insert_waits(std::vector<Instr>& program) {
       int k = engine_of(program[i].op);
       if (k == e) continue;  // same engine: order is automatic
       need[k] = std::max(need[k], position[i] + 1);
-      naive++;
     }
 
     VectorClock& clock = clocks[j];
@@ -202,12 +269,12 @@ std::pair<int, int> insert_waits(std::vector<Instr>& program) {
     }
     per_engine[e].push_back(static_cast<int>(j));
   }
-  return {naive, emitted};
+  return emitted;
 }
 
 static std::vector<Instr> list_schedule(const HwConfig& hw, const std::vector<Instr>& program) {
   int n = static_cast<int>(program.size());
-  std::vector<std::vector<int>> deps = build_dependencies(program);
+  std::vector<std::vector<int>> deps = nearest_dependencies(program);
   std::vector<std::vector<int>> users(n);
   std::vector<int> missing(n);  // dependencies that have not been scheduled yet
   for (int j = 0; j < n; j++) {
@@ -223,30 +290,37 @@ static std::vector<Instr> list_schedule(const HwConfig& hw, const std::vector<In
     priority[i] += instr_cycles(hw, program[i]);
   }
 
-  std::vector<bool> scheduled(n, false);
   std::vector<int64_t> ready_at(n, 0);  // when all inputs of i are available
+  std::vector<int> ready;               // instructions whose dependencies are all scheduled
+  for (int i = 0; i < n; i++) {
+    if (missing[i] == 0) ready.push_back(i);
+  }
   int64_t engine_free[kNumEngines] = {0, 0, 0};
   std::vector<Instr> result;
 
   while (static_cast<int>(result.size()) < n) {
     // Among all ready instructions, issue the one that can start earliest.
-    // Ties are broken by priority.
-    int best = -1;
+    // Ties are broken by priority, then by the original order.
+    size_t pick = 0;
     int64_t best_start = 0;
-    for (int i = 0; i < n; i++) {
-      if (scheduled[i] || missing[i] > 0) continue;
+    for (size_t r = 0; r < ready.size(); r++) {
+      int i = ready[r], best = ready[pick];
       int64_t start = std::max(ready_at[i], engine_free[engine_of(program[i].op)]);
-      if (best < 0 || start < best_start || (start == best_start && priority[i] > priority[best])) {
-        best = i;
+      bool better = start < best_start || (start == best_start && (priority[i] > priority[best] ||
+                                                                   (priority[i] == priority[best] && i < best)));
+      if (r == 0 || better) {
+        pick = r;
         best_start = start;
       }
     }
+    int best = ready[pick];
+    ready[pick] = ready.back();
+    ready.pop_back();
     int64_t end = best_start + instr_cycles(hw, program[best]);
     engine_free[engine_of(program[best].op)] = end;
-    scheduled[best] = true;
     result.push_back(program[best]);
     for (int u : users[best]) {
-      missing[u]--;
+      if (--missing[u] == 0) ready.push_back(u);
       ready_at[u] = std::max(ready_at[u], end);
     }
   }

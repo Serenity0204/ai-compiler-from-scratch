@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <map>
+#include <sstream>
 #include <tuple>
 
 #include "ch08_memory/memory_planner.h"
@@ -293,6 +294,18 @@ TilingPlan build_tiling(const Graph& g, const Group& group, const HwConfig& hw, 
   return plan;
 }
 
+std::string tiling_key(const Graph& g, const Group& group) {
+  std::ostringstream key;
+  auto add_value = [&](int id) { key << shape_str(g.values[id].shape) << "/" << g.values[id].view_stride << " "; };
+  for (int id : group.nodes) {
+    const Node& n = g.nodes[id];
+    key << op_name(n.op) << " " << n.attrs.kernel << " " << n.attrs.stride << " " << n.attrs.pad << " ";
+    for (int in : n.inputs) add_value(in);
+    add_value(n.output);
+  }
+  return key.str();
+}
+
 bool choose_tiling(const Graph& g, const Group& group, const HwConfig& hw, bool double_buffer,
                    TilingPlan& best) {
   Hwc full = hwc_of(g.values[group_output(g, group)].shape);
@@ -316,9 +329,15 @@ bool choose_tiling(const Graph& g, const Group& group, const HwConfig& hw, bool 
   }
 
   bool found = false;
+  int64_t store_startup = hw.dma_startup + 1;  // every tile has at least one DMA
   for (int c : c_sizes) {
     if (found && c < hw.mxu_cols) break;  // no need for the last resort
     for (int h : h_sizes) {
+      // Large models have thousands of candidates (chapter 21). Two cheap tests avoid most of the
+      // work: a result that does not fit, and so many tiles that the DMA alone takes too long.
+      if (int64_t{h} * full.w * c > hw.spm_bytes) continue;
+      int64_t tiles = int64_t{(full.h + h - 1) / h} * ((full.c + c - 1) / c);
+      if (found && tiles * store_startup >= best.estimated_cycles) continue;
       for (bool channels_outer : {true, false}) {
         TilingPlan plan = build_tiling(g, group, hw, h, c, channels_outer, double_buffer);
         if (plan.spm_bytes > hw.spm_bytes) continue;

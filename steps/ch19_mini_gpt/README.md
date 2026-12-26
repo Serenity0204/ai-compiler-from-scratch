@@ -216,7 +216,7 @@ after:   6 Add  12 CausalSoftmax  3 Concat  3 Gelu  7 LayerNorm  43 MatMul  36 S
 越低越好。Demo 的第 4 段，用 16 段、每段 64 个字的新文字测量：
 
 ```
-average loss: float32 1.449, int8 1.450. A model that knows nothing: 4.174
+average loss: float32 1.449, int8 1.451. A model that knows nothing: 4.174
 16 of 16 windows are bit-exact with the interpreter
 ```
 
@@ -272,15 +272,15 @@ std::vector<int> TextGenerator::generate(std::vector<int> ids, int count, const 
 ```
 ROMEO:
 Tyre is; and I may do him considered you.
-Well, father, thou wilt show thy brother?
+Well, father, thou wilt should keep myself,
+So sound not for use the toward with power.
 
-GLOUCESTER:
-Why, in God and alike the royal for thine.
-The cries of his daughter from my earth,
-How well heard to t
+CLARENCE:
+Not like that he country the name!
+Where do now I am for a 
 ```
 
-意思不通，但是别忘了，它只有 35 万个参数，而且是**一个字母一个字母**写的。没有人教过它英文单词怎么拼、剧本要换行、角色的名字要大写加冒号。这些全部是它自己学会的。
+意思不通，但是别忘了，它只有 35 万个参数，而且是**一个字母一个字母**写的。没有人教过它英文单词怎么拼、剧本要换行、角色的名字要大写加冒号。这些全部是它自己学会的。（在你的电脑上，浮点数的舍入可能有一点点不同，写出来的句子也就可能不一样。）
 
 **而且从头到尾，都是我们自己的编译器、在我们自己的芯片上、只用 int8 算出来的。**
 

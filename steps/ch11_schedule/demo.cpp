@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <string>
 
+#include "ch10_codegen/dependencies.h"
 #include "common/demo_util.h"
 #include "common/svg.h"
 
@@ -42,8 +43,12 @@ int main(int argc, char** argv) {
   std::printf("\n== 3. How many waits are really needed? ==\n");
   std::vector<Instr> p = results.back().program.instrs;
   for (Instr& in : p) in.wait[0] = in.wait[1] = in.wait[2] = 0;
-  std::pair<int, int> waits = insert_waits(p);
-  std::printf("  dependencies between engines: %d, waits emitted: %d\n", waits.first, waits.second);
+  std::vector<std::vector<int>> deps = build_dependencies(p);
+  int between_engines = 0;
+  for (size_t j = 0; j < p.size(); j++) {
+    for (int i : deps[j]) between_engines += engine_of(p[i].op) != engine_of(p[j].op);
+  }
+  std::printf("  dependencies between engines: %d, waits emitted: %d\n", between_engines, insert_waits(p));
 
   if (argc > 1) {
     std::vector<TimelineRow> rows;

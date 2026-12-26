@@ -1,6 +1,7 @@
 // tiling.h - Cuts a group into pieces ("tiles") that fit into the scratchpad.
 #pragma once
 
+#include <string>
 #include <vector>
 
 #include "ch07_fusion/fusion.h"
@@ -74,6 +75,10 @@ TilingPlan build_tiling(const Graph& g, const Group& group, const HwConfig& hw, 
 // Returns false if nothing fits into the scratchpad.
 bool choose_tiling(const Graph& g, const Group& group, const HwConfig& hw, bool double_buffer,
                    TilingPlan& best);
+
+// Two groups with the same key have the same best tiling. The 12 layers of GPT-2 are all alike, so
+// the compiler searches only once (chapter 21).
+std::string tiling_key(const Graph& g, const Group& group);
 
 // True if ops[k] of the group is a Relu that the previous instruction does for free.
 bool is_fused_relu(const Graph& g, const Group& group, size_t k);

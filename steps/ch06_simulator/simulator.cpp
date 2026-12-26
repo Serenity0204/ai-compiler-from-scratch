@@ -4,6 +4,7 @@
 #include <cstring>
 #include <string>
 
+#include "ch03_interpreter/parallel.h"
 #include "ch05_quantize/quant_math.h"
 #include "ch01_graph/tensor.h"  // check()
 
@@ -57,7 +58,9 @@ void Simulator::exec_conv(const Instr& in) {
   int64_t weight_row = int64_t{in.kernel} * in.in_c;        // one kernel row, all input channels
   int64_t weight_channel = weight_row * in.kernel;          // one output channel
 
-  for (int oc = 0; oc < in.out_c; oc++) {
+  int64_t work = int64_t{in.out_c} * in.out_h * in.out_w * weight_channel;
+  parallel_for(in.out_c, work, [&](int first, int last) {
+  for (int oc = first; oc < last; oc++) {
     int32_t p[3];  // bias, mult, shift
     std::memcpy(p, &spm_[in.params + oc * 12], 12);
     const int8_t* w = weights + oc * weight_channel;
@@ -81,6 +84,7 @@ void Simulator::exec_conv(const Instr& in) {
       }
     }
   }
+  });
 }
 
 void Simulator::exec_vector(const Instr& in) {

@@ -301,4 +301,4 @@ mini GPT 最多看 64 个 token。满了之后，我们保留最近的一半，�
 
 > **面试时可以这样说**：「我为编译器加上 KV cache 支持。图里用 SSA 形式的 Append 表示更新，后端把它变成原地写入；ISA 增加一个 position 寄存器，让静态编译的程序处理增长的序列，依赖分析则保守地覆盖所有位置。prefill 和 decode 是两个一起编译的程序，常量去重、共用 cache 地址与量化参数。结果和没有 cache 时逐位相同，MAC 少 64 倍，但周期只少 3 倍，因为 decode 受限于内存带宽。」
 
-上一章：[第 19 章　完整的 mini GPT](../ch19_mini_gpt/README.md)　｜　下一章：第 21 章　载入真正的 GPT-2（正在写）
+上一章：[第 19 章　完整的 mini GPT](../ch19_mini_gpt/README.md)　｜　下一章：[第 21 章　载入真正的 GPT-2](../ch21_gpt2/README.md)

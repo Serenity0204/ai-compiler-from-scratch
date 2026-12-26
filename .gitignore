@@ -5,3 +5,4 @@ __pycache__/
 node_modules
 tools/video/out/
 video_out/
+models/gpt2/

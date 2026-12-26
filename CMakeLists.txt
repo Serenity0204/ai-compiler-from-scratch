@@ -31,6 +31,8 @@ add_library(tnpu_runtime
   steps/ch18_nonlinear/layer_norm_i8.cpp
 )
 target_include_directories(tnpu_runtime PUBLIC steps)
+find_package(Threads REQUIRED)  # large models are simulated on all CPU cores, see chapter 21
+target_link_libraries(tnpu_runtime PUBLIC Threads::Threads)
 
 # Everything needed to COMPILE a model.
 add_library(tnpu_compiler
@@ -59,6 +61,8 @@ add_library(tnpu_compiler
   steps/ch19_mini_gpt/views.cpp
   steps/ch20_kv_cache/append.cpp
   steps/ch20_kv_cache/cached_gpt.cpp
+  steps/ch21_gpt2/bpe.cpp
+  steps/ch21_gpt2/nearest_dependencies.cpp
   steps/common/svg.cpp
 )
 target_link_libraries(tnpu_compiler PUBLIC tnpu_runtime)

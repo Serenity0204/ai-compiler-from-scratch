@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="458" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">D 需要等 A 吗？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">四条指令先后使用同一块内存</text>
+<path d="M200 180 L200 116 L870 116 L870 176" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#mDC2F45)"/>
+<text x="535" y="106" font-size="16" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">D 等 A：不用记，已经保证了</text>
+<rect x="50" y="176" width="140" height="78" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="120.0" y="214.64" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">A</text>
+<text x="120.0" y="234.64" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">写入　0x100–0x1FF</text>
+<rect x="290" y="176" width="140" height="78" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="360.0" y="214.64" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">B</text>
+<text x="360.0" y="234.64" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">读取　0x100–0x1FF</text>
+<rect x="530" y="176" width="140" height="78" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.6"/>
+<text x="600.0" y="214.64" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">C</text>
+<text x="600.0" y="234.64" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">写入　0x100–0x1FF</text>
+<rect x="770" y="176" width="140" height="78" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="840.0" y="214.64" font-size="24" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">D</text>
+<text x="840.0" y="234.64" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">读取　0x100–0x1FF</text>
+<path d="M190 214 L286 214" fill="none" stroke="#0E9F6E" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<path d="M430 214 L526 214" fill="none" stroke="#0E9F6E" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<path d="M670 214 L766 214" fill="none" stroke="#0E9F6E" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#m0E9F6E)"/>
+<rect x="32" y="290" width="936" height="64" rx="10" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="500" y="329" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">D 等 C，C 等 B，B 等 A。C 写过整块之后，A 和 B 的记录就可以丢掉</text>
+<rect x="32" y="374" width="936" height="70" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="402.5" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">以前：16,604 条指令两两比较，大约 1.4 亿次</text>
+<text x="500.0" y="427.5" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">现在：每块内存只记得最近的几个使用者</text>
+</svg>

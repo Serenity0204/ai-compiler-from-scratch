@@ -108,13 +108,21 @@ static Unit plan_unit(const Graph& int8_graph, const CompileOptions& opt) {
   // 1. Fusion and tiling. If a fused chain cannot fit into the scratchpad, shorten it.
   std::vector<Group> groups = fuse_ops(g, opt.fuse);
   std::vector<TilingPlan> tilings;
+  std::map<std::string, TilingPlan> known;  // groups of earlier layers with the same shapes
   for (size_t i = 0; i < groups.size(); i++) {
     TilingPlan plan;
+    auto same = known.find(tiling_key(g, groups[i]));
+    if (same != known.end()) {
+      const TilingPlan& t = same->second;
+      tilings.push_back(build_tiling(g, groups[i], opt.hw, t.tile_h, t.tile_c, t.channels_outer, opt.double_buffer));
+      continue;
+    }
     while (!choose_tiling(g, groups[i], opt.hw, opt.double_buffer, plan)) {
       check(groups[i].nodes.size() > 1, "'" + group_name(g, groups[i]) +
                                             "' does not fit into the scratchpad, even with the smallest tile");
       split_group(groups, static_cast<int>(i));
     }
+    known[tiling_key(g, groups[i])] = plan;
     tilings.push_back(plan);
   }
 
@@ -229,13 +237,13 @@ std::vector<CompileResult> compile_int8_graphs(const std::vector<Graph>& graphs,
     p.input_addr = u.layout.value.at(u.npu_input);
     if (u.npu_output >= 0) p.output_addr = u.layout.value.at(u.npu_output);
     generate_code(u, opt);
-    results.push_back(r);
+    results.push_back(std::move(r));
   }
   return results;
 }
 
 CompileResult compile_int8_graph(const Graph& int8_graph, const CompileOptions& opt) {
-  return compile_int8_graphs({int8_graph}, opt)[0];
+  return std::move(compile_int8_graphs({int8_graph}, opt)[0]);
 }
 
 CompileResult compile_model(Graph g, const std::vector<Tensor>& calibration,

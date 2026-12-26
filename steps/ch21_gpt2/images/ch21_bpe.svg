@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="998" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">BPE：从字母开始，一步一步合并</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">每次选「编号最小」的那一对，因为编号小的比较常见</text>
+<rect x="60" y="92" width="62" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="91.0" y="121.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">␣</text>
+<rect x="130" y="92" width="62" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="161.0" y="121.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">l</text>
+<rect x="200" y="92" width="62" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="231.0" y="121.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">o</text>
+<rect x="270" y="92" width="62" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="301.0" y="121.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">w</text>
+<rect x="340" y="92" width="62" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="371.0" y="121.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">e</text>
+<rect x="410" y="92" width="62" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="441.0" y="121.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">s</text>
+<rect x="480" y="92" width="62" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="511.0" y="121.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">t</text>
+<text x="600" y="121" font-size="17" fill="#1E293B" text-anchor="start" xml:space="preserve">e ＋ s 是第 19 号</text>
+<rect x="60" y="150" width="62" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="91.0" y="179.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">␣</text>
+<rect x="130" y="150" width="62" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="161.0" y="179.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">l</text>
+<rect x="200" y="150" width="62" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="231.0" y="179.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">o</text>
+<rect x="270" y="150" width="62" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="301.0" y="179.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">w</text>
+<rect x="340" y="150" width="132" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="406.0" y="179.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">es</text>
+<rect x="480" y="150" width="62" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="511.0" y="179.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">t</text>
+<text x="600" y="179" font-size="17" fill="#1E293B" text-anchor="start" xml:space="preserve">␣ ＋ l 是第 45 号</text>
+<rect x="60" y="208" width="132" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="126.0" y="237.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">␣l</text>
+<rect x="200" y="208" width="62" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="231.0" y="237.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">o</text>
+<rect x="270" y="208" width="62" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="301.0" y="237.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">w</text>
+<rect x="340" y="208" width="132" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="406.0" y="237.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">es</text>
+<rect x="480" y="208" width="62" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="511.0" y="237.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">t</text>
+<text x="600" y="237" font-size="17" fill="#1E293B" text-anchor="start" xml:space="preserve">o ＋ w 是第 67 号</text>
+<rect x="60" y="266" width="132" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="126.0" y="295.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">␣l</text>
+<rect x="200" y="266" width="132" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="266.0" y="295.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">ow</text>
+<rect x="340" y="266" width="132" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="406.0" y="295.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">es</text>
+<rect x="480" y="266" width="62" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="511.0" y="295.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">t</text>
+<text x="600" y="295" font-size="17" fill="#1E293B" text-anchor="start" xml:space="preserve">es ＋ t 是第 140 号</text>
+<rect x="60" y="324" width="132" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="126.0" y="353.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">␣l</text>
+<rect x="200" y="324" width="132" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="266.0" y="353.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">ow</text>
+<rect x="340" y="324" width="202" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.6"/>
+<text x="441.0" y="353.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">est</text>
+<text x="600" y="353" font-size="17" fill="#1E293B" text-anchor="start" xml:space="preserve">␣l ＋ ow 是第 1622 号</text>
+<rect x="60" y="382" width="272" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="196.0" y="411.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">␣low</text>
+<rect x="340" y="382" width="202" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.6"/>
+<text x="441.0" y="411.56" font-size="21" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">est</text>
+<text x="600" y="411" font-size="17" fill="#1E293B" text-anchor="start" xml:space="preserve">␣low ＋ est 是第 8761 号</text>
+<rect x="60" y="440" width="482" height="44" rx="8" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="301.0" y="469.56" font-size="21" fill="white" text-anchor="middle" font-weight="700" xml:space="preserve">␣lowest</text>
+<text x="600" y="469" font-size="17" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">一个 token</text>
+<rect x="32" y="502" width="936" height="46" rx="10" fill="#F1F5F9"/>
+<text x="500.0" y="531.0" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">␣ 代表空格。英文单词前面的空格，也是 token 的一部分</text>
+</svg>

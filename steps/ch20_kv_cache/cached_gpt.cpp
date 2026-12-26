@@ -81,7 +81,7 @@ CachedPrograms compile_cached_gpt(const GptWeights& w, int context, int chunk, c
   };
   std::vector<CompileResult> r = compile_int8_graphs(
       {quantize(build_cached_gpt_graph(w, chunk, context, false)), quantize(build_cached_gpt_graph(w, 1, context, true))}, o);
-  return {r[0], r[1], chunk, context};
+  return {std::move(r[0]), std::move(r[1]), chunk, context};
 }
 
 std::vector<float> CachedGenerator::start(const std::vector<int>& ids) {

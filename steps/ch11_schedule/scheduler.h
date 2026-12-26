@@ -37,8 +37,8 @@ enum class SchedMode {
 const char* sched_mode_name(SchedMode m);
 
 // Fills in the wait[] fields, leaving out the ones already implied by others.
-// Returns {number of waits needed naively, number of waits actually emitted}.
-std::pair<int, int> insert_waits(std::vector<Instr>& program);
+// Returns the number of waits.
+int insert_waits(std::vector<Instr>& program);
 
 // Reorders (for List) and synchronizes the program.
 std::vector<Instr> schedule_instructions(const HwConfig& hw, const std::vector<Instr>& program,

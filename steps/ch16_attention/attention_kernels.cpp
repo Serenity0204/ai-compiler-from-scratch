@@ -4,6 +4,7 @@
 #include <cmath>
 
 #include "ch03_interpreter/interpreter.h"
+#include "ch03_interpreter/parallel.h"
 #include "ch05_quantize/quant_math.h"
 
 namespace tnpu {
@@ -13,15 +14,15 @@ static Tensor matmul_f32(const Tensor& a, const Tensor& b, const Tensor* bias, f
                          const Shape& out_shape) {
   Tensor out = make_tensor(DType::F32, out_shape);
   int rows = out_shape[1], cols = out_shape[2], depth = a.shape.back();
-  for (int t = 0; t < rows; t++) {
-    for (int s = 0; s < cols; s++) {
-      const float* x = &a.f32[int64_t{t} * depth];
+  parallel_for(cols, int64_t{rows} * cols * depth, [&](int first, int last) {
+    for (int s = first; s < last; s++) {
       const float* w = &b.f32[int64_t{s} * depth];
-      float sum = 0.0f;
-      for (int d = 0; d < depth; d++) sum += x[d] * w[d];
-      out.f32[int64_t{t} * cols + s] = alpha * sum + (bias != nullptr ? bias->f32[s] : 0.0f);
+      for (int t = 0; t < rows; t++) {
+        float sum = fast_dot(&a.f32[int64_t{t} * depth], w, depth);
+        out.f32[int64_t{t} * cols + s] = alpha * sum + (bias != nullptr ? bias->f32[s] : 0.0f);
+      }
     }
-  }
+  });
   return out;
 }
 
@@ -29,15 +30,17 @@ static Tensor matmul_i8(const Tensor& a, const Tensor& b, const Tensor* bias, co
                         const Shape& out_shape) {
   Tensor out = make_tensor(DType::I8, out_shape);
   int rows = out_shape[1], cols = out_shape[2], depth = a.shape.back();
-  for (int t = 0; t < rows; t++) {
-    for (int s = 0; s < cols; s++) {
-      const int8_t* x = &a.i8[int64_t{t} * depth];
+  parallel_for(cols, int64_t{rows} * cols * depth, [&](int first, int last) {
+    for (int s = first; s < last; s++) {
       const int8_t* w = &b.i8[int64_t{s} * depth];
-      int32_t acc = bias != nullptr ? bias->i32[s] : 0;
-      for (int d = 0; d < depth; d++) acc += int32_t{x[d]} * w[d];
-      out.i8[int64_t{t} * cols + s] = clamp_i8(requantize(acc, attrs.mult[s], attrs.shift[s]), -128, 127);
+      for (int t = 0; t < rows; t++) {
+        const int8_t* x = &a.i8[int64_t{t} * depth];
+        int32_t acc = bias != nullptr ? bias->i32[s] : 0;
+        for (int d = 0; d < depth; d++) acc += int32_t{x[d]} * w[d];
+        out.i8[int64_t{t} * cols + s] = clamp_i8(requantize(acc, attrs.mult[s], attrs.shift[s]), -128, 127);
+      }
     }
-  }
+  });
   return out;
 }
 
