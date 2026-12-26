@@ -1,5 +1,6 @@
 // Chapter 13: MLIR.
 // uses: steps/ch13_mlir/images/ch13_lowering.svg, steps/ch13_mlir/images/ch13_anatomy.svg, steps/ch13_mlir/mlir_export.cpp, ./build/ch13_mlir
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 13 章 连接 MLIR';
 const DIR = 'steps/ch13_mlir/', SRC = DIR + 'mlir_export.cpp', OUT = './build/ch13_mlir';
@@ -210,4 +211,4 @@ summaryScene([
   ['很多层方言，一步一步往下降', '它的核心，是有很多层的方言，一步一步往下降。'],
   ['我们的 IR，都能一对一对应过去', '我们自己写的 IR，每一个概念，都能一对一对应过去。'],
   ['直接输出文字，就能连接', '而且，只要直接输出文字，就能连接，不需要依赖它的库。'],
-], ['下一章：全部串起来', '下一章，也是最后一章。我们要把所有的东西，全部串起来。']);
+], ['下一章：全部串起来', '下一章，也是基础篇的最后一章。我们要把所有的东西，全部串起来。']);

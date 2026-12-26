@@ -1,5 +1,6 @@
 // Chapter 10: code generation.
 // uses: steps/ch10_codegen/images/ch10_codegen.svg, steps/ch10_codegen/codegen.cpp, steps/ch10_codegen/dependencies.cpp, ./build/ch10_codegen
+// code of: 79c28a3
 'use strict';
 window.CHAPTER = 'TinyNPU · 第 10 章 代码生成';
 const DIR = 'steps/ch10_codegen/', SRC = DIR + 'codegen.cpp', OUT = './build/ch10_codegen';
@@ -8,10 +9,10 @@ const frame = (cx, cy, w, h, pal) => { const b = box(cx, cy, w, h, '', pal, { r:
 opening(10, '代码生成', '把计划，变成真正的指令', '大家好，这是第 10 章，代码生成。今天我们要把前面所有的计划，翻译成芯片真正看得懂的指令，并且找出，哪些指令必须互相等待。');
 
 scene('手上只有计划', () => {
-  heading('芯片看不懂计划，只认得七种指令', { on: true });
+  heading('芯片看不懂计划，只认得几种指令', { on: true });
   const p = [['融合', '哪些运算一组', MXU], ['内存规划', '数据放在哪里', SPM], ['切块', '切成几块', DMA]].map(([a, b, c], i) => box(380, 300 + i * 170, 480, 130, a, c, { size: 44, sub: b })), q = box(1500, 470, 540, 420, '', GRAY, { r: 16 }), t = ['DMA load', 'DMA load', 'MXU conv', 'DMA store'].map((s, i) => box(1500, 330 + i * 94, 440, 74, s, s[0] === 'M' ? MXU : DMA, { size: 34, mono: true, solid: true })), l = arrow([[640, 470], [1210, 470]], { width: 9, head: 28, color: MXU[0] }), n = text(925, 420, '代码生成', { size: 48, weight: 700, color: MXU[0] });
   say('到目前为止，我们手上只有计划。哪些运算一组，数据放在哪里，要切成几块。', { '哪些': () => p[0].show(), '放在': () => p[1].show(), '切成': () => p[2].show() });
-  say('但是芯片看不懂计划，它只认得七种指令。');
+  say('但是芯片看不懂计划，它只认得第 06 章的那几种指令。');
   say('照着计划，把指令一条一条写出来，这个步骤，就叫做代码生成。英文是 code generation，简称 codegen。', { '写出来': () => { l.to({ p: 1 }); q.show(); showAll(t, 0.3); }, '代码生成': () => n.show() });
   const k = text(960, 790, '菜单和备料都讨论完了，现在写每个人的步骤单', { size: 40, color: SOFT });
   say('就好像前面几章，都在讨论菜单和备料。现在，要写出厨房里，每个人照着做的步骤单。', { '步骤单': () => k.show() });

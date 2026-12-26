@@ -1,6 +1,6 @@
 {
  "ch00": {
-  "duration": 775,
+  "duration": 786,
   "sections": [
    {
     "title": "开场",
@@ -39,44 +39,44 @@
     "start": 342.0
    },
    {
-    "title": "十五章的安排",
+    "title": "基础篇的十五章",
     "start": 371.6
    },
    {
     "title": "做完会得到什么",
-    "start": 419.8
+    "start": 430.2
    },
    {
     "title": "怎么学这套教程",
-    "start": 474.0
+    "start": 484.4
    },
    {
     "title": "需要先会什么？",
-    "start": 498.7
+    "start": 509.1
    },
    {
     "title": "准备环境",
-    "start": 542.4
+    "start": 552.8
    },
    {
     "title": "项目怎么看",
-    "start": 583.1
+    "start": 593.5
    },
    {
     "title": "两个小例外",
-    "start": 613.3
+    "start": 624.0
    },
    {
     "title": "动动脑",
-    "start": 653.3
+    "start": 664.0
    },
    {
     "title": "动动脑",
-    "start": 701.8
+    "start": 712.5
    },
    {
     "title": "小结",
-    "start": 736.6
+    "start": 747.3
    }
   ]
  },
@@ -550,7 +550,7 @@
   ]
  },
  "ch06": {
-  "duration": 732,
+  "duration": 736,
   "sections": [
    {
     "title": "开场",
@@ -582,55 +582,55 @@
    },
    {
     "title": "一条指令长什么样？",
-    "start": 255.1
+    "start": 259.3
    },
    {
     "title": "跳着搬",
-    "start": 284.8
+    "start": 289.1
    },
    {
     "title": "三个引擎怎么互相等？",
-    "start": 322.9
+    "start": 327.1
    },
    {
     "title": "模拟器：两个分开的问题",
-    "start": 371.2
+    "start": 375.4
    },
    {
     "title": "简化的模型",
-    "start": 409.6
+    "start": 413.9
    },
    {
     "title": "竞态检查",
-    "start": 426.8
+    "start": 431.0
    },
    {
     "title": "跑起来：手写五条指令",
-    "start": 469.4
+    "start": 473.6
    },
    {
     "title": "谁是瓶颈？",
-    "start": 511.6
+    "start": 515.8
    },
    {
     "title": "常见错误",
-    "start": 538.4
+    "start": 542.6
    },
    {
     "title": "手写的程序长什么样？",
-    "start": 579.5
+    "start": 583.7
    },
    {
     "title": "动动脑",
-    "start": 619.6
+    "start": 623.8
    },
    {
     "title": "动动脑",
-    "start": 657.2
+    "start": 661.4
    },
    {
     "title": "小结",
-    "start": 690.6
+    "start": 694.9
    }
   ]
  },
@@ -886,7 +886,7 @@
   ]
  },
  "ch10": {
-  "duration": 666,
+  "duration": 667,
   "sections": [
    {
     "title": "开场",
@@ -898,71 +898,71 @@
    },
    {
     "title": "先安排 DRAM",
-    "start": 61.3
+    "start": 62.3
    },
    {
     "title": "布局选择的回报",
-    "start": 97.8
+    "start": 98.8
    },
    {
     "title": "每个 tile 的模板",
-    "start": 125.4
+    "start": 126.4
    },
    {
     "title": "代码：只载入刚出生的",
-    "start": 163.3
+    "start": 164.3
    },
    {
     "title": "代码：填地址",
-    "start": 191.4
+    "start": 192.4
    },
    {
     "title": "手算一个地址",
-    "start": 229.0
+    "start": 230.0
    },
    {
     "title": "谁必须等谁？",
-    "start": 269.0
+    "start": 270.0
    },
    {
     "title": "真依赖与假依赖",
-    "start": 317.3
+    "start": 318.3
    },
    {
     "title": "代码：两两比较",
-    "start": 352.2
+    "start": 353.2
    },
    {
     "title": "跑起来：缓冲区",
-    "start": 394.8
+    "start": 395.8
    },
    {
     "title": "跑起来：指令",
-    "start": 421.8
+    "start": 422.8
    },
    {
     "title": "跑起来：依赖",
-    "start": 454.4
+    "start": 455.4
    },
    {
     "title": "看完整的程序",
-    "start": 489.0
+    "start": 490.0
    },
    {
     "title": "常见错误",
-    "start": 516.7
+    "start": 517.7
    },
    {
     "title": "动动脑",
-    "start": 558.2
+    "start": 559.2
    },
    {
     "title": "动动脑",
-    "start": 593.3
+    "start": 594.3
    },
    {
     "title": "小结",
-    "start": 626.8
+    "start": 627.8
    }
   ]
  },
@@ -1206,7 +1206,7 @@
   ]
  },
  "ch14": {
-  "duration": 634,
+  "duration": 640,
   "sections": [
    {
     "title": "开场",
@@ -1214,79 +1214,79 @@
    },
    {
     "title": "一条命令，走完全程",
-    "start": 14.8
+    "start": 15.7
    },
    {
     "title": "编译器的输出",
-    "start": 39.4
+    "start": 40.2
    },
    {
     "title": "执行的输出",
-    "start": 81.4
+    "start": 82.2
    },
    {
     "title": "常用的选项",
-    "start": 104.8
+    "start": 105.6
    },
    {
     "title": "整个编译器，一个函数",
-    "start": 140.6
+    "start": 141.4
    },
    {
     "title": "消融实验",
-    "start": 171.2
+    "start": 172.0
    },
    {
     "title": "CNN：快 2.14 倍",
-    "start": 190.9
+    "start": 191.7
    },
    {
     "title": "流量变多，却变快了？",
-    "start": 230.9
+    "start": 231.7
    },
    {
     "title": "MLP：只快 1%，为什么？",
-    "start": 266.0
+    "start": 266.8
    },
    {
     "title": "真正有效的方法",
-    "start": 296.8
+    "start": 297.6
    },
    {
     "title": "准确率",
-    "start": 331.5
+    "start": 332.3
    },
    {
     "title": "诚实地说明限制",
-    "start": 352.8
+    "start": 353.6
    },
    {
     "title": "怎么写进简历？",
-    "start": 392.6
+    "start": 394.0
    },
    {
     "title": "面试题：图级和指令级",
-    "start": 439.3
+    "start": 440.7
    },
    {
     "title": "面试题：融合和 scratchpad",
-    "start": 468.7
+    "start": 470.1
    },
    {
     "title": "面试题：你怎么确定它是对的？",
-    "start": 510.7
+    "start": 512.2
    },
    {
     "title": "接下来可以做什么？",
-    "start": 545.9
+    "start": 547.3
    },
    {
     "title": "全书回顾",
-    "start": 579.9
+    "start": 584.2
    },
    {
     "title": "恭喜你",
-    "start": 611.9
+    "start": 616.2
    }
   ]
  },

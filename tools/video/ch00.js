@@ -106,21 +106,23 @@ scene('编译期与运行期', () => {
   say('AI 编译器的策略，就是把所有能提前想好的事，全部搬到编译期想完。', { '全部搬到': () => { m.show(); ar.to({ p: 1 }); } });
 });
 
-scene('十五章的安排', () => {
-  heading('十五章的安排', { on: true, y: 100, size: 40 });
+scene('基础篇的十五章', () => {
+  heading('基础篇的十五章', { on: true, y: 100, size: 40 });
   const parts = [['开始', ['00 地图', '01 计算图', '02 导入模型', '03 解释器'], GRAY], ['让模型变小', ['04 图优化', '05 int8 量化'], MXU], ['认识硬件', ['06 TinyNPU 与模拟器'], DMA], ['为硬件编译', ['07 融合', '08 内存规划', '09 切块', '10 代码生成', '11 调度'], SPM], ['跑起来', ['12 Runtime', '13 MLIR', '14 全部串起来'], VPU]];
   const rows = parts.map(([name, list, pal], r) => { const y = 215 + r * 143; let x = 480; return [text(400, y, name, { size: 38, weight: 700, anchor: 'end' }), ...list.map(s => { const w = 60 + [...s].reduce((n, c) => n + (c.charCodeAt(0) < 128 ? 18 : 33), 0); const b = box(x + w / 2, y, w, 84, s, pal, { size: 32 }); x += w + 20; return b; })]; });
   const on = i => () => showAll(rows[i], 0.12);
-  say('整套教程，一共有十五章。');
+  const more = text(960, 895, '学完以后 → 进阶篇：让同一个编译器，编译 GPT-2', { size: 38, weight: 700, color: MXU[0] });
+  say('这套教程，先从基础篇开始，一共有十五章。');
   say('前面几章打地基。用 C++ 表示一个模型，把它从 PyTorch 导进来，再写一个最简单的解释器，当作标准答案。', { '打地基': on(0) });
   say('接着让模型变小，也就是图优化和量化。', { '让模型': on(1) });
   say('第 06 章认识我们的芯片，并且写一个模拟器来扮演它。', { '认识': on(2) });
   say('然后是最精彩的部分。融合、内存规划、切块、代码生成，还有调度。', { '融合': on(3) });
   say('最后，写出 runtime，和业界的编译器框架 MLIR 接起来，再把全部串成一个完整的项目。', { 'runtime': on(4) });
+  say('学完基础篇以后，还有进阶的内容。我们会教同一个编译器，编译真正的 GPT-2。', { '进阶': () => more.show() });
   say('每一章都有插图、手算的例子、代码、可以执行的 demo，还有练习和答案。');
 });
 
-files['终端'] = '# Ubuntu / Debian / WSL\nsudo apt install g++ cmake\n\n# macOS\nxcode-select --install && brew install cmake\n\ncmake -S . -B build\ncmake --build build\nctest --test-dir build\n\n100% tests passed, 0 tests failed out of 24';
+files['终端'] = '# Ubuntu / Debian / WSL\nsudo apt install g++ cmake\n\n# macOS\nxcode-select --install && brew install cmake\n\ncmake -S . -B build\ncmake --build build\nctest --test-dir build\n\n100% tests passed, 0 tests failed';
 files['项目目录'] = 'steps/\n  ch01_graph/\n    README.md               这一章的教程\n    tensor.h  tensor.cpp    这一章实现的模块\n    graph.h   graph.cpp\n    demo.cpp                这一章的 demo\n    images/                 插图\n  ch02_import/ ...\ntests/                      自动测试\nmodels/                     训练好的模型与测试图片';
 scene('做完会得到什么', () => {
   const h = heading('手写数字识别，在我们自己的芯片上');
@@ -166,7 +168,7 @@ scene('项目怎么看', () => {
   c.show(); c.reveal('steps/', 'models/', 0.06);
   say('项目的结构很简单。每一章就是一个文件夹。教程、代码、demo 和插图，全部放在一起。', { '每一章': () => c.focus('ch01_graph/', 'images/'), '教程': () => c.focus('README.md'), '代码': () => c.focus('tensor.h', 'graph.h'), 'demo': () => c.focus('demo.cpp'), '插图': () => c.focus('images/') });
   c.unfocus();
-  say('代码没有重复。后面的章节，会直接引用前面的文件。所以十五章加起来，就是同一个完整的项目。');
+  say('代码没有重复。后面的章节，会直接引用前面的文件。所以所有的章节加起来，就是同一个完整的项目。');
   const tip = text(960, 820, '先看 .h（能做什么），再看 .cpp（怎么做）', { size: 44, weight: 600, color: MXU[0] });
   say('读代码的时候，建议先看头文件。头文件告诉你，它能做什么。实现的文件，才告诉你怎么做。', { '头文件': () => tip.show() });
 });
@@ -175,7 +177,7 @@ scene('两个小例外', () => {
   heading('每一章，只会用到前面学过的东西', { on: true });
   say('读代码的时候，可以完全照着顺序。每一章的模块，都只会用到前面章节的东西，不会遇到还没学过的代码。');
   const l = bullets([['第 07 章以后的 demo，会调用第 14 章的完整编译器', '因为要量出：打开这个优化之后，快了多少'], ['第 03 章的解释器，碰到 int8 会转交给第 05 章', '读第 03 章的时候，先忽略那一行']], { y: 320, gap: 190, size: 42 });
-  say('只有两个小小的例外。第一个，第 07 章以后的 demo，会用到最后一章的完整编译器。因为我们想要量出，打开一个优化以后，到底快了多少。', { '第一个': l.on(0) });
+  say('只有两个小小的例外。第一个，第 07 章以后的 demo，会用到第 14 章的完整编译器。因为我们想要量出，打开一个优化以后，到底快了多少。', { '第一个': l.on(0) });
   say('第二个，第 03 章的解释器，碰到 int8 的时候，会转交给第 05 章。读的时候，先忽略那一行就好。', { '第二个': l.on(1) });
   files['只编译一章'] = 'cmake --build build --target ch01_graph\n./build/ch01_graph';
   const c = terminal('只编译一章', 'cmake', './build', { x: 360, y: 680, width: 1200, size: 34, title: '只编译某一章' });
