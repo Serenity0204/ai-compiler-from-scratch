@@ -1289,5 +1289,962 @@
     "start": 611.9
    }
   ]
+ },
+ "ch15": {
+  "duration": 849,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "GPT 只做一件事",
+    "start": 36.1
+   },
+   {
+    "title": "我们的小模型",
+    "start": 77.0
+   },
+   {
+    "title": "完整的地图",
+    "start": 102.7
+   },
+   {
+    "title": "Token：切成小块",
+    "start": 132.9
+   },
+   {
+    "title": "Embedding：编号换成向量",
+    "start": 176.2
+   },
+   {
+    "title": "位置：谁在前，谁在后",
+    "start": 213.1
+   },
+   {
+    "title": "Attention：回头看",
+    "start": 269.9
+   },
+   {
+    "title": "FFN：自己想一想",
+    "start": 315.3
+   },
+   {
+    "title": "GELU：圆角的 ReLU",
+    "start": 372.9
+   },
+   {
+    "title": "残差连接",
+    "start": 394.0
+   },
+   {
+    "title": "LayerNorm：整理数字",
+    "start": 425.6
+   },
+   {
+    "title": "组成一个 Block",
+    "start": 479.1
+   },
+   {
+    "title": "叠很多层",
+    "start": 509.1
+   },
+   {
+    "title": "很 走过整个模型",
+    "start": 528.3
+   },
+   {
+    "title": "输出：给每个词打分",
+    "start": 550.7
+   },
+   {
+    "title": "选词：温度和 top-k",
+    "start": 586.0
+   },
+   {
+    "title": "一个词一个词写出来",
+    "start": 624.4
+   },
+   {
+    "title": "它真的会看上文吗",
+    "start": 651.4
+   },
+   {
+    "title": "参数都在哪里",
+    "start": 672.3
+   },
+   {
+    "title": "Transformer 家族",
+    "start": 708.9
+   },
+   {
+    "title": "编译器还缺什么",
+    "start": 726.3
+   },
+   {
+    "title": "常见错误",
+    "start": 761.2
+   },
+   {
+    "title": "动动脑",
+    "start": 781.4
+   },
+   {
+    "title": "小结",
+    "start": 809.2
+   }
+  ]
+ },
+ "ch16": {
+  "duration": 894,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "一个需要回头找的问题",
+    "start": 28.4
+   },
+   {
+    "title": "C++ 里的做法：std::map",
+    "start": 62.1
+   },
+   {
+    "title": "Query、Key、Value",
+    "start": 87.1
+   },
+   {
+    "title": "不是只选一个",
+    "start": 116.4
+   },
+   {
+    "title": "先把 token 变成数字",
+    "start": 151.5
+   },
+   {
+    "title": "亲手算一个 Key",
+    "start": 178.4
+   },
+   {
+    "title": "Q、K、V 三张表",
+    "start": 234.5
+   },
+   {
+    "title": "点积：有多像",
+    "start": 265.9
+   },
+   {
+    "title": "D? 去比对每一个 Key",
+    "start": 298.8
+   },
+   {
+    "title": "全部一起算：矩阵乘法",
+    "start": 326.6
+   },
+   {
+    "title": "除以 √d",
+    "start": 361.8
+   },
+   {
+    "title": "实验：d 越大，分数越大",
+    "start": 384.0
+   },
+   {
+    "title": "Softmax：把分数变成比例",
+    "start": 426.5
+   },
+   {
+    "title": "因果遮罩：不准看未来",
+    "start": 464.7
+   },
+   {
+    "title": "遮罩以后的比例",
+    "start": 499.7
+   },
+   {
+    "title": "最后一步：混合 Value",
+    "start": 525.7
+   },
+   {
+    "title": "从头到尾",
+    "start": 562.2
+   },
+   {
+    "title": "看代码",
+    "start": 576.1
+   },
+   {
+    "title": "多头：第二个问题",
+    "start": 610.4
+   },
+   {
+    "title": "把两个头接起来",
+    "start": 652.0
+   },
+   {
+    "title": "多头会比较慢吗？",
+    "start": 681.2
+   },
+   {
+    "title": "代价：T 乘 T",
+    "start": 709.2
+   },
+   {
+    "title": "训练好的模型",
+    "start": 737.7
+   },
+   {
+    "title": "常见错误",
+    "start": 797.5
+   },
+   {
+    "title": "动动脑",
+    "start": 825.6
+   },
+   {
+    "title": "小结",
+    "start": 855.8
+   }
+  ]
+ },
+ "ch17": {
+  "duration": 893,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "要算的公式",
+    "start": 24.9
+   },
+   {
+    "title": "先看 3×3 卷积",
+    "start": 48.7
+   },
+   {
+    "title": "很瘦的图片",
+    "start": 78.1
+   },
+   {
+    "title": "并排看：矩阵乘法 vs 1×1 卷积",
+    "start": 108.3
+   },
+   {
+    "title": "对照表",
+    "start": 180.3
+   },
+   {
+    "title": "内存里：一个字节都不用动",
+    "start": 205.7
+   },
+   {
+    "title": "让芯片真的算一次",
+    "start": 226.6
+   },
+   {
+    "title": "要花多少时间",
+    "start": 257.7
+   },
+   {
+    "title": "一个新的图运算：MatMul",
+    "start": 294.8
+   },
+   {
+    "title": "同一条指令，三种用法",
+    "start": 328.6
+   },
+   {
+    "title": "权重可以是刚算出来的吗？",
+    "start": 352.2
+   },
+   {
+    "title": "编译器要改掉的假设",
+    "start": 379.6
+   },
+   {
+    "title": "忘了 b 也是输入",
+    "start": 402.3
+   },
+   {
+    "title": "除以 √d 是免费的",
+    "start": 426.0
+   },
+   {
+    "title": "两种都跑一次",
+    "start": 487.1
+   },
+   {
+    "title": "转置很贵",
+    "start": 511.7
+   },
+   {
+    "title": "用数学消掉转置",
+    "start": 551.2
+   },
+   {
+    "title": "写成图优化规则",
+    "start": 593.5
+   },
+   {
+    "title": "看编译器自己做",
+    "start": 630.2
+   },
+   {
+    "title": "序列也是图片",
+    "start": 667.3
+   },
+   {
+    "title": "一个放不下的例子",
+    "start": 682.6
+   },
+   {
+    "title": "循环顺序：差很多",
+    "start": 712.3
+   },
+   {
+    "title": "实际跑出来的数字",
+    "start": 747.3
+   },
+   {
+    "title": "常见错误",
+    "start": 793.1
+   },
+   {
+    "title": "动动脑",
+    "start": 819.8
+   },
+   {
+    "title": "小结",
+    "start": 854.2
+   }
+  ]
+ },
+ "ch18": {
+  "duration": 888,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "整数芯片，怕什么？",
+    "start": 31.3
+   },
+   {
+    "title": "交给 CPU 行不行？",
+    "start": 70.6
+   },
+   {
+    "title": "三条新指令",
+    "start": 114.3
+   },
+   {
+    "title": "softmax：先减最大值",
+    "start": 132.0
+   },
+   {
+    "title": "用表代替 exp",
+    "start": 159.6
+   },
+   {
+    "title": "手算 softmax（一）",
+    "start": 187.3
+   },
+   {
+    "title": "手算 softmax（二）",
+    "start": 238.7
+   },
+   {
+    "title": "和真正的 softmax 比一比",
+    "start": 267.0
+   },
+   {
+    "title": "代码：三趟扫描",
+    "start": 293.1
+   },
+   {
+    "title": "因果遮罩和切块的陷阱",
+    "start": 309.2
+   },
+   {
+    "title": "softmax 要完整的一行",
+    "start": 348.7
+   },
+   {
+    "title": "GELU：也是查表",
+    "start": 371.8
+   },
+   {
+    "title": "表从哪里来",
+    "start": 417.1
+   },
+   {
+    "title": "LayerNorm：最麻烦的一个",
+    "start": 444.3
+   },
+   {
+    "title": "技巧：不要先算平均",
+    "start": 471.0
+   },
+   {
+    "title": "手算 LayerNorm",
+    "start": 503.0
+   },
+   {
+    "title": "整数怎么开根号？",
+    "start": 558.0
+   },
+   {
+    "title": "8 不够准怎么办？",
+    "start": 588.8
+   },
+   {
+    "title": "代码和每个特征的常数",
+    "start": 624.0
+   },
+   {
+    "title": "准不准？",
+    "start": 649.7
+   },
+   {
+    "title": "新指令要多少时间？",
+    "start": 669.5
+   },
+   {
+    "title": "第一次完整编译 attention 模型",
+    "start": 709.6
+   },
+   {
+    "title": "结果对不对？",
+    "start": 733.3
+   },
+   {
+    "title": "快不快？",
+    "start": 755.0
+   },
+   {
+    "title": "常见错误",
+    "start": 790.1
+   },
+   {
+    "title": "动动脑",
+    "start": 815.9
+   },
+   {
+    "title": "小结",
+    "start": 846.7
+   }
+  ]
+ },
+ "ch19": {
+  "duration": 886,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "要编译的模型",
+    "start": 34.9
+   },
+   {
+    "title": "谁做什么？",
+    "start": 75.2
+   },
+   {
+    "title": "为什么这样分？",
+    "start": 104.9
+   },
+   {
+    "title": "多头：切开与接起来",
+    "start": 134.3
+   },
+   {
+    "title": "数据其实已经在那里",
+    "start": 160.7
+   },
+   {
+    "title": "写也一样：view",
+    "start": 197.1
+   },
+   {
+    "title": "看 demo：谁住在哪里",
+    "start": 228.5
+   },
+   {
+    "title": "代码：三个数字",
+    "start": 252.7
+   },
+   {
+    "title": "编译器其他地方要改什么",
+    "start": 293.8
+   },
+   {
+    "title": "最容易忘的：同一个 scale",
+    "start": 322.4
+   },
+   {
+    "title": "第二个难题：V 有 bias",
+    "start": 361.8
+   },
+   {
+    "title": "为什么一定相等",
+    "start": 410.0
+   },
+   {
+    "title": "新的图优化：move_value_bias",
+    "start": 437.2
+   },
+   {
+    "title": "12 个转置，怎么消失？",
+    "start": 460.2
+   },
+   {
+    "title": "看编译器真的这么做",
+    "start": 504.9
+   },
+   {
+    "title": "浮点和 int8 差多少",
+    "start": 545.2
+   },
+   {
+    "title": "快不快？",
+    "start": 599.7
+   },
+   {
+    "title": "时间花在哪里",
+    "start": 645.0
+   },
+   {
+    "title": "让它写字",
+    "start": 676.6
+   },
+   {
+    "title": "窗口固定是 64",
+    "start": 699.3
+   },
+   {
+    "title": "看它写字",
+    "start": 730.5
+   },
+   {
+    "title": "一个很浪费的地方",
+    "start": 770.2
+   },
+   {
+    "title": "常见错误",
+    "start": 793.4
+   },
+   {
+    "title": "动动脑",
+    "start": 820.7
+   },
+   {
+    "title": "小结",
+    "start": 845.7
+   }
+  ]
+ },
+ "ch20": {
+  "duration": 843,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "问题：健忘的 GPT",
+    "start": 23.7
+   },
+   {
+    "title": "哪些东西不用重算",
+    "start": 46.4
+   },
+   {
+    "title": "重算 vs 记住",
+    "start": 76.1
+   },
+   {
+    "title": "文字越长差越大",
+    "start": 128.4
+   },
+   {
+    "title": "什么是 cache",
+    "start": 148.3
+   },
+   {
+    "title": "新运算 Append",
+    "start": 171.8
+   },
+   {
+    "title": "图里没有修改",
+    "start": 205.0
+   },
+   {
+    "title": "原地写入",
+    "start": 233.8
+   },
+   {
+    "title": "看代码：建图和放置",
+    "start": 264.1
+   },
+   {
+    "title": "地址会移动",
+    "start": 291.5
+   },
+   {
+    "title": "K 一行，V 一列",
+    "start": 331.2
+   },
+   {
+    "title": "真正的指令",
+    "start": 364.2
+   },
+   {
+    "title": "softmax 也要知道 position",
+    "start": 390.5
+   },
+   {
+    "title": "数据竞争检查",
+    "start": 423.5
+   },
+   {
+    "title": "两个程序",
+    "start": 448.0
+   },
+   {
+    "title": "一起编译",
+    "start": 517.7
+   },
+   {
+    "title": "40 个 token 的提示",
+    "start": 565.0
+   },
+   {
+    "title": "答案一样吗，快了多少",
+    "start": 610.8
+   },
+   {
+    "title": "瓶颈在内存带宽",
+    "start": 654.9
+   },
+   {
+    "title": "写出来的字，和满了怎么办",
+    "start": 703.9
+   },
+   {
+    "title": "常见错误",
+    "start": 744.4
+   },
+   {
+    "title": "动动脑",
+    "start": 772.1
+   },
+   {
+    "title": "小结",
+    "start": 802.2
+   }
+  ]
+ },
+ "ch21": {
+  "duration": 858,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "从玩具到真的",
+    "start": 24.0
+   },
+   {
+    "title": "下载权重",
+    "start": 47.0
+   },
+   {
+    "title": "怎么切词",
+    "start": 98.5
+   },
+   {
+    "title": "学合并：第一步",
+    "start": 136.1
+   },
+   {
+    "title": "学合并：继续",
+    "start": 166.2
+   },
+   {
+    "title": "50,000 次合并",
+    "start": 190.4
+   },
+   {
+    "title": "一步一步合并",
+    "start": 215.8
+   },
+   {
+    "title": "代码：encode_word",
+    "start": 265.9
+   },
+   {
+    "title": "整个句子",
+    "start": 288.3
+   },
+   {
+    "title": "中文呢？",
+    "start": 328.4
+   },
+   {
+    "title": "先用浮点执行",
+    "start": 364.3
+   },
+   {
+    "title": "真正的 GPT-2 开口了",
+    "start": 399.0
+   },
+   {
+    "title": "换一颗大一号的芯片",
+    "start": 457.3
+   },
+   {
+    "title": "编译结果",
+    "start": 503.6
+   },
+   {
+    "title": "编译器太慢了",
+    "start": 532.8
+   },
+   {
+    "title": "办法一：记忆化",
+    "start": 578.3
+   },
+   {
+    "title": "办法二：剪枝",
+    "start": 612.0
+   },
+   {
+    "title": "办法三：只记最近的依赖",
+    "start": 650.6
+   },
+   {
+    "title": "结果：快 14 倍",
+    "start": 691.2
+   },
+   {
+    "title": "上芯片，然后……",
+    "start": 727.6
+   },
+   {
+    "title": "常见错误",
+    "start": 761.1
+   },
+   {
+    "title": "动动脑",
+    "start": 785.4
+   },
+   {
+    "title": "小结",
+    "start": 814.3
+   }
+  ]
+ },
+ "ch22": {
+  "duration": 883,
+  "sections": [
+   {
+    "title": "开场：满屏乱码",
+    "start": 0
+   },
+   {
+    "title": "怎么量「写得好不好」？",
+    "start": 25.8
+   },
+   {
+    "title": "手算困惑度",
+    "start": 55.8
+   },
+   {
+    "title": "直接量化有多坏？",
+    "start": 91.4
+   },
+   {
+    "title": "回忆：一个张量一个 scale",
+    "start": 119.4
+   },
+   {
+    "title": "找凶手：巨人特征",
+    "start": 145.9
+   },
+   {
+    "title": "小例子：手算一个巨人",
+    "start": 196.7
+   },
+   {
+    "title": "为什么 LLM 会有巨人？",
+    "start": 245.0
+   },
+   {
+    "title": "修理一：每个特征一个 scale",
+    "start": 272.9
+   },
+   {
+    "title": "MatMul：权重先把 scale 吃掉",
+    "start": 306.1
+   },
+   {
+    "title": "LayerNorm：表里本来就有位置",
+    "start": 369.3
+   },
+   {
+    "title": "加法：需要一点新硬件",
+    "start": 393.6
+   },
+   {
+    "title": "谁可以，谁不可以？",
+    "start": 425.7
+   },
+   {
+    "title": "下一个问题：最后的输出层",
+    "start": 467.9
+   },
+   {
+    "title": "Softmax 只看差距",
+    "start": 504.2
+   },
+   {
+    "title": "修理二：把分数移到中间",
+    "start": 535.3
+   },
+   {
+    "title": "修理三：剪掉最罕见的数",
+    "start": 581.2
+   },
+   {
+    "title": "全部放在一起",
+    "start": 655.4
+   },
+   {
+    "title": "在芯片上写字",
+    "start": 693.3
+   },
+   {
+    "title": "还有哪些不完美？",
+    "start": 734.9
+   },
+   {
+    "title": "常见错误",
+    "start": 778.4
+   },
+   {
+    "title": "动动脑",
+    "start": 807.1
+   },
+   {
+    "title": "小结",
+    "start": 840.0
+   }
+  ]
+ },
+ "ch23": {
+  "duration": 886,
+  "sections": [
+   {
+    "title": "开场",
+    "start": 0
+   },
+   {
+    "title": "两个天花板",
+    "start": 22.0
+   },
+   {
+    "title": "先手算 decode",
+    "start": 81.2
+   },
+   {
+    "title": "不用下载权重",
+    "start": 117.6
+   },
+   {
+    "title": "量出来看看",
+    "start": 148.3
+   },
+   {
+    "title": "谁在忙，谁在等",
+    "start": 177.8
+   },
+   {
+    "title": "每秒几个 token？",
+    "start": 204.6
+   },
+   {
+    "title": "计算密度",
+    "start": 236.2
+   },
+   {
+    "title": "速度的上限",
+    "start": 272.7
+   },
+   {
+    "title": "画出屋顶线",
+    "start": 310.6
+   },
+   {
+    "title": "这张图怎么读",
+    "start": 362.6
+   },
+   {
+    "title": "该买什么芯片？",
+    "start": 405.4
+   },
+   {
+    "title": "SPM 变大，反而变慢？",
+    "start": 452.7
+   },
+   {
+    "title": "消融实验",
+    "start": 497.1
+   },
+   {
+    "title": "为什么调度救不了 decode",
+    "start": 551.8
+   },
+   {
+    "title": "办法一：权重变小",
+    "start": 580.0
+   },
+   {
+    "title": "办法二：批处理",
+    "start": 617.4
+   },
+   {
+    "title": "推测解码与快速估算",
+    "start": 642.4
+   },
+   {
+    "title": "和真实系统比一比",
+    "start": 683.3
+   },
+   {
+    "title": "全书回顾：一路走来",
+    "start": 716.0
+   },
+   {
+    "title": "新问题，旧想法",
+    "start": 742.6
+   },
+   {
+    "title": "常见错误",
+    "start": 769.0
+   },
+   {
+    "title": "动动脑",
+    "start": 804.8
+   },
+   {
+    "title": "小结",
+    "start": 836.7
+   }
+  ]
  }
 }

@@ -1,0 +1,9 @@
+awq ˌ A d ˌ ʌ b ᵊ l j u k j ˈ u
+gptq ʤ ˌ i p ˌ i t ˌ i k j ˈ u
+gpt ʤ ˌ i p ˌ i t ˈ i
+gelu ʤ ˈ ɛ l u
+llm ˌ ɛ l ˌ ɛ l ˈ ɛ m
+layernorm l ˈ A ə ɹ n ˌ ɔ ɹ m
+mb ˌ ɛ m b ˈ i
+smoothquant s m ˈ u ð k w ˌ ɑ n t
+mult m ˈ ʌ l t

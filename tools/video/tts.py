@@ -52,9 +52,16 @@ def spoken(line):
     return line
 
 
+def own_words():
+    """Readings of our own words: lexicon.txt for all chapters, lexicon.d/<chapter>.txt for one."""
+    chapter = os.path.basename(os.path.normpath(OUT))
+    files = (os.path.join(HERE, "lexicon.txt"), os.path.join(HERE, "lexicon.d", chapter + ".txt"))
+    return [f for f in files if os.path.exists(f)]
+
+
 def make_tts():
     k = lambda name: os.path.join(KOKORO, name)
-    lexicons = ",".join([os.path.join(HERE, "lexicon.txt"), k("lexicon-us-en.txt"), k("lexicon-zh.txt")])
+    lexicons = ",".join(own_words() + [k("lexicon-us-en.txt"), k("lexicon-zh.txt")])
     model = sherpa_onnx.OfflineTtsKokoroModelConfig(model=k("model.onnx"), voices=k("voices.bin"), tokens=k("tokens.txt"),
                                                     data_dir=k("espeak-ng-data"), lexicon=lexicons)
     config = sherpa_onnx.OfflineTtsModelConfig(kokoro=model, num_threads=1)
@@ -63,15 +70,17 @@ def make_tts():
 
 def path_of(line):
     # Only the entries this sentence uses, so that a new word does not change the other sentences.
-    with open(os.path.join(HERE, "lexicon.txt"), encoding="utf-8") as f:
-        used = [row for row in f if row.split(" ", 1)[0] in spoken(line).lower()]
+    used = []
+    for path in own_words():
+        with open(path, encoding="utf-8") as f:
+            used += [row for row in f if row.split(" ", 1)[0] in spoken(line).lower()]
     key = f"{VOICE}|{SPEED}|{spoken(line)}|{used}"
     return os.path.join(OUT, hashlib.sha1(key.encode()).hexdigest()[:16] + ".wav")
 
 
 def known_words():
     words = set()
-    for path in (os.path.join(HERE, "lexicon.txt"), os.path.join(KOKORO, "lexicon-us-en.txt")):
+    for path in own_words() + [os.path.join(KOKORO, "lexicon-us-en.txt")]:
         words |= {row.split(" ", 1)[0] for row in open(path, encoding="utf-8")}
     return words
 

@@ -1,0 +1,44 @@
+== 1. Learning merges from 7 words ==
+  merge 1: l + o (5 times)
+  merge 2: lo + w (5 times)
+  merge 3: e + s (4 times)
+  merge 4: es + t (4 times)
+  lowest -> low est
+
+== 2. One word, step by step ==
+  step 0  |_|l|o|w|e|s|t|     merge no. 19
+  step 1  |_|l|o|w|es|t|      merge no. 45
+  step 2  |_l|o|w|es|t|       merge no. 67
+  step 3  |_l|ow|es|t|        merge no. 140
+  step 4  |_l|ow|est|         merge no. 1622
+  step 5  |_low|est|          merge no. 8761
+  step 6  |_lowest|           
+
+== 3. Whole sentences ==
+  50257 tokens in the vocabulary
+  Hello, world!                   |Hello|,|_world|!|
+    ids: 15496 11 995 0
+  It's 2024.                      |It|'s|_2024|.|
+    ids: 1026 338 48609 13
+  unbelievable                    |un|bel|iev|able|
+    ids: 403 6667 11203 540
+   antidisestablishmentarianism   |_ant|idis|establishment|arian|ism|
+    ids: 1885 29207 44390 3699 1042
+  你好                          4 tokens for 6 bytes
+    ids: 19526 254 25001 121
+
+== 4. The real weights, in float32 ==
+  12 layers, 12 heads, width 768, context 1024, vocabulary 50257
+  "The capital of France is" -> ' the' -100.25 ' now' -100.82 ' a' -100.86
+  The capital of France is a sprawling metropolis, with a metropolitan area of more than 2 million people, with large-scale cities such as Paris, Lyon and Marseille. It was the birthplace of the French Enlightenment, where
+
+== 5. Compile it for a larger chip ==
+  64x64 MXU, 64 VPU lanes, 1024 KB scratchpad, 64 bytes of DRAM per cycle
+  prefill  16604 instructions, 2562080 cycles for 64 new token(s)
+  decode    3753 instructions, 2165359 cycles for  1 new token(s)
+  DRAM: 126.0 MB of constants, 4.7 MB of cache, 131.1 MB in total
+  the back end needs 1.1 seconds for both programs
+
+== 6. And now in int8, on the chip ==
+  The capital of France is satisfactorybulnessbi"s-"case**''"RELATED" birth--."...over​-
+  bit-exact with the interpreter: 5 of 5 positions

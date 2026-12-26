@@ -1,0 +1,18 @@
+bpe b ˌ i p ˌ i ˈ i
+ffn ˌ ɛ f ˌ ɛ f ˈ ɛ n
+gpt ʤ ˌ i p ˌ i t ˈ i
+kv k ˌ A v ˈ i
+mb ˌ ɛ m b ˈ i
+openai ˌ O p ə n ˌ A ˈ I
+sha ʃ ˈ ɑ
+simd s ˈ ɪ m d i
+utf j ˌ u t ˌ i ˈ ɛ f
+safetensors s ˌ A f t ˈ ɛ n s ə ɹ z
+tokenizer t ˈ O k ə n ˌ I z ə ɹ
+lo ˌ ɛ l ˈ O
+es ˌ i ˈ ɛ s
+est ˈ ɛ s t
+ow ˌ O d ˈ ʌ b ᵊ l j u
+prefill p ɹ ˌ i f ˈ ɪ l
+lowest l ˈ O ə s t
+git ɡ ˈ ɪ t

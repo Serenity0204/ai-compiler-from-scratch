@@ -1,0 +1,5 @@
+gpt ʤ ˌ i p ˌ i t ˈ i
+concat k ə n k ˈ æ t
+kv k ˌ A v ˈ i
+layernorm l ˈ A ə ɹ n ˌ ɔ ɹ m
+slice s l ˈ I s

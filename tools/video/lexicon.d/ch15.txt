@@ -1,0 +1,9 @@
+gpt ʤ ˌ i p ˌ i t ˈ i
+chatgpt ʧ ˈ æ t ʤ ˌ i p ˌ i t ˌ i
+kv k ˌ A v ˈ i
+bpe b ˌ i p ˌ i ˈ i
+ffn ˌ ɛ f ˌ ɛ f ˈ ɛ n
+gelu ʤ ˈ ɛ l u
+layernorm l ˈ A ə ɹ n ˌ ɔ ɹ m
+rmsnorm ˌ ɑ ɹ ˌ ɛ m ˌ ɛ s n ˈ ɔ ɹ m
+tokenizer t ˈ O k ə n ˌ I z ə ɹ
