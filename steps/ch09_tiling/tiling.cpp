@@ -130,7 +130,7 @@ Instr compute_shape(const Graph& g, const Group& group, size_t k, const NodeTile
     case OpKind::Conv2D:
     case OpKind::Gemm:
     case OpKind::MatMul: i.op = Opcode::Conv; break;  // both are 1x1 convolutions
-    case OpKind::Add: i.op = Opcode::VecAdd; break;
+    case OpKind::Add: i.op = Opcode::VecAdd; i.per_channel = n.attrs.shift.size() > 1; break;
     case OpKind::Relu: i.op = Opcode::VecRelu; break;
     case OpKind::MaxPool: i.op = Opcode::VecMaxPool; break;
     case OpKind::AvgPool: i.op = Opcode::VecAvgPool; break;
@@ -246,6 +246,9 @@ TilingPlan build_tiling(const Graph& g, const Group& group, const HwConfig& hw, 
       if (n.op == OpKind::Add) {
         int other = n.inputs[0] == chain_value ? n.inputs[1] : n.inputs[0];
         tile.operand[k] = load_buffer(BufferKind::Operand, other, -1, t.out, out_bytes);
+        if (n.attrs.shift.size() > 1) {  // one entry per channel (chapter 22)
+          tile.params[k] = load_buffer(BufferKind::Params, -1, node_id, {0, 0, t.out.c0, t.out.c1}, int64_t{12} * shape.out_c);
+        }
       }
       // Element-wise ops overwrite their input; the others need a new buffer.
       bool in_place = n.op == OpKind::Relu || n.op == OpKind::Add || uses_table(n.op);
@@ -300,6 +303,7 @@ std::string tiling_key(const Graph& g, const Group& group) {
   for (int id : group.nodes) {
     const Node& n = g.nodes[id];
     key << op_name(n.op) << " " << n.attrs.kernel << " " << n.attrs.stride << " " << n.attrs.pad << " ";
+    key << (n.op == OpKind::Add && n.attrs.shift.size() > 1 ? "table " : "");
     for (int in : n.inputs) add_value(in);
     add_value(n.output);
   }

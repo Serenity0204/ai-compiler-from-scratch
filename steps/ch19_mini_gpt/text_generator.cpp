@@ -10,12 +10,15 @@
 
 namespace tnpu {
 
-CompileResult compile_gpt(const GptWeights& w, int tokens, const std::vector<int>& text, const CompileOptions& o) {
+CompileResult compile_gpt(const GptWeights& w, int tokens, const std::vector<int>& text, const CompileOptions& o,
+                          const QuantOptions& quant) {
   std::vector<Tensor> samples;
   for (size_t at = 0; at + static_cast<size_t>(tokens) <= text.size(); at += static_cast<size_t>(tokens)) {
     samples.push_back(embed_tokens(w, {text.begin() + at, text.begin() + at + tokens}, 0, tokens));
   }
-  return compile_model(build_gpt_graph(w, tokens), samples, o);
+  Graph g = build_gpt_graph(w, tokens);
+  optimize_graph(g);
+  return compile_int8_graph(quantize_graph(g, measure_ranges(g, samples, quant)), o);
 }
 
 std::vector<float> TextGenerator::next_scores(const std::vector<int>& ids) {

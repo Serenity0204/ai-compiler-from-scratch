@@ -4,6 +4,7 @@
 #include <random>
 #include <vector>
 
+#include "ch05_quantize/quantize.h"
 #include "ch12_runtime/runtime.h"
 #include "ch14_compiler/compiler.h"
 #include "ch19_mini_gpt/gpt_weights.h"
@@ -18,7 +19,8 @@ struct Sampling {
 };
 
 // Runs graph passes, quantization and compilation. `text` is used to calibrate.
-CompileResult compile_gpt(const GptWeights& w, int tokens, const std::vector<int>& text, const CompileOptions& o);
+CompileResult compile_gpt(const GptWeights& w, int tokens, const std::vector<int>& text, const CompileOptions& o,
+                          const QuantOptions& quant = QuantOptions());
 
 // The simple way: for every new token, the whole text goes through the model again.
 class TextGenerator {

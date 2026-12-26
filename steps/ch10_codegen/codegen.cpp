@@ -1,6 +1,7 @@
 #include "ch10_codegen/codegen.h"
 
 #include <cstring>
+#include <utility>
 
 #include "ch08_memory/views.h"
 
@@ -33,6 +34,13 @@ void layout_constants(const Graph& g, const std::vector<Group>& groups, DramLayo
         const Tensor& table = g.values[n.inputs[1]].data;
         const void* data = table.dtype == DType::I8 ? static_cast<const void*>(table.i8.data()) : table.i32.data();
         layout.params[id] = pool.add(data, table.bytes());
+      }
+      if (n.op == OpKind::Add && n.attrs.shift.size() > 1) {  // {mult_a, mult_b, shift} per channel
+        std::vector<int32_t> table;
+        for (size_t c = 0; c < n.attrs.shift.size(); c++) {
+          table.insert(table.end(), {n.attrs.mult[2 * c], n.attrs.mult[2 * c + 1], n.attrs.shift[c]});
+        }
+        layout.params[id] = pool.add(table.data(), static_cast<int64_t>(table.size()) * 4);
       }
       if (n.op != OpKind::Conv2D && n.op != OpKind::Gemm && n.op != OpKind::MatMul) continue;
       // Weights: [out_channels, ...], so one output channel is one contiguous piece.
@@ -132,9 +140,14 @@ std::vector<Instr> generate_group(const Graph& g, const Group& group, const Tili
           // The chain may arrive as the first or as the second operand of the Add.
           bool first = n.inputs[0] == chain_value;
           in.src2 = spm_addr(tile.operand[k]);
-          in.mult_a = n.attrs.mult[first ? 0 : 1];
-          in.mult_b = n.attrs.mult[first ? 1 : 0];
-          in.shift = n.attrs.shift[0];
+          if (in.per_channel != 0) {  // the table has a fixed order, so the operands must follow it
+            in.params = spm_addr(tile.params[k]);
+            if (!first) std::swap(in.src, in.src2);
+          } else {
+            in.mult_a = n.attrs.mult[first ? 0 : 1];
+            in.mult_b = n.attrs.mult[first ? 1 : 0];
+            in.shift = n.attrs.shift[0];
+          }
         }
         if (in.op == Opcode::VecAvgPool) {
           in.mult_a = n.attrs.mult[0];

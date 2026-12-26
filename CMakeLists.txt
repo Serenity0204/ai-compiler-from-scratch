@@ -63,6 +63,9 @@ add_library(tnpu_compiler
   steps/ch20_kv_cache/cached_gpt.cpp
   steps/ch21_gpt2/bpe.cpp
   steps/ch21_gpt2/nearest_dependencies.cpp
+  steps/ch22_llm_quant/center_head.cpp
+  steps/ch22_llm_quant/measure_ranges.cpp
+  steps/ch22_llm_quant/perplexity.cpp
   steps/common/svg.cpp
 )
 target_link_libraries(tnpu_compiler PUBLIC tnpu_runtime)
@@ -82,6 +85,7 @@ foreach(path ${demos})
   add_executable(${demo} ${path})
   target_link_libraries(${demo} tnpu_compiler)
   add_test(NAME ${demo} COMMAND ${demo} WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+  set_tests_properties(${demo} PROPERTIES ENVIRONMENT TNPU_SKIP_GPT2=1)
 endforeach()
 
 # One test program per module.

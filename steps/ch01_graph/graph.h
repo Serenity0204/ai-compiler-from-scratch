@@ -63,6 +63,7 @@ struct Attrs {
   int axis = 0, begin = 0, length = 0;  // Slice, Append (axis only)
   // Filled in by quantization (chapter 5): real multiplier = mult * 2^-shift.
   // Conv2D/Gemm/MatMul: one entry per output channel. AvgPool: one. Add: one per input.
+  // With one scale per feature (chapter 22), Add has {mult_a, mult_b, shift} for every feature.
   std::vector<int32_t> mult;
   std::vector<int32_t> shift;
 };
@@ -74,6 +75,7 @@ struct Value {
   bool is_const = false;
   Tensor data;         // only valid when is_const
   float scale = 0.0f;  // quantization scale (real = scale * int8); 0 means "not quantized"
+  std::vector<float> channel_scales;  // chapter 22: one scale per feature instead, if not empty
   // Chapter 19: a view has no memory of its own, it is a window into another value.
   int view_of = -1;         // the value that owns the memory, -1: this one does
   int64_t view_offset = 0;  // bytes from the start of the owner

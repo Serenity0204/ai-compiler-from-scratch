@@ -332,7 +332,8 @@ std::string to_string(const Graph& g) {
     if (n.op == OpKind::Append) os << (n.attrs.axis == 1 ? " as rows" : " as columns");
     if (n.op == OpKind::MatMul && n.attrs.alpha != 1.0f) os << " alpha=" << n.attrs.alpha;
     os << " : " << dtype_name(out.dtype) << shape_str(out.shape);
-    if (out.scale > 0) os << " scale=" << out.scale;
+    if (!out.channel_scales.empty()) os << " scale per feature";
+    else if (out.scale > 0) os << " scale=" << out.scale;
     os << "\n";
   }
   os << "  return";

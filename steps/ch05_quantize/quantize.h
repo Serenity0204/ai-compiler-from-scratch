@@ -17,6 +17,21 @@ std::map<int, float> calibrate(const Graph& g, const std::vector<Tensor>& sample
 // The input graph must already be optimized (NHWC, no BatchNorm).
 Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs);
 
+// ---- chapter 22: large language models need more than one maximum per value ----
+
+struct Ranges {
+  std::map<int, float> max_abs;                     // by value id, as returned by calibrate()
+  std::map<int, std::vector<float>> feature_max;    // values that get one scale per feature
+};
+Graph quantize_graph(const Graph& g, const Ranges& ranges);
+
+struct QuantOptions {
+  bool per_feature = false;  // one scale per feature wherever the operators allow it
+  double keep = 1.0;         // around a Gelu, this share of all numbers must fit; the rest is cut off
+};
+// Implemented in ch22_llm_quant/measure_ranges.cpp. With the default options: the same as calibrate().
+Ranges measure_ranges(const Graph& g, const std::vector<Tensor>& samples, const QuantOptions& options);
+
 // True for ops that can run on the accelerator (once quantized).
 bool npu_supports(OpKind op);
 

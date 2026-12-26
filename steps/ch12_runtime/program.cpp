@@ -32,11 +32,11 @@ static std::vector<int32_t*> instr_fields(Instr& i) {  // everything except the 
   return {&i.wait[0], &i.wait[1], &i.wait[2], &i.dram, &i.src, &i.src2, &i.params, &i.dst,
           &i.rows, &i.row_bytes, &i.dram_stride, &i.dram_step, &i.dram_span, &i.in_h, &i.in_w, &i.in_c, &i.out_h, &i.out_w,
           &i.out_c, &i.kernel, &i.stride, &i.pad_top, &i.pad_left, &i.clamp_min, &i.clamp_max,
-          &i.mult_a, &i.mult_b, &i.shift, &i.valid, &i.tag};
+          &i.mult_a, &i.mult_b, &i.shift, &i.per_channel, &i.valid, &i.tag};
 }
 
 static const char kMagic[4] = {'T', 'N', 'P', 'U'};
-static const int32_t kVersion = 3;  // 2: the instructions of chapter 18. 3: the KV cache of chapter 20
+static const int32_t kVersion = 4;  // 2: instructions of chapter 18. 3: KV cache (20). 4: scales per channel (22)
 
 // ---------------------------------------------------------------- writing
 
@@ -60,6 +60,8 @@ class Writer {
       ints(s.perm);
       ints(s.shape);
       f32(s.scale);
+      i32(static_cast<int32_t>(s.channel_scales.size()));
+      for (float c : s.channel_scales) f32(c);
     }
   }
   bool ok() { return f_.flush().good(); }
@@ -124,7 +126,7 @@ class Reader {
     return v;
   }
   std::vector<HostStep> steps() {
-    std::vector<HostStep> steps(count(16));
+    std::vector<HostStep> steps(count(20));
     for (HostStep& s : steps) {
       int32_t op = i32();
       check(op >= 0 && op <= static_cast<int32_t>(HostOp::Softmax), path_ + ": bad host op");
@@ -132,6 +134,8 @@ class Reader {
       s.perm = ints();
       s.shape = ints();
       s.scale = f32();
+      s.channel_scales.resize(count(4));
+      for (float& c : s.channel_scales) c = f32();
     }
     return steps;
   }

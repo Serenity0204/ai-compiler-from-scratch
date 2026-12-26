@@ -80,6 +80,8 @@ struct Instr {
   // Output stage.
   int32_t clamp_min = -128, clamp_max = 127;  // clamp_min = 0 is a free Relu
   int32_t mult_a = 0, mult_b = 0, shift = 0;  // VecAdd, VecAvgPool (mult_a only)
+  // Chapter 22, VecAdd: 1 = take {mult_a, mult_b, shift} of every channel from the table at `params`.
+  int32_t per_channel = 0;
 
   // VecSoftmax: the first row uses `valid` inputs (+ position), and each following row one more.
   int32_t valid = 0;

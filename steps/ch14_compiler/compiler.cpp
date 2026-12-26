@@ -18,7 +18,7 @@ static HostStep to_host_step(const Graph& g, const Node& n) {
     case OpKind::Transpose: s.op = HostOp::Transpose; s.perm = n.attrs.perm; return s;
     case OpKind::Flatten: s.op = HostOp::Reshape; s.shape = g.values[n.output].shape; return s;
     case OpKind::Softmax: s.op = HostOp::Softmax; return s;
-    case OpKind::Quantize: s.op = HostOp::Quantize; s.scale = g.values[n.output].scale; return s;
+    case OpKind::Quantize: s.op = HostOp::Quantize; s.scale = g.values[n.output].scale; s.channel_scales = g.values[n.output].channel_scales; return s;
     case OpKind::Dequantize: s.op = HostOp::Dequantize; s.scale = g.values[n.inputs[0]].scale; return s;
     default: break;
   }

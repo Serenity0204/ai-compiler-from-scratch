@@ -87,7 +87,9 @@ Tensor eval_node_int8(const Graph& g, const Node& n, const std::vector<const Ten
   const Attrs& a = n.attrs;
 
   switch (n.op) {
-    case OpKind::Quantize: return quantize_tensor(*in[0], out_value.scale);
+    case OpKind::Quantize:
+      if (!out_value.channel_scales.empty()) return quantize_tensor(*in[0], out_value.channel_scales);
+      return quantize_tensor(*in[0], out_value.scale);
     case OpKind::Dequantize: return dequantize_tensor(*in[0], g.values[n.inputs[0]].scale);
     case OpKind::Conv2D: return conv2d_i8(*in[0], *in[1], *in[2], a, out_value.shape);
     case OpKind::Gemm: return gemm_i8(*in[0], *in[1], *in[2], a);
@@ -100,6 +102,15 @@ Tensor eval_node_int8(const Graph& g, const Node& n, const std::vector<const Ten
     }
     case OpKind::Add: {
       Tensor out = make_tensor(DType::I8, out_value.shape);
+      if (a.shift.size() > 1) {  // chapter 22: {mult_a, mult_b, shift} for every feature
+        int64_t features = static_cast<int64_t>(a.shift.size());
+        for (int64_t i = 0; i < out.size(); i++) {
+          int64_t c = i % features;
+          int64_t sum = int64_t{in[0]->i8[i]} * a.mult[2 * c] + int64_t{in[1]->i8[i]} * a.mult[2 * c + 1];
+          out.i8[i] = clamp_i8(rounding_shift(sum, a.shift[c]), -128, 127);
+        }
+        return out;
+      }
       for (int64_t i = 0; i < out.size(); i++) {
         int64_t sum = static_cast<int64_t>(in[0]->i8[i]) * a.mult[0] +
                       static_cast<int64_t>(in[1]->i8[i]) * a.mult[1];

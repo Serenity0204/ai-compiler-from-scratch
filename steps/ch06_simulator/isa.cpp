@@ -1,6 +1,7 @@
 #include "ch06_simulator/isa.h"
 
 #include <cstdio>
+#include <cstring>
 
 namespace tnpu {
 
@@ -98,6 +99,7 @@ std::string to_string(const Instr& in) {
     case Opcode::VecAdd:
       std::snprintf(buf, sizeof buf, "%s %-8s a:0x%04x b:0x%04x -> 0x%04x %dx%dx%d%s", eng, name, in.src,
                     in.src2, in.dst, in.out_h, in.out_w, in.out_c, in.clamp_min == 0 ? " +relu" : "");
+      if (in.per_channel != 0) std::snprintf(buf + std::strlen(buf), sizeof buf - std::strlen(buf), " table:0x%04x", in.params);
       break;
     case Opcode::VecSoftmax:
       std::snprintf(buf, sizeof buf, "%s %-8s in:0x%04x exp:0x%04x -> 0x%04x %dx%dx%d valid %d..%d", eng, name,
@@ -149,6 +151,7 @@ std::vector<MemRange> memory_accesses(const Instr& in) {
     case Opcode::VecAdd:
       spm(false, in.src, out_bytes);
       spm(false, in.src2, out_bytes);
+      if (in.per_channel != 0) spm(false, in.params, int64_t{in.out_c} * 12);
       spm(true, in.dst, out_bytes);
       break;
     case Opcode::VecRelu:

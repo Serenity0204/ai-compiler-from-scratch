@@ -1,6 +1,7 @@
 // gpt2.h - Where the files of GPT-2 are, and the chip we run it on.
 #pragma once
 
+#include <cstdlib>
 #include <fstream>
 #include <string>
 
@@ -10,8 +11,10 @@ namespace tnpu {
 
 inline std::string gpt2_file(const std::string& name) { return "models/gpt2/" + name; }
 
-// The weights are too large for the repository. See download.py.
+// The weights are too large for the repository. See download.py. (ctest sets TNPU_SKIP_GPT2, so
+// that the tests are fast and do the same on every computer.)
 inline bool have_gpt2() {
+  if (std::getenv("TNPU_SKIP_GPT2") != nullptr) return false;
   return std::ifstream(gpt2_file("gpt2.tgpt")).good() && std::ifstream(gpt2_file("wikitext_test.txt")).good();
 }
 

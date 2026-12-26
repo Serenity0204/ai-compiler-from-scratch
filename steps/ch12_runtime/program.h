@@ -19,6 +19,7 @@ struct HostStep {
   std::vector<int> perm;  // Transpose
   Shape shape;            // Reshape: the new shape
   float scale = 0.0f;     // Quantize / Dequantize
+  std::vector<float> channel_scales;  // Quantize: one scale per feature, if not empty (chapter 22)
 };
 
 struct Program {

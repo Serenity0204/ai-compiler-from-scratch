@@ -61,7 +61,7 @@ int GptBuilder::finish_layer(int i, int x, const std::vector<int>& heads) {
 
 int GptBuilder::scores(int x) {
   int n = norm("norm", x, w.norm_gain, w.norm_shift);
-  return g.add_node(OpKind::MatMul, "head", {n, g.add_constant("head.w", w.tokens)});
+  return g.add_node(OpKind::MatMul, "head", {n, g.add_constant("head.w", w.head.shape.empty() ? w.tokens : w.head)});
 }
 
 Graph build_gpt_graph(const GptWeights& w, int tokens) {

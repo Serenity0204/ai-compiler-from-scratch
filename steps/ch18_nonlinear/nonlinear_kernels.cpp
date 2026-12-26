@@ -39,7 +39,11 @@ std::vector<int32_t> make_layer_norm_table(const std::vector<float>& gain, const
   // brings channels with different scales (chapter 22) to one common unit. The weights are as
   // large as possible without overflowing 64 bits below.
   double largest = *std::max_element(scale_in.begin(), scale_in.end());
-  double unit = largest / std::floor(double{1 << 30} / (128.0 * static_cast<double>(n)));
+  double top_weight = std::floor(double{1 << 30} / (128.0 * static_cast<double>(n)));
+  double squares = 0;  // a few very large channels leave more room than n equal ones
+  for (size_t c = 0; c < n; c++) squares += std::pow(at(scale_in, c) / largest, 2);
+  if (n <= 1024) top_weight = std::max(top_weight, std::floor((1 << 27) / (128.0 * std::sqrt(n * squares))));
+  double unit = largest / top_weight;
   double small = static_cast<double>(eps) * static_cast<double>(n * n) / (unit * unit);
   int64_t e = std::max<int64_t>(1, std::llround(std::min(small, std::ldexp(1.0, 60))));
   std::vector<int32_t> table = {static_cast<int32_t>(e & 0x7fffffff), static_cast<int32_t>(e >> 31), 0, 0};
@@ -47,7 +51,8 @@ std::vector<int32_t> make_layer_norm_table(const std::vector<float>& gain, const
   for (size_t c = 0; c < n; c++) {
     int32_t weight = std::max(1, static_cast<int32_t>(std::lround(at(scale_in, c) / unit)));
     int32_t mult = 0, bits = 1;
-    double real = gain[c] / at(scale_out, c) * std::ldexp(1.0, kStepBits - kNormBits);
+    double rounded = at(scale_in, c) / (weight * unit);  // corrects the rounding of the weight
+    double real = gain[c] * rounded / at(scale_out, c) * std::ldexp(1.0, kStepBits - kNormBits);
     if (std::fabs(real) > 1e-12) to_fixed_point(std::fabs(real), mult, bits);
     double bias = std::round(shift[c] / at(scale_out, c) * (1 << kStepBits));
     bias = std::min(1e9, std::max(-1e9, bias));

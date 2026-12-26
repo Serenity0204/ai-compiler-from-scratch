@@ -99,8 +99,9 @@ static std::map<int, float> choose_scales(const Graph& g, const std::map<int, fl
 }
 
 // Quantizes weight and bias of a Conv2D / Gemm / MatMul, one scale per output channel.
+// The int8 output may have one scale per channel, too (chapter 22).
 static void quantize_weights(Graph& q, Node& n, const Tensor& w, const Tensor& b, double s_in,
-                             float s_out) {
+                             const std::vector<float>& s_out) {
   int channels = w.shape[0];
   int64_t per_channel = w.size() / channels;
   Tensor qw = make_tensor(DType::I8, w.shape);
@@ -121,25 +122,44 @@ static void quantize_weights(Graph& q, Node& n, const Tensor& w, const Tensor& b
     }
     double bias = std::round(b.f32[c] / s_bias);
     qb.i32[c] = static_cast<int32_t>(std::min(1e9, std::max(-1e9, bias)));
-    to_fixed_point(s_bias / s_out, n.attrs.mult[c], n.attrs.shift[c]);
+    to_fixed_point(s_bias / s_out[s_out.size() == 1 ? 0 : c], n.attrs.mult[c], n.attrs.shift[c]);
   }
   n.inputs.resize(3);
   n.inputs[1] = q.add_constant(n.name + ".qweight", qw);
   n.inputs[2] = q.add_constant(n.name + ".qbias", qb);
 }
 
+// Chapter 22: an input with one scale per feature. Feature i of x is stored as x_i / s_i, so
+//   w_i * x_i = (w_i * s_i) * (x_i / s_i)
+// and the scales can be hidden in the weights. For the rest, the input then has the scale 1.
+static Tensor absorb_scales(Tensor w, const std::vector<float>& scales) {
+  for (int64_t i = 0; i < w.size(); i++) w.f32[i] *= scales[static_cast<size_t>(i % w.shape.back())];
+  return w;
+}
+
 // Quantizes a constant with one single scale.
-static int quantize_constant(Graph& q, const Value& v, float& s) {
+static int quantize_constant(Graph& q, const Value& v, const Tensor& data, float& s) {
   float biggest = 0.0f;
-  for (float x : v.data.f32) biggest = std::max(biggest, std::fabs(x));
+  for (float x : data.f32) biggest = std::max(biggest, std::fabs(x));
   s = scale_for(biggest);
-  int id = q.add_constant(v.name + ".q", quantize_tensor(v.data, s));
+  int id = q.add_constant(v.name + ".q", quantize_tensor(data, s));
   q.values[id].scale = s;
   return id;
 }
 
-Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
-  std::map<int, float> scale = choose_scales(g, max_abs);
+Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) { return quantize_graph(g, Ranges{max_abs, {}}); }
+
+Graph quantize_graph(const Graph& g, const Ranges& ranges) {
+  std::map<int, float> scale = choose_scales(g, ranges.max_abs);
+  // The scales of a value: one per feature (chapter 22), or just one.
+  auto scales_of = [&](int id) {
+    auto it = ranges.feature_max.find(id);
+    if (it == ranges.feature_max.end()) return std::vector<float>{scale.at(id)};
+    std::vector<float> s;
+    for (float m : it->second) s.push_back(scale_for(m));
+    return s;
+  };
+  auto is_wide = [&](int id) { return ranges.feature_max.count(id) > 0; };
 
   Graph q;
   q.name = g.name + "_int8";
@@ -171,6 +191,7 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
       check(!g.values[id].is_const, "quantize: constant activations are not supported");
       as_i8[id] = q.add_node(OpKind::Quantize, g.values[id].name + ".i8", {as_f32.at(id)});
       q.values[as_i8[id]].scale = scale.at(id);
+      if (is_wide(id)) q.values[as_i8[id]].channel_scales = scales_of(id);
     }
     return as_i8[id];
   };
@@ -185,9 +206,12 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
 
     Node qn = n;
     float s_out = scale.at(n.output);
+    std::vector<float> all_out = scales_of(n.output);
     float s_in = 0.0f;
     if (g.values[n.inputs[0]].is_const) {  // only MatMul(weight, x), see chapter 17
-      qn.inputs[0] = quantize_constant(q, g.values[n.inputs[0]], s_in);
+      const Value& w = g.values[n.inputs[0]];
+      bool wide = is_wide(n.inputs[1]);
+      qn.inputs[0] = quantize_constant(q, w, wide ? absorb_scales(w.data, scales_of(n.inputs[1])) : w.data, s_in);
     } else {
       s_in = scale.at(n.inputs[0]);
       qn.inputs[0] = get_i8(n.inputs[0]);
@@ -197,7 +221,7 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
       const Value& w = g.values[n.inputs[1]];
       const Value& b = g.values[n.inputs[2]];
       check(w.is_const && b.is_const, n.name + ": weight and bias must be constants");
-      quantize_weights(q, qn, w.data, b.data, s_in, s_out);
+      quantize_weights(q, qn, w.data, b.data, s_in, all_out);
     }
     if (n.op == OpKind::MatMul) {
       // Multiplying by alpha costs nothing: it disappears into the requantization multiplier.
@@ -207,10 +231,14 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
       qn.attrs.alpha = 1.0f;
       if (b.is_const) {  // a fully connected layer, applied to every token
         Tensor bias = n.inputs.size() > 2 ? g.values[n.inputs[2]].data : make_tensor(DType::F32, {columns});
-        quantize_weights(q, qn, b.data, bias, s_scaled, s_out);
+        if (is_wide(n.inputs[0])) {
+          quantize_weights(q, qn, absorb_scales(b.data, scales_of(n.inputs[0])), bias, n.attrs.alpha, all_out);
+        } else {
+          quantize_weights(q, qn, b.data, bias, s_scaled, all_out);
+        }
       } else {  // both inputs are only known at run time: one multiplier for everything
         qn.inputs[1] = get_i8(n.inputs[1]);
-        double s_product = s_scaled * scale.at(n.inputs[1]);
+        double s_product = s_scaled * (is_wide(n.inputs[1]) ? 1.0f : scale.at(n.inputs[1]));
         int32_t mult = 0, shift = 0;
         to_fixed_point(s_product / s_out, mult, shift);
         if (n.inputs.size() > 2) {
@@ -243,13 +271,28 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
     if (n.op == OpKind::LayerNorm) {
       const Value &gain = g.values[n.inputs[1]], &shift = g.values[n.inputs[2]];
       check(gain.is_const && shift.is_const, n.name + ": gain and shift must be constants");
-      std::vector<int32_t> words = make_layer_norm_table(gain.data.f32, shift.data.f32, n.attrs.eps, {s_in}, {s_out});
+      std::vector<int32_t> words = make_layer_norm_table(gain.data.f32, shift.data.f32, n.attrs.eps,
+                                                         scales_of(n.inputs[0]), all_out);
       Tensor table = make_tensor(DType::I32, {static_cast<int>(words.size())});
       table.i32 = words;
       qn.inputs = {qn.inputs[0], q.add_constant(n.name + ".table", table)};
     }
     if (n.op == OpKind::Add) {
       qn.inputs[1] = get_i8(n.inputs[1]);
+      if (is_wide(n.output)) {
+        std::vector<float> a = scales_of(n.inputs[0]), b = scales_of(n.inputs[1]);
+        for (size_t c = 0; c < all_out.size(); c++) {
+          double ra = double{a[a.size() == 1 ? 0 : c]} / all_out[c], rb = double{b[b.size() == 1 ? 0 : c]} / all_out[c];
+          int32_t mult_a = 0, mult_b = 0, shift = 0;
+          to_fixed_point_pair(ra, rb, mult_a, mult_b, shift);
+          qn.attrs.mult.insert(qn.attrs.mult.end(), {mult_a, mult_b});
+          qn.attrs.shift.push_back(shift);
+        }
+        as_i8[n.output] = q.add_node(qn.op, qn.name, qn.inputs, qn.attrs);
+        q.values[as_i8[n.output]].scale = s_out;
+        q.values[as_i8[n.output]].channel_scales = all_out;
+        continue;
+      }
       double ratio_a = static_cast<double>(s_in) / s_out;
       double ratio_b = static_cast<double>(scale.at(n.inputs[1])) / s_out;
       qn.attrs.mult.resize(2);
@@ -265,6 +308,7 @@ Graph quantize_graph(const Graph& g, const std::map<int, float>& max_abs) {
 
     as_i8[n.output] = q.add_node(qn.op, qn.name, qn.inputs, qn.attrs);
     q.values[as_i8[n.output]].scale = s_out;
+    if (is_wide(n.output)) q.values[as_i8[n.output]].channel_scales = all_out;
   }
 
   for (int id : g.outputs) {

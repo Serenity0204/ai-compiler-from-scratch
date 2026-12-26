@@ -10,7 +10,8 @@ static Tensor run_host_step(const HostStep& s, const Tensor& x) {
   switch (s.op) {
     case HostOp::Transpose: return transpose(x, s.perm);
     case HostOp::Reshape: return reshape(x, s.shape);
-    case HostOp::Quantize: return quantize_tensor(x, s.scale);
+    case HostOp::Quantize:
+      return s.channel_scales.empty() ? quantize_tensor(x, s.scale) : quantize_tensor(x, s.channel_scales);
     case HostOp::Dequantize: return dequantize_tensor(x, s.scale);
     case HostOp::Softmax: return softmax(x);
   }

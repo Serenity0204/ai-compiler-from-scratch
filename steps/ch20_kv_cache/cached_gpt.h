@@ -24,7 +24,7 @@ struct CachedPrograms {
   int chunk = 0, context = 0;
 };
 CachedPrograms compile_cached_gpt(const GptWeights& w, int context, int chunk, const std::vector<int>& text,
-                                  const CompileOptions& o);
+                                  const CompileOptions& o, const QuantOptions& quant = QuantOptions());
 
 class CachedGenerator {
  public:

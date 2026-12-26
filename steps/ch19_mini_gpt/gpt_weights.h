@@ -23,6 +23,7 @@ struct GptWeights {
   bool approximate_gelu = false;   // GPT-2 uses the tanh formula
   Tensor tokens;                   // [vocab, width], also the weights of the output layer
   Tensor positions;                // [context, width]
+  Tensor head;                     // the output layer, if it is not the same as `tokens` (chapter 22)
   std::vector<GptLayer> layers;
   Tensor norm_gain, norm_shift;
 };

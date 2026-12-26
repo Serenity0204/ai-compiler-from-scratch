@@ -56,7 +56,7 @@ Graph build_cached_gpt_graph(const GptWeights& w, int tokens, int context, bool 
 }
 
 CachedPrograms compile_cached_gpt(const GptWeights& w, int context, int chunk, const std::vector<int>& text,
-                                  const CompileOptions& o) {
+                                  const CompileOptions& o, const QuantOptions& quant) {
   check(context % chunk == 0, "the context must be a multiple of the chunk size");
   // Calibrate with a graph that reads a full context at once, starting with empty caches.
   Graph all = build_cached_gpt_graph(w, context, context, true);
@@ -65,19 +65,23 @@ CachedPrograms compile_cached_gpt(const GptWeights& w, int context, int chunk, c
   for (size_t at = 0; at + static_cast<size_t>(context) <= text.size(); at += static_cast<size_t>(context)) {
     samples.push_back(embed_tokens(w, {text.begin() + at, text.begin() + at + context}, 0, context));
   }
-  std::map<std::string, float> range;
-  for (const auto& entry : calibrate(all, samples)) range[all.values[entry.first].name] = entry.second;
+  Ranges measured = measure_ranges(all, samples, quant);
+  std::map<std::string, int> id_of;
+  for (const auto& entry : measured.max_abs) id_of[all.values[entry.first].name] = entry.first;
 
   // Both programs must use the same scales, because they share the caches. A value has the same
   // name in all graphs.
   auto quantize = [&](Graph g) {
     optimize_graph(g);
-    std::map<int, float> max_abs;
+    Ranges ranges;
     for (size_t i = 0; i < g.values.size(); i++) {
-      auto it = range.find(g.values[i].name);
-      if (it != range.end()) max_abs[static_cast<int>(i)] = it->second;
+      auto it = id_of.find(g.values[i].name);
+      if (it == id_of.end()) continue;
+      int id = static_cast<int>(i);
+      ranges.max_abs[id] = measured.max_abs.at(it->second);
+      if (measured.feature_max.count(it->second) > 0) ranges.feature_max[id] = measured.feature_max.at(it->second);
     }
-    return quantize_graph(g, max_abs);
+    return quantize_graph(g, ranges);
   };
   std::vector<CompileResult> r = compile_int8_graphs(
       {quantize(build_cached_gpt_graph(w, chunk, context, false)), quantize(build_cached_gpt_graph(w, 1, context, true))}, o);

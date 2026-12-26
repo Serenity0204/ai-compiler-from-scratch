@@ -52,6 +52,7 @@ ctest --test-dir build -j4
 | Complete GPT | Multi-head split / concat as zero-copy views, value bias moved behind the attention, character-level GPT that writes Shakespeare | `views`, `move_value_bias`, `gpt_graph` | [19](steps/ch19_mini_gpt/README.md) |
 | KV cache | Prefill and decode programs that share weights, caches and scales; position register; in-place cache updates | `append`, `cached_gpt` | [20](steps/ch20_kv_cache/README.md) |
 | GPT-2 124M | Official weights, BPE tokenizer in C++, larger chip, compile time from 15 s to 1.3 s | `bpe`, `nearest_dependencies`, `download.py` | [21](steps/ch21_gpt2/README.md) |
+| LLM quantization | One scale per feature, centered output layer, percentile clipping: GPT-2 perplexity 102,752 → 53.6 (float32: 54.1) | `measure_ranges`, `center_head`, `perplexity` | [22](steps/ch22_llm_quant/README.md) |
 | Reference GPT | GPT-2 architecture in 250 lines of plain C++, scores match PyTorch | `tiny_gpt`, `attention` | [15](steps/ch15_transformer/README.md) |
 
 ## The target

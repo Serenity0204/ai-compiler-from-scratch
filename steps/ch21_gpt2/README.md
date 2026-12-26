@@ -328,4 +328,4 @@ bit-exact with the interpreter: 5 of 5 positions
 
 > **面试时可以这样说**：「我把真正的 GPT-2 124M 载入自己的编译器，用 C++ 实现 BPE tokenizer，在 60 多万个 token 上和 Hugging Face 完全一致，浮点 logits 和 PyTorch 差距在 0.001 以内。大模型暴露了编译器里平方级的算法，我用 profiling 找出热点，以记忆化、分支剪枝，以及按地址分块、只保留最近依赖的分析，把编译时间从 15 秒降到 1.3 秒，而且生成的程序完全不变。」
 
-上一章：[第 20 章　KV cache](../ch20_kv_cache/README.md)　｜　下一章：第 22 章　LLM 量化（正在写）
+上一章：[第 20 章　KV cache](../ch20_kv_cache/README.md)　｜　下一章：[第 22 章　LLM 量化](../ch22_llm_quant/README.md)

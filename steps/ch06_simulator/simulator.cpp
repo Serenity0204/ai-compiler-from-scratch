@@ -94,6 +94,16 @@ void Simulator::exec_vector(const Instr& in) {
 
   if (in.op == Opcode::VecAdd) {
     const int8_t* b = &spm_[in.src2];
+    if (in.per_channel != 0) {
+      std::vector<int32_t> table(static_cast<size_t>(in.out_c) * 3);
+      std::memcpy(table.data(), &spm_[in.params], table.size() * 4);
+      for (int64_t i = 0; i < n; i++) {
+        const int32_t* p = &table[static_cast<size_t>(i % in.out_c) * 3];  // {mult_a, mult_b, shift}
+        int64_t sum = int64_t{a[i]} * p[0] + int64_t{b[i]} * p[1];
+        out[i] = clamp_i8(rounding_shift(sum, p[2]), in.clamp_min, in.clamp_max);
+      }
+      return;
+    }
     for (int64_t i = 0; i < n; i++) {
       int64_t sum = int64_t{a[i]} * in.mult_a + int64_t{b[i]} * in.mult_b;
       out[i] = clamp_i8(rounding_shift(sum, in.shift), in.clamp_min, in.clamp_max);
