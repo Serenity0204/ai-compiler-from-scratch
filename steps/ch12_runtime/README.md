@@ -72,6 +72,8 @@ Tensor y = raw_output_;
 for (const HostStep& s : program_.post) y = run_host_step(s, y);
 ```
 
+> **源码现在多了几行**：第 20 章的 GPT 需要两个程序共用同一块 DRAM，所以 `Session` 可以收下好几个 `Program`，`run` 也多了「现在写到第几个字」。五个步骤没有变，这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch12_runtime/runtime.cpp)。
+
 「先建立 session，再反复 run」是 ONNX Runtime、TensorRT 等业界 runtime 共同的使用方式。
 
 ---

@@ -8,7 +8,7 @@
 
 ## 1. 为什么需要这一步？
 
-到目前为止，我们手上只有**计划**：哪些运算一组、数据放哪个地址、切成几块。芯片看不懂计划，它只认得七种指令。
+到目前为止，我们手上只有**计划**：哪些运算一组、数据放哪个地址、切成几块。芯片看不懂计划，它只认得第 06 章的那几种指令。
 
 **代码生成（code generation，简称 codegen）** 就是照着计划，把指令一条条写出来。
 
@@ -38,6 +38,8 @@ int8_t raw[12];
 std::memcpy(raw, entry, 12);
 bytes.insert(bytes.end(), raw, raw + 12);
 ```
+
+> **源码现在不太一样**：内容还是每个通道这三个数，只是先收集进一个 `table`，再一次放进常量区。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch10_codegen/codegen.cpp)。
 
 权重的顺序是 `[输出通道, 高, 宽, 输入通道]`，所以**同一个输出通道的权重连续放在一起**。第 09 章切通道时，只要一次连续搬运就能拿到需要的部分，这是布局选择的回报。
 
@@ -76,6 +78,8 @@ DRAM 地址的计算又是第 01 章的公式。NHWC 布局里，第 h 行从这
 ```cpp
 return static_cast<int32_t>(layout.value.at(value) + int64_t{r.h0} * full.w * full.c + r.c0);
 ```
+
+> **源码现在多了几行**：第 19 章的多头 attention 会「只看别人的一部分」，所以还要加上那一部分的起点（`view_offset`）。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch10_codegen/codegen.cpp)，道理一样。
 
 ---
 

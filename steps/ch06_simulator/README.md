@@ -1,6 +1,6 @@
 # 第 06 章　TinyNPU：我们的加速器与模拟器
 
-> **这一章你会得到**：看懂一颗 AI 芯片，学会它的七条指令，并亲手写一段程序给它跑。  
+> **这一章你会得到**：看懂一颗 AI 芯片，学会它的基本指令，并亲手写一段程序给它跑。  
 > **对应代码**：[`isa.h`](isa.h)、[`isa.cpp`](isa.cpp)、[`simulator.h`](simulator.h)、[`simulator.cpp`](simulator.cpp)  
 > **Demo**：`./build/ch06_simulator`（源码 [`demo.cpp`](demo.cpp)）
 
@@ -66,7 +66,7 @@ AI 的计算模式在编译期就完全知道，不需要猜。所以 AI 芯片�
 
 ## 4. 指令集（ISA）
 
-**ISA（Instruction Set Architecture）** 是软件与硬件之间的合约。我们只有七条指令（进阶篇的第 18 章会再加上三条）：
+**ISA（Instruction Set Architecture）** 是软件与硬件之间的合约。基础篇只需要七条指令（进阶篇的第 18 章会再加上三条）：
 
 | 引擎 | 指令 | 做什么 |
 |---|---|---|

@@ -50,6 +50,8 @@ if (peak < best[next]) {
 }
 ```
 
+> **源码现在多了几行**：第 19 章以后，有些输出不占新的内存（只是别人的一部分），所以源码改用 `new_bytes(...)` 计算「多用了几个字节」。这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch11_schedule/scheduler.cpp)，道理一样。
+
 意思是「从状态 s 再做 t，峰值是『以前的峰值』与『现在活着的 + t 的输出』两者较大的那个」。`last` 记录怎么走到这里，最后倒着走回去，就得到整个顺序。
 
 超过 16 组时 2ⁿ 会太大，改用贪心：每次选「做完后活着的数据最少」的那个。
@@ -135,6 +137,8 @@ if (best < 0 || start < best_start || (start == best_start && priority[i] > prio
   best_start = start;
 }
 ```
+
+> **源码现在不太一样**：第 21 章的 GPT-2 有上万条指令，所以改成只看「已经准备好」的那几条（`ready`），不用每次全部看一遍。选择的规则没有变，这里是[最初的版本](https://github.com/Serenity0204/ai-compiler-from-scratch/blob/79c28a3/steps/ch11_schedule/scheduler.cpp)。
 
 ### 手算一次
 

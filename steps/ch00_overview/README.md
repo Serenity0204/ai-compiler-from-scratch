@@ -102,6 +102,20 @@ AI 编译器的策略就是：**把所有能提前想好的事，都搬到编译
 | 13 | [连接 MLIR](../ch13_mlir/README.md) | 业界的编译器框架长什么样 |
 | 14 | [全部串起来](../ch14_compiler/README.md) | 完整项目、效果测量、怎么写进简历 |
 
+到这里是**基础篇**，已经是一个完整的项目。接着是**进阶篇**，教同一个编译器编译 GPT：
+
+| 章 | 主题 | 学完你能说出 |
+|---|---|---|
+| 15 | [Transformer 全景](../ch15_transformer/README.md) | GPT 由哪些零件组成 |
+| 16 | [Attention 手算一遍](../ch16_attention/README.md) | Q、K、V 各在做什么 |
+| 17 | [矩阵乘法上芯片](../ch17_matmul/README.md) | 为什么不用加新硬件就能算矩阵乘法 |
+| 18 | [整数的非线性运算](../ch18_nonlinear/README.md) | 只用整数怎么算 softmax、GELU、LayerNorm |
+| 19 | [完整的 mini GPT](../ch19_mini_gpt/README.md) | 多头 attention 怎么不搬数据就切开 |
+| 20 | [KV cache](../ch20_kv_cache/README.md) | 为什么写下一个字不用全部重算 |
+| 21 | [真正的 GPT-2](../ch21_gpt2/README.md) | 1.24 亿个参数怎么放上芯片 |
+| 22 | [LLM 量化](../ch22_llm_quant/README.md) | 大模型的 int8 为什么会坏掉，怎么修好 |
+| 23 | [性能分析与总结](../ch23_llm_performance/README.md) | 速度被什么限制，roofline 怎么看 |
+
 每一章都有：概念、插图、代码讲解、一个可以跑的 demo、常见错误、练习与答案。
 
 ---
@@ -169,6 +183,8 @@ models/                     训练好的模型与测试图片
 
 - 第 07 章以后的 demo 会调用第 14 章的完整编译器，因为要量出「打开这个优化之后快多少」。
 - 第 03 章的解释器碰到 int8 时，会转交给第 05 章写的函数。读第 03 章时先忽略那一行就好。
+
+**代码后来长大了。** 进阶篇在基础篇的同一批文件里加了功能，所以你打开源码，会看到一些第 15 章以后才讲到的行。它们大多有注释，例如 `// chapter 20`，第一次读可以跳过。基础篇的文字和影片讲的是最初的版本；想看一模一样的代码，可以打开[基础篇完成时的项目](https://github.com/Serenity0204/ai-compiler-from-scratch/tree/79c28a3)。
 
 只想编译某一章：
 
