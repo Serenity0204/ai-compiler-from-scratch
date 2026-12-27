@@ -20,6 +20,17 @@ jobs:
       - run: cmake --build build -j4
       - run: ctest --test-dir build --output-on-failure -j4
 
+  # project/ must be the same program as steps/: the same code, and the same bytes from every tool.
+  project:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/make_project.py --check
+      - run: cmake -S project -B project/build -DCMAKE_CXX_FLAGS=-Werror && cmake --build project/build -j4
+      - run: ctest --test-dir project/build --output-on-failure -j4
+      - run: cmake -S . -B build && cmake --build build -j4 --target tnc tnrun tngpt
+      - run: sh tools/compare_project.sh build project/build
+
   # Synthesis, and the hardware tests once more with the logic gates that Yosys makes from the circuits.
   gates:
     runs-on: ubuntu-24.04

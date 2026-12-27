@@ -306,6 +306,7 @@ Yosys 的「逻辑门」是一种估计。真正做芯片还要选工艺、摆�
 **履历可以这样写**（只写你真的懂的部分）：
 
 > **TinyNPU：AI 编译器、runtime 与 RTL 加速器**（C++17、SystemVerilog）
+>
 > - 从零实现图优化、int8 量化、融合、tiling、内存规划、列表调度与代码生成；编译 CNN、mini GPT 与 GPT-2 124M，输出与参考解释器逐位一致。
 > - 用 SystemVerilog 设计可合成的加速器：16×16 weight-stationary systolic array、多 bank scratchpad、AXI4 DMA、vector 与 nonlinear unit，约 59 万个逻辑门（Yosys）。
 > - 用 Verilator 对照 C++ golden model 做随机验证，在电路上执行 GPT 文字生成；以 RTL 实测的成本校正编译器的模型，使 CNN 与 prefill 在同一颗硬件上减少 7% 到 11% 的周期。

@@ -75,6 +75,8 @@ add_executable(tnc steps/ch14_compiler/tnc.cpp)
 target_link_libraries(tnc tnpu_compiler)
 add_executable(tnrun steps/ch12_runtime/tnrun.cpp)
 target_link_libraries(tnrun tnpu_runtime)
+add_executable(tngpt steps/ch23_llm_performance/tngpt.cpp)
+target_link_libraries(tngpt tnpu_compiler)
 
 enable_testing()
 
@@ -211,6 +213,9 @@ foreach(path ${tests})
     add_dependencies(rtl_tests ${t})
   endif()
 endforeach()
+
+# The program for language models.
+add_test(NAME tngpt COMMAND tngpt --tokens 40 --profile "ROMEO:" WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 
 # Random models, in shards that ctest can run in parallel.
 foreach(first 0 50 100 150)

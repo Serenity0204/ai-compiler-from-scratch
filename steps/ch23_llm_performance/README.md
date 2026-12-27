@@ -1,7 +1,7 @@
 # 第 23 章　性能分析与总结
 
 > **这一章你会得到**：一眼看出一个 LLM 为什么慢、该改哪里的方法；还有整个项目的总整理，以及怎么写进简历。  
-> **对应代码**：[`model_shape.cpp`](model_shape.cpp)  
+> **对应代码**：[`model_shape.cpp`](model_shape.cpp)、[`tngpt.cpp`](tngpt.cpp)  
 > **Demo**：`./build/ch23_llm_performance`（源码 [`demo.cpp`](demo.cpp)，不需要下载权重）
 
 GPT-2 已经能在我们的芯片上写字了。写得多快？为什么不能更快？如果老板给你预算，应该买更多乘法器，还是更快的内存？
@@ -224,11 +224,38 @@ weights with 4 bits:  63.3 MB of weights + 4.7 MB of cache ->  941 tokens per se
 | 巨人特征 | 每个通道一个 scale（第 05、22 章） |
 | decode 太慢 | 先找瓶颈，再选优化（第 14、23 章） |
 
+### 自己输入一句话：`tngpt`
+
+到目前为止，GPT 只在 demo 里写固定的句子。[`tngpt.cpp`](tngpt.cpp) 把第 15 到 22 章串成一个真正的命令行程序：读权重、量化、编译 prefill 和 decode 两个程序，然后一个 token 一个 token 地写。
+
+```bash
+./build/tngpt "ROMEO:"                                               # 我们自己训练的 mini GPT，马上就能跑
+./build/tngpt --model gpt2 --profile "The capital of France is"      # GPT-2，要先下载权重（第 21 章）
+```
+
+GPT-2 会接着写（编译大约半分钟）：
+
+```text
+The capital of France is Paris's largest city, and the other two cities are in the heart of the
+French metropolitan area, where the main highways are. ...
+
+cycles    2562960 to read the prompt (5 tokens), 2168337 for every new token
+```
+
+第一次就写出了 Paris，但是句子的意思是错的：巴黎就是首都，没有「另外两个城市」。这就是前面说的，句子通顺，内容不可靠。换一个 `--seed`，会写出不同的句子；`--temperature 0` 每次都选分数最高的 token。
+
+### 没有章节的版本：`project/`
+
+`steps/` 照章节分，适合学习。真正的项目会照功能分，所以仓库里还有一个 [`project/`](../../project/README.md)：同样的代码，放进 `src/ir`、`src/passes`、`src/backend`、`src/llm` 这样的文件夹，注释里没有「第几章」，可以单独拿出来编译。
+
+它不是另外写的一份。`tools/make_project.py` 从 `steps/` 产生它，只改 `#include` 的路径和注释；CI 会检查两边的代码相同，再检查两边编译出来的程序每一个字节都相同。所以你一章一章跟着做，做到第 23 章，得到的就是 `project/`。
+
 ---
 
 ## 9. 怎么写进简历？
 
 > **TinyNPU：从零实现的 AI 编译器与 runtime（C++17，无第三方依赖）**
+>
 > - 实现完整的编译流程：图优化、int8 量化、算子融合、内存规划、切块、列表调度与代码生成；CNN 快 2.14 倍，编译结果与参考解释器逐位一致。
 > - 将编译器扩展到 Transformer：纯整数的 softmax、GELU、LayerNorm，零拷贝多头注意力，以及共用权重的 prefill／decode 程序与 KV cache。
 > - 编译并执行真正的 GPT-2 124M：以 per-channel 激活量化和截断校准，把 int8 困惑度从 102,752 修正到 53.6（float32 为 54.1），周期只增加 0.14%。

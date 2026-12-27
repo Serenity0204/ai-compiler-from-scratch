@@ -38,6 +38,17 @@ The optional hardware chapters (24 to 31) build the accelerator itself in System
 `pip install yowasp-yosys`, `python tools/synth.py` turns every circuit into logic gates, and
 `cmake -DTNPU_GATES=ON` runs the same tests on those gates.
 
+A GPT is compiled and run by `tngpt`; see [chapter 23](steps/ch23_llm_performance/README.md):
+
+```bash
+./build/tngpt "ROMEO:"                                            # a small GPT, included
+python3 steps/ch21_gpt2/download.py                               # GPT-2 124M, 548 MB, needs numpy
+./build/tngpt --model gpt2 "The capital of France is"
+```
+
+**Looking for the code without the tutorial?** [`project/`](project/README.md) contains the same compiler, runtime
+and simulator as one ordinary C++ project (`src/`, `apps/`, `tests/`).
+
 ## What the compiler does
 
 | Stage | Techniques | Code | Chapter |
@@ -184,13 +195,15 @@ steps/chNN_*/   one folder per tutorial step: its text (README.md), its modules,
 steps/common/   helpers shared by several demos, SVG output
 tests/          unit tests, option matrix, random models
 models/         trained models and sample MNIST images
+project/        the code of chapters 1 to 23 as an ordinary C++ project, generated from steps/
 tools/          scripts that draw the figures, make the videos, check the steps and build the website
 ```
 
-There is only one copy of the code. A step includes earlier steps (`#include "ch01_graph/graph.h"`),
+The code is edited only in `steps/`; `tools/make_project.py` writes `project/` from it, and CI checks that both
+contain the same code and compile models to the same bytes. A step includes earlier steps (`#include "ch01_graph/graph.h"`),
 never later ones, so the folders can be read in order. The complete compiler is assembled in
 `steps/ch14_compiler`, which also contains the command line tool `tnc`; `tnrun` is in
-`steps/ch12_runtime`.
+`steps/ch12_runtime` and `tngpt` in `steps/ch23_llm_performance`.
 
 PyTorch is needed only to train or export models (`train.py` and `export.py` in `steps/ch02_import`), and
 LLVM/MLIR 18 only for `steps/ch13_mlir/run.sh`.

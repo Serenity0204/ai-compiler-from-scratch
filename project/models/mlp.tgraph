@@ -1,0 +1,18 @@
+tgraph 1
+name mlp
+input x 1,1,28,28
+const fc1.weight 128,784 0
+const fc1.bias 128 401408
+const fc2.weight 64,128 401920
+const fc2.bias 64 434688
+const fc3.weight 10,64 434944
+const fc3.bias 10 437504
+node Flatten flatten x
+node Gemm fc1 flatten,fc1.weight,fc1.bias
+node Relu relu1 fc1
+node Identity drop relu1
+node Gemm fc2 drop,fc2.weight,fc2.bias
+node Relu relu2 fc2
+node Gemm fc3 relu2,fc3.weight,fc3.bias
+node Softmax softmax fc3
+output softmax
