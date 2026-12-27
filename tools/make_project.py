@@ -204,4 +204,5 @@ def main():
         print(f"wrote project/: {len(new)} files, {len(different)} changed")
 
 
-main()
+if __name__ == "__main__":
+    main()

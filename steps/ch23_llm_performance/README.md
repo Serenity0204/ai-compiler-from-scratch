@@ -246,7 +246,7 @@ cycles    2562960 to read the prompt (5 tokens), 2168337 for every new token
 
 ### 没有章节的版本：`project/`
 
-`steps/` 照章节分，适合学习。真正的项目会照功能分，所以仓库里还有一个 [`project/`](../../project/README.md)：同样的代码，放进 `src/ir`、`src/passes`、`src/backend`、`src/llm` 这样的文件夹，注释里没有「第几章」，可以单独拿出来编译。
+`steps/` 照章节分，适合学习。真正的项目会照功能分，所以仓库里还有一个 [`project/`](../../project/README.md)：同样的代码，放进 `src/ir`、`src/passes`、`src/backend`、`src/llm` 这样的文件夹，注释里没有「第几章」，可以单独拿出来编译。想知道哪个文件去了哪里，看网站上的[代码对照表](https://serenity0204.github.io/ai-compiler-from-scratch/files/)。
 
 它不是另外写的一份。`tools/make_project.py` 从 `steps/` 产生它，只改 `#include` 的路径和注释；CI 会检查两边的代码相同，再检查两边编译出来的程序每一个字节都相同。所以你一章一章跟着做，做到第 23 章，得到的就是 `project/`。
 

@@ -73,7 +73,7 @@ article details { margin: 1em 0; padding: 10px 18px; border: 1px solid var(--lin
 .file header { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 8px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
 .file header strong { font-family: var(--mono); }
 .file header span { color: var(--soft); }
-.file header a { margin-left: auto; }
+.file header .open { margin-left: auto; }
 .file pre { margin: 0; border-radius: 0; }
 
 .home .lead { font-size: 18px; }

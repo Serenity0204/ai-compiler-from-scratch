@@ -104,5 +104,6 @@ GPT-2 runs on a larger configuration of the chip (64x64 MXU, 1 MB scratchpad): 2
 ## About this folder
 
 The files are generated from the [step-by-step version](../README.md) of this project, which explains every
-part of the code in a separate chapter (in Simplified Chinese). Edit `steps/` there and run
+part of the code in a separate chapter (in Simplified Chinese). This
+[table](https://serenity0204.github.io/ai-compiler-from-scratch/files/) shows which file belongs to which chapter. Edit `steps/` there and run
 `python tools/make_project.py`; the code is the same, line by line.
